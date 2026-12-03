@@ -154,6 +154,7 @@ footer:
 include:
   - .htaccess
   - _pages
+  - _next # mameden-preview 정적 빌드의 _next 자산
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"

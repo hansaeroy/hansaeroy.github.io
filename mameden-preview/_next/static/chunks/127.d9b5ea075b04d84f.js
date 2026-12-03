@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[127],{1127:(e,_,n)=>{n.d(_,{createClient:()=>E});var r=n(4890),t=n(643);function E(){return(0,r.createBrowserClient)(t.env.NEXT_PUBLIC_SUPABASE_URL,t.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)}}}]);
