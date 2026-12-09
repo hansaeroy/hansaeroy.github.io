@@ -202,7 +202,7 @@ body.is-locked{overflow:hidden}
 .hero__body{max-width:min(880px,80%)}
 .hero .label{color:#E3B79A}
 .hero h1{color:var(--cream); margin-top:20px; font-size:clamp(32px,4.35vw,64px); line-height:1.2}
-.hero h1 .l2{display:block; font-size:.72em; line-height:1.4; margin-top:.34em; color:#EFE9DC}
+.hero h1 .l2{display:block; font-size:.72em; line-height:1.4; margin-top:.34em; color:#EFE9DC; text-wrap:balance}
 .hero p{margin-top:24px; max-width:520px; color:#DFE0D7; font-size:clamp(15.5px,1.15vw,18px); line-height:1.72}
 .hero__cta{display:flex; align-items:center; gap:18px; margin-top:34px; flex-wrap:wrap}
 .hero__cta .btn{padding:16px 26px; font-size:15px}
