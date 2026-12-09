@@ -27,7 +27,7 @@
   --sec: clamp(76px, 8.6vw, 138px);
   --hd: 100px;
 
-  --h1: clamp(42px, 5.5vw, 104px);
+  --h1: clamp(44px, 6.2vw, 108px);
   --h2: clamp(30px, 3.4vw, 60px);
   --h3: clamp(19px, 1.55vw, 24px);
   --lead: clamp(16px, 1.16vw, 19px);
@@ -255,8 +255,8 @@ body.menu-open .mmenu { opacity: 1; visibility: visible; transform: none; }
   background:
     linear-gradient(180deg, rgba(4, 6, 7, 0.84) 0%, rgba(4, 6, 7, 0.24) 26%,
       rgba(4, 6, 7, 0.58) 60%, rgba(4, 6, 7, 0.95) 100%),
-    linear-gradient(96deg, rgba(4, 6, 7, 0.95) 0%, rgba(4, 6, 7, 0.8) 32%,
-      rgba(4, 6, 7, 0.28) 64%, rgba(4, 6, 7, 0.06) 100%);
+    linear-gradient(96deg, rgba(4, 6, 7, 0.95) 0%, rgba(4, 6, 7, 0.84) 32%,
+      rgba(4, 6, 7, 0.58) 58%, rgba(4, 6, 7, 0.24) 80%, rgba(4, 6, 7, 0.06) 100%);
 }
 .hero__in {
   position: relative; z-index: 2;
