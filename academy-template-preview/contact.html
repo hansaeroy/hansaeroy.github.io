@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상담·설명회 예약 | 한결학원 — 상담은 오후 2시부터</title>
+<meta name="description" content="한결학원 상담·설명회·진단 예약. 평일 14:00–21:00, 토 10:00–16:00. 미사역 3번 출구 도보 6분, 셔틀 2개 노선, 주차 8대.">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>window.__errs=[];addEventListener('error',function(e){window.__errs.push((e.target&&e.target.tagName?e.target.tagName+' '+(e.target.src||e.target.href||''):e.message))},true);</script>
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<div class="notice">
+  <div class="shell notice__in">
+    <span><b>2027학년도 겨울방학 정규반</b> · 12월 15일(월) 개강 · 반별 정원 마감 순</span>
+    <a href="curriculum.html#winter">시간표 보기</a>
+  </div>
+</div>
+
+<header class="hd">
+  <div class="hd__in shell">
+    <a class="brand" href="index.html" aria-label="한결학원 홈">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__word">한결학원</span>
+    </a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="about.html">학원 소개</a>
+      <a href="curriculum.html">교육과정</a>
+      <a href="results.html">성적과 진학</a>
+      <a href="contact.html" aria-current="page">상담 안내</a>
+    </nav>
+    <div class="hd__act">
+      <a class="hd__tel" href="tel:0310000000"><span>상담</span>031-000-0000</a>
+      <a class="btn btn--sm" href="contact.html">설명회 예약</a>
+      <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="모바일 메뉴">
+    <a href="index.html">처음 <small>홈</small></a>
+    <a href="about.html">학원 소개 <small>공간과 사람</small></a>
+    <a href="curriculum.html">교육과정 <small>중등·고등·방학</small></a>
+    <a href="results.html">성적과 진학 <small>2026 기록</small></a>
+    <a href="contact.html" aria-current="page">상담 안내 <small>예약·오시는 길</small></a>
+  </nav>
+  <div class="mmenu__foot">
+    <a class="btn btn--light" href="tel:0310000000">031-000-0000</a>
+    <a class="btn" href="contact.html">설명회 예약</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <div class="phead">
+    <div class="shell">
+      <nav class="crumb" aria-label="위치"><a href="index.html">한결학원</a><span>›</span><span>상담 안내</span></nav>
+      <h1>상담은 오후 2시부터,<br>방문 30분이면 충분합니다</h1>
+      <p class="lead">전화는 수업이 없는 시간에 받습니다. 급하면 문자를 남겨 주세요. 확인하는 대로 회신드립니다. 아래에서 설명회·진단·수강 상담 중 하나를 고르시면, 신청 당일 문자로 시간과 주차 안내를 보내드립니다.</p>
+    </div>
+  </div>
+
+  <!-- 예약 -->
+  <section class="sec">
+    <div class="shell asym asym--rev">
+      <div class="rv">
+        <span class="label">예약</span>
+        <h2 style="margin-top:14px;font-size:clamp(24px,2.8vw,38px)">무엇을 상담하시나요?</h2>
+        <p class="lead" style="margin-top:16px;max-width:30em">세 가지 중 하나만 고르시면 됩니다. 학년과 희망 시간을 함께 적어 주시면, 가능한 시간으로 회신드립니다.</p>
+        <div class="hair" style="margin-top:26px">
+          <div class="hair__row" style="grid-template-columns:1fr">
+            <div class="hair__a"><b>전화</b><a href="tel:0310000000" style="border-bottom:1px solid var(--line)">031-000-0000</a> · 평일 14:00–21:00, 토 10:00–16:00</div>
+          </div>
+          <div class="hair__row" style="grid-template-columns:1fr">
+            <div class="hair__a"><b>문자</b>같은 번호로 남겨 주세요. 수업 중에는 받지 못합니다. 확인 후 회신드립니다.</div>
+          </div>
+          <div class="hair__row" style="grid-template-columns:1fr">
+            <div class="hair__a"><b>방문</b>경기 하남시 미사강변중앙로 00, 3층 · 미사역 3번 출구 도보 6분</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv">
+        <form class="form" id="booking" novalidate>
+          <div class="field">
+            <span class="flabel">상담 유형</span>
+            <div class="chips">
+              <label><input type="radio" name="type" value="설명회" checked> 설명회 신청</label>
+              <label><input type="radio" name="type" value="진단"> 진단 예약</label>
+              <label><input type="radio" name="type" value="수강"> 수강 상담</label>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <label for="grade">학생 학년</label>
+              <select id="grade" name="grade">
+                <option value="">선택해 주세요</option>
+                <option>중1</option><option>중2</option><option>중3</option>
+                <option>고1</option><option>고2</option><option>고3</option>
+                <option>예비 중1</option>
+              </select>
+            </div>
+            <div class="field" data-when="설명회">
+              <label for="people">참석 인원</label>
+              <select id="people" name="people">
+                <option>1명</option><option>2명</option><option>3명 이상</option>
+              </select>
+            </div>
+            <div class="field" data-when="진단 수강" hidden>
+              <label for="subject">희망 과목</label>
+              <select id="subject" name="subject">
+                <option>국어</option><option>영어</option><option>수학</option><option>정하지 못함</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="time">희망 시간</label>
+            <select id="time" name="time">
+              <option>평일 14:00–17:00</option>
+              <option>평일 17:00–19:00</option>
+              <option>평일 19:00–21:00</option>
+              <option>토 10:00–13:00</option>
+              <option>토 13:00–16:00</option>
+            </select>
+            <span class="hint">수업이 없는 시간에 상담합니다. 원하시는 시간이 없으면 문자로 알려 주세요.</span>
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <label for="name">이름</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="보호자 성함">
+            </div>
+            <div class="field">
+              <label for="tel">연락처</label>
+              <input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="010-0000-0000" inputmode="tel">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="memo">궁금한 점 <span style="color:var(--muted);font-weight:400">(선택)</span></label>
+            <textarea id="memo" name="memo" placeholder="예: 수학은 90점인데 시험만 보면 70점이에요. 중2입니다."></textarea>
+          </div>
+
+          <div class="field">
+            <div class="chips">
+              <label><input type="checkbox" id="agree" name="agree"> 개인정보 수집·이용에 동의합니다</label>
+            </div>
+            <span class="hint">이름·연락처·학년은 상담 안내에만 쓰고, 광고·홍보 문자에는 쓰지 않습니다. 상담 종료 후 6개월 뒤 파기합니다.</span>
+          </div>
+
+          <div class="form__foot">
+            <button class="btn" type="submit">예약 신청 <span class="btn__arrow">→</span></button>
+            <small>지금은 템플릿 시안이라 실제로 전송되지 않습니다. 실제 사이트에서는 신청 내용이 학원 문자와 메일로 갑니다.</small>
+          </div>
+
+          <div class="form__ok" id="booking-ok" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 절차 -->
+  <section class="sec sec--paper2">
+    <div class="shell">
+      <div class="sec__head rv">
+        <div>
+          <span class="label">상담 순서</span>
+          <h2>등록은 마지막에<br>이야기합니다</h2>
+        </div>
+        <p class="lead">상담이 영업이 아니라는 것을 순서로 보여드립니다. 상담 30분, 진단 50분, 결과 안내 15분입니다. 진단과 상담은 무료입니다.</p>
+      </div>
+      <div class="stairs rv" style="margin-top:clamp(32px,3.6vw,50px)">
+        <div class="stair">
+          <span class="stair__k">신청</span>
+          <h4>1분이면 됩니다</h4>
+          <p>학년과 희망 시간만. 전화나 문자로 하셔도 같습니다.</p>
+        </div>
+        <div class="stair">
+          <span class="stair__k">회신</span>
+          <h4>당일 문자</h4>
+          <p>가능한 시간, 주차, 준비물을 문자로 보냅니다.</p>
+        </div>
+        <div class="stair">
+          <span class="stair__k">진단</span>
+          <h4>40문항 50분</h4>
+          <p>희망 과목 한 과목. 무료, 결과는 당일 문자.</p>
+        </div>
+        <div class="stair">
+          <span class="stair__k">안내</span>
+          <h4>반과 교습비</h4>
+          <p>결과 상담 15분. 반 배정과 교습비를 같은 자리에서.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec">
+    <div class="shell split">
+      <div class="split__aside rv">
+        <span class="label">자주 묻는 질문</span>
+        <h2>상담 전에<br>많이 물으시는 것</h2>
+        <p>여기에 없는 질문은 전화나 문자로 물어보세요. 답을 못 하는 것은 못 한다고 말씀드립니다.</p>
+      </div>
+      <div class="faq rv">
+        <details open>
+          <summary>상담만 받고 그냥 나와도 되나요?</summary>
+          <div class="ans"><p>네. 상담만 받고 결정하지 않으셔도 됩니다. 상담 자리에서 등록을 권하는 말은 하지 않습니다. 진단과 상담은 무료이고, 결과를 집에 가서 보시고 결정하셔도 같습니다.</p></div>
+        </details>
+        <details>
+          <summary>진단은 유료인가요? 얼마나 걸리나요?</summary>
+          <div class="ans"><p>무료입니다. 한 과목 40문항, 50분이고 국어는 30문항 45분입니다. 결과는 당일 문자로 보내드리고, 반 배정과 부족한 단원은 결과 상담 15분에서 설명드립니다.</p></div>
+        </details>
+        <details>
+          <summary>성적표를 꼭 가져가야 하나요?</summary>
+          <div class="ans"><p>아니요. 있으면 지난 시험에서 비운 문항을 같이 보는 데 도움이 됩니다. 없으면 진단 결과로 대신합니다. 지망 학교가 정해져 있으면 요강을 같이 펴는 편이 더 빠릅니다.</p></div>
+        </details>
+        <details>
+          <summary>수업 중간에 반을 바꿀 수 있나요?</summary>
+          <div class="ans"><p>수업 시작 후 2주 안에 상담하면 한 번 옮길 수 있습니다. 교습비 차액만 정산합니다. 진도가 많이 다른 반으로 옮길 때는 3주 보충을 먼저 넣습니다.</p></div>
+        </details>
+        <details>
+          <summary>숙제를 안 해오면 어떻게 하나요?</summary>
+          <div class="ans"><p>수업이 끝난 뒤 남아서 하고 갑니다. 보호자께는 그날 기록으로 알립니다. 보강과는 다릅니다. 같은 일이 세 번 이어지면 전화로 먼저 연락드립니다.</p></div>
+        </details>
+        <details>
+          <summary>선행은 안 하나요?</summary>
+          <div class="ans"><p>학년 진도와 지난 학기 결손을 같이 봅니다. 결손이 없고 여유가 있으면 다음 학기 앞부분까지 나갑니다. 결손이 크면 진도를 잠깐 멈추고 그 단원부터 합니다.</p></div>
+        </details>
+        <details>
+          <summary>셔틀은 다니나요?</summary>
+          <div class="ans"><p>미사·덕풍 2개 노선이 있습니다. 오후 6시와 8시 수업 기준으로 운행하고, 노선마다 12명까지입니다. 정원이 차면 대기로 받습니다.</p></div>
+        </details>
+        <details>
+          <summary>차를 가지고 가도 되나요?</summary>
+          <div class="ans"><p>건물 지하에 8대까지 주차할 수 있고, 1시간은 무료입니다. 설명회가 있는 날은 자리가 부족하니 인근 공영주차장을 안내드립니다.</p></div>
+        </details>
+        <details>
+          <summary>형제가 다니면 할인이 있나요?</summary>
+          <div class="ans"><p>둘째부터 교습비의 10%를 뺍니다. 교재비와 방학특강은 제외입니다. 두 아이의 수업이 겹치지 않게 시간표를 먼저 맞춰 드립니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section class="sec sec--paper2" id="way">
+    <div class="shell">
+      <div class="sec__head rv">
+        <div>
+          <span class="label">오시는 길</span>
+          <h2>미사역 3번 출구에서<br>도보 6분</h2>
+        </div>
+        <p class="lead">건물 3층입니다. 엘리베이터는 1층 로비 오른쪽에 있습니다. 주소는 경기 하남시 미사강변중앙로 00, 3층입니다.</p>
+      </div>
+
+      <div class="asym rv" style="margin-top:clamp(28px,3.4vw,44px);grid-template-columns:minmax(0,7fr) minmax(0,4fr)">
+        <div>
+          <div class="map">
+            <svg viewBox="0 0 800 440" role="img" aria-label="미사역에서 한결학원까지 도보 경로를 그린 약도">
+              <rect width="800" height="440" fill="#F2EEE5"/>
+              <g fill="#E6E0D2">
+                <rect x="40" y="40" width="180" height="120" rx="2"/>
+                <rect x="250" y="52" width="130" height="96" rx="2"/>
+                <rect x="410" y="38" width="150" height="110" rx="2"/>
+                <rect x="600" y="52" width="160" height="96" rx="2"/>
+                <rect x="60" y="330" width="150" height="80" rx="2"/>
+                <rect x="250" y="336" width="120" height="74" rx="2"/>
+                <rect x="470" y="330" width="130" height="80" rx="2"/>
+                <rect x="640" y="336" width="120" height="74" rx="2"/>
+              </g>
+              <g stroke="#D7CFBE" stroke-width="1">
+                <line x1="0" y1="196" x2="800" y2="196"/>
+                <line x1="0" y1="300" x2="800" y2="300"/>
+                <line x1="232" y1="0" x2="232" y2="440"/>
+                <line x1="390" y1="0" x2="390" y2="440"/>
+                <line x1="580" y1="0" x2="580" y2="440"/>
+              </g>
+              <g>
+                <rect x="0" y="205" width="800" height="42" fill="#FBF8F1"/>
+                <line x1="0" y1="226" x2="800" y2="226" stroke="#E2D9C6" stroke-width="1" stroke-dasharray="10 12"/>
+                <text x="24" y="199" font-family="sans-serif" font-size="12" fill="#8B948F" letter-spacing="1">미사강변중앙로</text>
+              </g>
+              <g>
+                <rect x="0" y="296" width="800" height="34" fill="#FBF8F1"/>
+                <line x1="0" y1="313" x2="800" y2="313" stroke="#E2D9C6" stroke-width="1" stroke-dasharray="10 12"/>
+                <text x="24" y="290" font-family="sans-serif" font-size="12" fill="#8B948F" letter-spacing="1">미사대로</text>
+              </g>
+              <!-- 지하철역 -->
+              <g>
+                <circle cx="120" cy="226" r="11" fill="#101C24"/>
+                <circle cx="120" cy="226" r="4" fill="#F6F1E6"/>
+                <text x="88" y="262" font-family="sans-serif" font-size="13" font-weight="600" fill="#101C24">미사역 3번 출구</text>
+              </g>
+              <!-- 도보 경로 -->
+              <path d="M132 226 L470 226 L470 150 L620 150" fill="none" stroke="#9C3B26" stroke-width="2" stroke-dasharray="7 7"/>
+              <text x="286" y="216" font-family="sans-serif" font-size="12" fill="#9C3B26">도보 6분</text>
+              <!-- 학원 -->
+              <g>
+                <rect x="600" y="118" width="118" height="62" fill="#101C24"/>
+                <text x="614" y="145" font-family="sans-serif" font-size="13" font-weight="700" fill="#F6F1E6">한결학원</text>
+                <text x="614" y="165" font-family="sans-serif" font-size="11" fill="#C9D2CE">3층 · 302호</text>
+                <circle cx="659" cy="180" r="4" fill="#9C3B26"/>
+              </g>
+              <!-- 공원 -->
+              <text x="636" y="392" font-family="sans-serif" font-size="12" fill="#8B948F">중앙공원</text>
+              <!-- 주차 -->
+              <g>
+                <rect x="470" y="236" width="76" height="34" fill="#F6F1E6" stroke="#D7CFBE"/>
+                <text x="483" y="258" font-family="sans-serif" font-size="11" fill="#3B4A50">주차 8대</text>
+              </g>
+              <!-- 나침반 -->
+              <g transform="translate(742 396)">
+                <circle r="16" fill="none" stroke="#C9C0AD"/>
+                <path d="M0 -10 L4 2 L0 -1 L-4 2 Z" fill="#3B4A50"/>
+                <text y="14" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8B948F">N</text>
+              </g>
+            </svg>
+          </div>
+          <div class="map__legend">
+            <span><i></i>한결학원</span>
+            <span><i style="background:#101C24"></i>지하철역</span>
+            <span><i style="background:#C9C0AD"></i>도보 경로</span>
+          </div>
+          <p class="note" style="margin-top:10px">약도는 위치를 설명하기 위한 그림입니다. 실제 도로와 다를 수 있습니다. 정확한 길은 지도 앱에서 “한결학원”으로 검색해 주세요.</p>
+        </div>
+
+        <div>
+          <dl class="info">
+            <div style="grid-column:1/-1">
+              <dt>주소</dt>
+              <dd><b>경기 하남시 미사강변중앙로 00, 3층</b><br>미사역 3번 출구 도보 6분 · 건물 3층 302호</dd>
+            </div>
+            <div>
+              <dt>상담 시간</dt>
+              <dd>평일 14:00–21:00<br>토 10:00–16:00<br>일·공휴일 휴무</dd>
+            </div>
+            <div>
+              <dt>수업 시간</dt>
+              <dd>평일 18:30–22:00<br>토 10:00–17:00</dd>
+            </div>
+            <div>
+              <dt>셔틀</dt>
+              <dd>미사·덕풍 2개 노선<br>오후 6시·8시 수업 기준</dd>
+            </div>
+            <div>
+              <dt>주차</dt>
+              <dd>건물 지하 8대<br>1시간 무료</dd>
+            </div>
+          </dl>
+          <figure class="figure figure--43" style="margin-top:22px">
+            <img src="assets/img/exterior.jpg" alt="저녁 무렵 불이 켜진 학원 건물 외관" loading="lazy">
+            <figcaption>건물 3층. 1층 로비 오른쪽 엘리베이터를 이용하세요.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <div class="shell">
+    <div class="ft__top">
+      <div class="ft__brand">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"></span><span class="brand__word">한결학원</span></a>
+        <p>하남 미사에서 중1부터 고3까지 국어·영어·수학만 가르칩니다. 반 정원 8명, 담당 강사 고정, 교습비 공개.</p>
+      </div>
+      <div class="ft__cols">
+        <div>
+          <h4>교육과정</h4>
+          <a href="curriculum.html#middle">중등부</a>
+          <a href="curriculum.html#high">고등부</a>
+          <a href="curriculum.html#winter">방학특강</a>
+          <a href="curriculum.html#tuition">교습비 게시표</a>
+        </div>
+        <div>
+          <h4>학원</h4>
+          <a href="about.html">학원 소개</a>
+          <a href="about.html#teachers">강사진</a>
+          <a href="results.html">성적·진학 사례</a>
+          <a href="contact.html#way">오시는 길</a>
+        </div>
+        <div>
+          <h4>상담</h4>
+          <a href="tel:0310000000">031-000-0000</a>
+          <a href="contact.html">평일 14:00–21:00</a>
+          <a href="contact.html">토 10:00–16:00</a>
+          <a href="contact.html">설명회 예약</a>
+        </div>
+      </div>
+    </div>
+    <div class="ft__bot">
+      <p>한결학원 · 경기 하남시 미사강변중앙로 00, 3층 · 대표 서정우 · 학원등록번호 제0000호(경기도교육청) · 교습과정: 중등 국어·영어·수학, 고등 국어·영어·수학 · 사업자등록번호 000-00-00000</p>
+      <p><b>식스샵 템플릿 시안.</b> 학원명·강사·수치는 예시이며 실제 학원 정보가 아닙니다.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn--ghost" href="tel:0310000000">전화 상담</a>
+  <a class="btn" href="#booking">진단 예약</a>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
