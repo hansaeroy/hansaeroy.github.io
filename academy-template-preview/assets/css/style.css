@@ -565,7 +565,7 @@ table.data .sub{display:block; color:var(--muted); font-size:11.5px; margin-top:
 }
 @media (max-width:520px){
   .hero h1{font-size:clamp(30px,8.6vw,40px)}
-  .hero__media img{object-position:54% 42%}
+  .hero__media img{object-position:44% 58%}
   .hero h1 .l2{font-size:.78em}
   .stairs{grid-template-columns:1fr}
   .mile li{grid-template-columns:78px minmax(0,1fr)}
