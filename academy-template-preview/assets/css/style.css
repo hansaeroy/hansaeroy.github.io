@@ -267,7 +267,7 @@ body.is-locked{overflow:hidden}
 /* 스티키 분할 */
 .split{display:grid; grid-template-columns:minmax(0,3.4fr) minmax(0,8fr); gap:clamp(28px,5vw,84px)}
 .split__aside{position:sticky; top:calc(var(--hd-h) + 32px); align-self:start}
-.split__aside h2{font-size:clamp(24px,2.5vw,34px); margin-top:14px; line-height:1.38; text-wrap:balance}
+.split__aside h2{font-size:clamp(24px,2.5vw,34px); margin-top:14px; line-height:1.38}
 .split__aside p{margin-top:16px; font-size:14.5px; color:var(--muted)}
 .split__aside .hair__link{margin-top:18px}
 
