@@ -245,6 +245,8 @@ body.is-locked{overflow:hidden}
 /* 헤어라인 리스트 */
 .hair{border-top:1px solid var(--line)}
 .hair--dark{border-color:rgba(255,255,255,.2)}
+.hair--pos .hair__row{align-items:start}
+.hair--pos .hair__a{padding-top:6px}
 .hair__row{
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.86fr); gap:clamp(14px,3vw,56px);
   padding-block:clamp(20px,2.4vw,30px); border-bottom:1px solid var(--line);
