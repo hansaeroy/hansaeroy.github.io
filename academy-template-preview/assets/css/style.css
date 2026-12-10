@@ -1,8 +1,8 @@
 @charset "utf-8";
 
 @font-face{
-  font-family:'Hangyeol Serif';
-  src:url('../fonts/hangyeol-serif.woff2') format('woff2');
+  font-family:'Cheongram Serif';
+  src:url('../fonts/cheongram-serif.woff2') format('woff2');
   font-weight:400; font-style:normal; font-display:swap;
 }
 
@@ -27,7 +27,7 @@
   --cream:#F6F1E6;
 
   --sans:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif;
-  --serif:'Hangyeol Serif','Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','AppleMyungjo',serif;
+  --serif:'Cheongram Serif','Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','AppleMyungjo',serif;
 
   --shell:1320px;
   --gutter:clamp(20px,5vw,64px);
