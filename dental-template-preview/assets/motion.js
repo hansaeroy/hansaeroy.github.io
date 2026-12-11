@@ -203,7 +203,7 @@ const MOTION_CONFIG = {
   var current = -1;
   var PANEL_INFO = [
     { name: '파노라마 촬영', note: '한 장에 전체' },
-    { name: '구강 스캐너', note: '본뜨지 않고' },
+    { name: '구강 스캐너', note: '화면에서 확인' },
     { name: '진료실', note: '3실 · 원장 3인' }
   ];
 
