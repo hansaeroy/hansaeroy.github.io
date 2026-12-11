@@ -14,6 +14,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){window.__errs.push((e.target&&e.target.tagName?e.target.tagName+' '+(e.target.src||e.target.href||''):e.message))},true);</script>
 <script>document.documentElement.classList.add('motion-on');setTimeout(function(){if(!window.MOTION_CONFIG)document.documentElement.classList.remove('motion-on')},1500);</script>
 <script src="assets/motion.js" defer></script>
+<script src="assets/popup.js" defer></script>
 </head>
 <body>
 
@@ -46,6 +47,7 @@
       <a href="contact.html">오시는 길·예약</a>
     </nav>
     <div class="hd__act">
+      <button class="notice-btn" type="button" data-notice-open aria-haspopup="dialog" aria-controls="notice">공지 <b>4</b></button>
       <a class="hd__tel" href="tel:0310000000"><span>전화</span>031-000-0000</a>
       <a class="hd__btn" href="contact.html">예약하기</a>
       <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">
@@ -72,10 +74,10 @@
 <main id="main">
 
   <div class="phead">
-    <div class="shell">
-      <nav class="crumb" aria-label="위치"><a href="index.html">정원치과</a><span>›</span><span>진료 안내</span></nav>
-      <h1>진료 분야와<br>비급여 진료비</h1>
-      <p class="lead">검진·예방, 충치·신경, 임플란트·보철, 교정 네 분야로 나눠 안내합니다. 촬영과 검사로 지금 상태를 확인한 뒤 치료 방법을 정합니다. 가까운 분야부터 보시면 됩니다.</p>
+    <div class="shell" data-scene>
+      <nav class="crumb" aria-label="위치" data-rv><a href="index.html">정원치과</a><span>›</span><span>진료 안내</span></nav>
+      <h1 data-rv>진료 분야와<br>비급여 진료비</h1>
+      <p class="lead" data-rv>검진·예방, 충치·신경, 임플란트·보철, 교정 네 분야로 나눠 안내합니다. 촬영과 검사로 지금 상태를 확인한 뒤 치료 방법을 정합니다. 가까운 분야부터 보시면 됩니다.</p>
     </div>
   </div>
 
@@ -91,96 +93,96 @@
 
       <!-- 검진 -->
       <div class="panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check">
-        <div class="split split--wide">
+        <div class="split split--wide" data-scene data-stagger="80">
           <div class="rows">
-            <div class="rows__row">
+            <div class="rows__row" data-rv>
               <div class="rows__a"><b>이런 경우</b>이가 아프지 않아도 1년에 한 번은 오시는 편이 좋습니다. 잇몸은 아프기 전까지 증상이 거의 없습니다.</div>
             </div>
-            <div class="rows__row">
+            <div class="rows__row" data-rv>
               <div class="rows__a"><b>무엇을 보나</b>치아 하나하나의 마모·금, 잇몸 깊이, 씹는 면의 접촉. 파노라마 촬영으로 뿌리와 잇몸뼈까지 봅니다.</div>
             </div>
-            <div class="rows__row">
+            <div class="rows__row" data-rv>
               <div class="rows__a"><b>기록</b>이번 검진에서 “지켜볼 치아”를 따로 적어 드립니다. 다음 검진에서 같은 자리를 먼저 봅니다.</div>
             </div>
           </div>
           <div>
-            <figure class="figure figure--43">
+            <figure class="figure figure--43" data-rv>
               <img src="assets/img/tray.jpg" alt="흰 천 위에 순서대로 놓인 치과 기구" loading="lazy">
               <figcaption>검진에 쓰는 기구는 환자마다 교체하고 소독합니다.</figcaption>
             </figure>
-            <p class="note" style="margin-top:14px">스케일링은 1년에 1회 건강보험 적용입니다(만 19세 이상). 검진·스케일링 비용은 급여 기준을 따릅니다.</p>
+            <p class="note" style="margin-top:14px" data-rv>스케일링은 1년에 1회 건강보험 적용입니다(만 19세 이상). 검진·스케일링 비용은 급여 기준을 따릅니다.</p>
           </div>
         </div>
       </div>
 
       <!-- 충치 -->
       <div class="panel" id="panel-cavity" role="tabpanel" aria-labelledby="tab-cavity" hidden>
-        <div class="split split--wide">
+        <div class="split split--wide" data-scene data-stagger="80">
           <div class="rows">
-            <div class="rows__row">
+            <div class="rows__row" data-rv>
               <div class="rows__a"><b>이런 경우</b>찬물에 시리고, 씹을 때 욱신거리고, 치아 사이가 까맣게 보일 때. 통증이 없어도 촬영에서 발견되는 충치가 있습니다.</div>
             </div>
-            <div class="rows__row">
+            <div class="rows__row" data-rv>
               <div class="rows__a"><b>무엇을 보나</b>충치가 상아질까지 갔는지, 신경까지 닿았는지. 신경까지 닿지 않았으면 레진으로 채우고 끝냅니다.</div>
             </div>
-            <div class="rows__row">
+            <div class="rows__row" data-rv>
               <div class="rows__a"><b>신경치료</b>신경을 지워야 하는 경우에는 이유를 먼저 설명합니다. 신경치료 후에는 크라운이 필요해 비용이 달라지므로 미리 말씀드립니다.</div>
             </div>
           </div>
           <div>
-            <figure class="figure figure--43">
+            <figure class="figure figure--43" data-rv>
               <img src="assets/img/scan.jpg" alt="구강 스캐너로 치아 모형을 스캔하는 장갑 낀 손" loading="lazy">
               <figcaption>구강 스캐너로 본을 뜨면, 보철이 들어갈 자리를 화면에서 같이 확인할 수 있습니다.</figcaption>
             </figure>
-            <p class="note" style="margin-top:14px">치료 횟수는 충치의 깊이와 위치에 따라 다릅니다. 아래 진료비 표의 “횟수”는 평균이 아니라 보통의 경우입니다.</p>
+            <p class="note" style="margin-top:14px" data-rv>치료 횟수는 충치의 깊이와 위치에 따라 다릅니다. 아래 진료비 표의 “횟수”는 평균이 아니라 보통의 경우입니다.</p>
           </div>
         </div>
       </div>
 
       <!-- 임플란트 -->
       <div class="panel" id="panel-implant" role="tabpanel" aria-labelledby="tab-implant" hidden>
-        <div class="split split--wide">
+        <div class="split split--wide" data-scene data-stagger="80">
           <div class="rows">
-            <div class="rows__row">
+            <div class="rows__row" data-rv>
               <div class="rows__a"><b>이런 경우</b>이가 빠진 자리가 오래되었거나, 뿌리가 갈라져 뽑아야 할 때. 앞니가 깨져 붙일 수 없을 때도 여기서 시작합니다.</div>
             </div>
-            <div class="rows__row">
+            <div class="rows__row" data-rv>
               <div class="rows__a"><b>먼저 비교</b>브릿지·틀니와 기간·비용·관리 방법을 나란히 적어 드리고, 환자분이 고르십니다.</div>
             </div>
-            <div class="rows__row">
+            <div class="rows__row" data-rv>
               <div class="rows__a"><b>수술 뒤</b>수술은 김도현 대표원장이 직접 합니다. 다음 날 전화로 붓기와 통증을 확인하고, 7~10일 뒤 실밥을 풉니다.</div>
             </div>
           </div>
           <div>
-            <figure class="figure figure--43">
+            <figure class="figure figure--43" data-rv>
               <img src="assets/img/room.jpg" alt="큰 창가에 놓인 치과 진료 의자와 기구" loading="lazy">
               <figcaption>수술은 두 번째 진료실에서 합니다. 창가 자리라 낮에는 조명을 줄입니다.</figcaption>
             </figure>
-            <p class="note" style="margin-top:14px">뼈가 부족한 경우 뼈이식이 더해질 수 있고, 그러면 기간과 비용이 늘어납니다. 촬영 전에는 확정해서 말씀드리지 않습니다.</p>
+            <p class="note" style="margin-top:14px" data-rv>뼈가 부족한 경우 뼈이식이 더해질 수 있고, 그러면 기간과 비용이 늘어납니다. 촬영 전에는 확정해서 말씀드리지 않습니다.</p>
           </div>
         </div>
       </div>
 
       <!-- 교정 -->
       <div class="panel" id="panel-ortho" role="tabpanel" aria-labelledby="tab-ortho" hidden>
-        <div class="split split--wide">
+        <div class="split split--wide" data-scene data-stagger="80">
           <div class="rows">
-            <div class="rows__row">
+            <div class="rows__row" data-rv>
               <div class="rows__a"><b>이런 경우</b>이가 겹쳐 칫솔이 닿지 않거나, 앞니가 튀어나와 입이 잘 다물어지지 않을 때. 턱관절 소리나 한쪽 씹기도 함께 봅니다.</div>
             </div>
-            <div class="rows__row">
+            <div class="rows__row" data-rv>
               <div class="rows__a"><b>무엇을 보나</b>구강 스캔과 촬영으로 배열·맞물림·뼈를 확인한 뒤, 검사 결과로 장치와 예상 기간을 안내합니다.</div>
             </div>
-            <div class="rows__row">
+            <div class="rows__row" data-rv>
               <div class="rows__a"><b>기간</b>보통 18~30개월입니다. 조정은 4주 간격으로 오시고, 마지막 6개월은 유지장치를 끼고 지냅니다.</div>
             </div>
           </div>
           <div>
-            <figure class="figure figure--43">
+            <figure class="figure figure--43" data-rv>
               <img src="assets/img/consult.jpg" alt="모니터의 구강 촬영 사진을 가리키며 환자에게 설명하는 원장" loading="lazy">
               <figcaption>교정 상담은 검사 뒤 30분을 잡습니다. 방법이 두 가지 이상이면 둘 다 적어 드립니다.</figcaption>
             </figure>
-            <p class="note" style="margin-top:14px">교정은 건강보험이 적용되지 않습니다. 검사비와 장치비, 조정 시 비용을 나눠서 안내합니다.</p>
+            <p class="note" style="margin-top:14px" data-rv>교정은 건강보험이 적용되지 않습니다. 검사비와 장치비, 조정 시 비용을 나눠서 안내합니다.</p>
           </div>
         </div>
       </div>
@@ -189,13 +191,13 @@
 
   <!-- 진료 과정 -->
   <section class="sec sec--ink sec--line">
-    <div class="shell">
-      <div class="head rv">
+    <div class="shell" data-scene data-stagger="70">
+      <div class="head">
         <div>
-          <span class="label">진료 과정</span>
-          <h2>첫 방문은<br>이렇게 진행됩니다</h2>
+          <span class="label" data-rv>진료 과정</span>
+          <h2 data-rv>첫 방문은<br>이렇게 진행됩니다</h2>
         </div>
-        <p class="lead">첫 방문은 대개 30분입니다. 촬영과 설명에 20분, 결정에 10분을 씁니다.</p>
+        <p class="lead" data-rv>첫 방문은 대개 30분입니다. 촬영과 설명에 20분, 결정에 10분을 씁니다.</p>
       </div>
       <div class="steps rv" style="margin-top:clamp(30px,3.6vw,50px)">
         <div class="step">
@@ -224,16 +226,16 @@
 
   <!-- 진료비 -->
   <section class="sec" id="fee">
-    <div class="shell">
-      <div class="head rv">
+    <div class="shell" data-scene data-stagger="70">
+      <div class="head">
         <div>
-          <span class="label">비급여 진료비</span>
-          <h2>진료 항목과<br>비용 범위</h2>
+          <span class="label" data-rv>비급여 진료비</span>
+          <h2 data-rv>진료 항목과<br>비용 범위</h2>
         </div>
-        <p class="lead">건강보험이 적용되지 않는 항목입니다. 재료와 범위에 따라 달라지므로 범위로 적었습니다.</p>
+        <p class="lead" data-rv>건강보험이 적용되지 않는 항목입니다. 재료와 범위에 따라 달라지므로 범위로 적었습니다.</p>
       </div>
 
-      <div class="tablewrap rv" style="margin-top:clamp(26px,3.2vw,42px)">
+      <div class="tablewrap" style="margin-top:clamp(26px,3.2vw,42px)" data-rv>
         <table class="data">
           <caption>2026년 12월 기준 예시 금액입니다. 실제 게시 금액은 접수대와 이 표에 같은 값으로 적습니다. 치료 전에 다시 안내드립니다.</caption>
           <thead>
@@ -250,31 +252,31 @@
           </tbody>
         </table>
       </div>
-      <p class="note" style="margin-top:14px">위 금액은 예시입니다. 같은 치료라도 치아 상태, 재료, 뼈이식 여부에 따라 달라지고, 달라지는 경우에는 시작 전에 다시 적어 드립니다.</p>
+      <p class="note" style="margin-top:14px" data-rv>위 금액은 예시입니다. 같은 치료라도 치아 상태, 재료, 뼈이식 여부에 따라 달라지고, 달라지는 경우에는 시작 전에 다시 적어 드립니다.</p>
     </div>
   </section>
 
   <!-- 장비 -->
   <section class="sec sec--paper sec--line">
-    <div class="shell split">
-      <div class="aside rv">
-        <span class="label">검사 장비</span>
-        <h2>촬영한 화면을<br>함께 봅니다</h2>
-        <p>촬영한 영상을 모니터로 같이 보면서, 어느 치아의 어느 부분인지 짚어 드립니다.</p>
+    <div class="shell split" data-scene>
+      <div class="aside">
+        <span class="label" data-rv>검사 장비</span>
+        <h2 data-rv>촬영한 화면을<br>함께 봅니다</h2>
+        <p data-rv>촬영한 영상을 모니터로 같이 보면서, 어느 치아의 어느 부분인지 짚어 드립니다.</p>
       </div>
-      <div class="rv">
+      <div>
         <div class="rows">
-          <div class="rows__row">
+          <div class="rows__row" data-rv>
             <div class="rows__a"><b>파노라마 촬영</b>위아래 턱과 잇몸뼈, 사랑니 위치까지 한 장에 담습니다. 첫 방문에 기본으로 찍습니다.</div>
           </div>
-          <div class="rows__row">
+          <div class="rows__row" data-rv>
             <div class="rows__a"><b>구강 스캐너</b>입안을 스캔해 모형을 화면으로 확인합니다. 보철·교정에 씁니다.</div>
           </div>
-          <div class="rows__row">
+          <div class="rows__row" data-rv>
             <div class="rows__a"><b>치과용 CT</b>임플란트·매복 사랑니처럼 뼈와 신경관을 봐야 할 때만 촬영합니다.</div>
           </div>
         </div>
-        <figure class="figure figure--169" style="margin-top:24px">
+        <figure class="figure figure--169" style="margin-top:24px" data-rv>
           <img src="assets/img/ct.jpg" alt="어두운 진료실 모니터에 띄운 파노라마 촬영 영상" loading="lazy">
           <figcaption><b>파노라마 촬영</b>촬영 영상은 모니터로 같이 봅니다. 필요하면 캡처해서 드립니다.</figcaption>
         </figure>
@@ -284,13 +286,13 @@
 
   <!-- CTA -->
   <section class="sec sec--sm sec--line">
-    <div class="shell hours-cta rv">
+    <div class="shell hours-cta" data-scene>
       <div>
-        <span class="label">예약</span>
-        <h2 style="margin-top:18px">어디가 아픈지만<br>알려주셔도 됩니다</h2>
-        <p class="lead" style="margin-top:20px;max-width:34em">접수할 때 증상을 듣고 필요한 검사부터 안내합니다. 진료과를 미리 고르지 않으셔도 됩니다.</p>
+        <span class="label" data-rv>예약</span>
+        <h2 style="margin-top:18px" data-rv>어디가 아픈지만<br>알려주셔도 됩니다</h2>
+        <p class="lead" style="margin-top:20px;max-width:34em" data-rv>접수할 때 증상을 듣고 필요한 검사부터 안내합니다. 진료과를 미리 고르지 않으셔도 됩니다.</p>
       </div>
-      <div class="cta-card">
+      <div class="cta-card" data-rv>
         <h3>진료 시간</h3>
         <p>평일 09:30–18:30 · 화·목 21:00까지<br>토 09:30–13:00 · 일·공휴일 휴진</p>
         <a class="btn btn--wide" href="contact.html#booking">예약 신청서 작성 <span class="btn__a" aria-hidden="true">→</span></a>

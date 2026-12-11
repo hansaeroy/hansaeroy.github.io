@@ -14,6 +14,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){window.__errs.push((e.target&&e.target.tagName?e.target.tagName+' '+(e.target.src||e.target.href||''):e.message))},true);</script>
 <script>document.documentElement.classList.add('motion-on');setTimeout(function(){if(!window.MOTION_CONFIG)document.documentElement.classList.remove('motion-on')},1500);</script>
 <script src="assets/motion.js" defer></script>
+<script src="assets/popup.js" defer></script>
 </head>
 <body>
 
@@ -46,6 +47,7 @@
       <a href="contact.html">오시는 길·예약</a>
     </nav>
     <div class="hd__act">
+      <button class="notice-btn" type="button" data-notice-open aria-haspopup="dialog" aria-controls="notice">공지 <b>4</b></button>
       <a class="hd__tel" href="tel:0310000000"><span>전화</span>031-000-0000</a>
       <a class="hd__btn" href="contact.html">예약하기</a>
       <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">
@@ -72,22 +74,22 @@
 <main id="main">
 
   <div class="phead">
-    <div class="shell">
-      <nav class="crumb" aria-label="위치"><a href="index.html">정원치과</a><span>›</span><span>의료진</span></nav>
-      <h1>원장 3인의<br>약력과 진료 분야</h1>
-      <p class="lead">구강악안면외과·교정과·보존과 전문의 세 명이 진료합니다. 임플란트와 교정처럼 오래 걸리는 치료는 담당 원장이 바뀌지 않습니다. 바뀌어야 하는 경우에는 미리 말씀드립니다.</p>
+    <div class="shell" data-scene>
+      <nav class="crumb" aria-label="위치" data-rv><a href="index.html">정원치과</a><span>›</span><span>의료진</span></nav>
+      <h1 data-rv>원장 3인의<br>약력과 진료 분야</h1>
+      <p class="lead" data-rv>구강악안면외과·교정과·보존과 전문의 세 명이 진료합니다. 임플란트와 교정처럼 오래 걸리는 치료는 담당 원장이 바뀌지 않습니다. 바뀌어야 하는 경우에는 미리 말씀드립니다.</p>
     </div>
   </div>
 
   <!-- 김도현 -->
   <section class="sec">
-    <div class="shell split split--doc">
-      <div class="rv">
-        <span class="label">대표원장</span>
-        <h2 class="doc__name">김도현</h2>
-        <p class="doc__role">구강악안면외과 전문의 · 임플란트·발치</p>
-        <p class="doc__say">“수술 전에 뼈 상태와 잇몸부터 확인합니다. 임플란트가 필요 없는 경우에는 브릿지나 틀니를 먼저 안내드립니다.”</p>
-        <figure class="figure figure--43" style="margin-top:26px">
+    <div class="shell split split--doc" data-scene>
+      <div>
+        <span class="label" data-rv>대표원장</span>
+        <h2 class="doc__name" data-rv>김도현</h2>
+        <p class="doc__role" data-rv>구강악안면외과 전문의 · 임플란트·발치</p>
+        <p class="doc__say" data-rv>“수술 전에 뼈 상태와 잇몸부터 확인합니다. 임플란트가 필요 없는 경우에는 브릿지나 틀니를 먼저 안내드립니다.”</p>
+        <figure class="figure figure--43" style="margin-top:26px" data-rv>
           <img src="assets/img/consult.jpg" alt="촬영 사진을 모니터에 띄워 놓고 환자에게 설명하는 모습" loading="lazy">
           <figcaption>상담실에서. 수술 전에는 촬영 사진을 함께 봅니다.</figcaption>
         </figure>
@@ -113,14 +115,14 @@
 
   <!-- 이서현 -->
   <section class="sec sec--paper sec--line">
-    <div class="shell split split--doc">
-      <div class="rv">
-        <span class="label">원장</span>
-        <h2 class="doc__name">이서현</h2>
-        <p class="doc__role">교정과 전문의 · 교정·소아</p>
-        <p class="doc__say">“교정은 2년 넘게 이어지는 치료입니다. 첫 상담에서 기간과 조정 일정, 비용을 먼저 말씀드립니다.”</p>
-        <p class="lead" style="margin-top:20px;max-width:30em">중간에 그만두시면 남은 기간을 계산해 환불 기준대로 정산합니다. 이 기준도 상담 때 함께 안내합니다.</p>
-        <figure class="figure figure--43" style="margin-top:26px">
+    <div class="shell split split--doc" data-scene>
+      <div>
+        <span class="label" data-rv>원장</span>
+        <h2 class="doc__name" data-rv>이서현</h2>
+        <p class="doc__role" data-rv>교정과 전문의 · 교정·소아</p>
+        <p class="doc__say" data-rv>“교정은 2년 넘게 이어지는 치료입니다. 첫 상담에서 기간과 조정 일정, 비용을 먼저 말씀드립니다.”</p>
+        <p class="lead" style="margin-top:20px;max-width:30em" data-rv>중간에 그만두시면 남은 기간을 계산해 환불 기준대로 정산합니다. 이 기준도 상담 때 함께 안내합니다.</p>
+        <figure class="figure figure--43" style="margin-top:26px" data-rv>
           <img src="assets/img/scan.jpg" alt="구강 스캐너로 치아 모형을 스캔하는 장갑 낀 손" loading="lazy">
           <figcaption>교정 전 구강 스캔. 배열과 맞물림을 화면에서 확인합니다.</figcaption>
         </figure>
@@ -146,14 +148,14 @@
 
   <!-- 박준 -->
   <section class="sec">
-    <div class="shell split split--doc">
-      <div class="rv">
-        <span class="label">원장</span>
-        <h2 class="doc__name">박준</h2>
-        <p class="doc__role">보존과 전문의 · 충치·신경·보철</p>
-        <p class="doc__say">“충치는 원인을 확인한 뒤 치료합니다. 살릴 수 있는 치아는 살리는 쪽으로 먼저 계산합니다.”</p>
-        <p class="lead" style="margin-top:20px;max-width:30em">충치와 신경치료, 크라운을 맡습니다. 발치가 필요하면 그 이유를 촬영 화면으로 보여드립니다.</p>
-        <figure class="figure figure--43" style="margin-top:26px">
+    <div class="shell split split--doc" data-scene>
+      <div>
+        <span class="label" data-rv>원장</span>
+        <h2 class="doc__name" data-rv>박준</h2>
+        <p class="doc__role" data-rv>보존과 전문의 · 충치·신경·보철</p>
+        <p class="doc__say" data-rv>“충치는 원인을 확인한 뒤 치료합니다. 살릴 수 있는 치아는 살리는 쪽으로 먼저 계산합니다.”</p>
+        <p class="lead" style="margin-top:20px;max-width:30em" data-rv>충치와 신경치료, 크라운을 맡습니다. 발치가 필요하면 그 이유를 촬영 화면으로 보여드립니다.</p>
+        <figure class="figure figure--43" style="margin-top:26px" data-rv>
           <img src="assets/img/room.jpg" alt="큰 창가에 놓인 치과 진료 의자와 기구" loading="lazy">
           <figcaption>첫 번째 진료실. 충치 치료와 신경치료를 합니다.</figcaption>
         </figure>
@@ -179,15 +181,15 @@
 
   <!-- 역할 분담 -->
   <section class="sec sec--ink sec--line">
-    <div class="shell">
-      <div class="head rv">
+    <div class="shell" data-scene data-stagger="70">
+      <div class="head">
         <div>
-          <span class="label">역할</span>
-          <h2>진료 항목별<br>담당 원장</h2>
+          <span class="label" data-rv>역할</span>
+          <h2 data-rv>진료 항목별<br>담당 원장</h2>
         </div>
-        <p class="lead">검진은 세 명이 돌아가며 보고, 전문 치료는 해당 원장이 맡습니다. 담당이 바뀌는 경우에는 다음 예약 때 미리 말씀드립니다.</p>
+        <p class="lead" data-rv>검진은 세 명이 돌아가며 보고, 전문 치료는 해당 원장이 맡습니다. 담당이 바뀌는 경우에는 다음 예약 때 미리 말씀드립니다.</p>
       </div>
-      <div class="tablewrap rv" style="margin-top:clamp(26px,3.2vw,42px)">
+      <div class="tablewrap" style="margin-top:clamp(26px,3.2vw,42px)" data-rv>
         <table class="data">
           <caption>검진은 순환으로, 전문 치료는 담당 원장이 맡습니다.</caption>
           <thead><tr><th scope="col">진료</th><th scope="col">담당</th><th scope="col">비고</th></tr></thead>
@@ -205,13 +207,13 @@
 
   <!-- CTA -->
   <section class="sec sec--sm sec--line">
-    <div class="shell hours-cta rv">
+    <div class="shell hours-cta" data-scene>
       <div>
-        <span class="label">상담</span>
-        <h2 style="margin-top:18px">원장을 지정해서<br>예약하실 수 있습니다</h2>
-        <p class="lead" style="margin-top:20px;max-width:34em">특정 원장의 진료를 원하시면 예약할 때 말씀해 주세요. 그 원장의 진료일로 시간을 잡아 드립니다.</p>
+        <span class="label" data-rv>상담</span>
+        <h2 style="margin-top:18px" data-rv>원장을 지정해서<br>예약하실 수 있습니다</h2>
+        <p class="lead" style="margin-top:20px;max-width:34em" data-rv>특정 원장의 진료를 원하시면 예약할 때 말씀해 주세요. 그 원장의 진료일로 시간을 잡아 드립니다.</p>
       </div>
-      <div class="cta-card">
+      <div class="cta-card" data-rv>
         <h3>예약 문의</h3>
         <p>평일 09:30–18:30 · 화·목 21:00까지<br>토 09:30–13:00</p>
         <a class="btn btn--wide" href="contact.html#booking">예약 신청서 작성 <span class="btn__a" aria-hidden="true">→</span></a>

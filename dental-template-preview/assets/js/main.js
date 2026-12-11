@@ -96,6 +96,8 @@
         t.tabIndex = on ? 0 : -1;
         var panel = document.getElementById(t.getAttribute('aria-controls'));
         if (panel) panel.hidden = !on;
+        /* 새로 보이는 패널은 스크롤을 기다리지 않고 바로 열립니다 */
+        if (on && panel && window.jwReveal) window.jwReveal(panel);
       });
       if (push !== false) history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
     };
@@ -202,6 +204,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 3600);
   };
+  window.jwToast = showToast;   /* 공지 팝업(assets/popup.js)에서도 같은 토스트를 씁니다 */
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-link-slot]'), function (a) {
     a.addEventListener('click', function (e) {

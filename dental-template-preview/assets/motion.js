@@ -6,13 +6,26 @@
    · lerp                     → 패럴렉스가 목표 지점을 따라붙는 부드러움
                                 (0.04 = 아주 느긋하게, 0.09 = 기본, 0.2 = 즉각)
    · mobileScale              → 900px 이하에서 패럴렉스 강도 배율
+
+   ── 순차 장면 리빌 ──
+   · staggerMs                → 한 장면 안에서 다음 항목이 열리는 간격(ms)
+                                (사진 → 제목 → 설명 → 항목 1·2·3 순서)
+   · revealDistance           → 항목이 나타날 때 아래에서 올라오는 거리(px)
+   · revealDuration           → 한 항목이 나타나는 데 걸리는 시간(ms)
+   · sceneStartAt             → 화면 아래 몇 % 지점에서 장면이 시작될지 (0.88 = 88%)
+   · 장면 표시 방법           → 감싸는 요소에 data-scene, 순서대로 열릴 요소에 data-rv
+                                장면마다 간격을 다르게 하려면 data-stagger="60"
+
+   ── 공지 슬라이드 팝업 (assets/popup.js 가 읽습니다) ──
+   · popupEnabled             → false면 저절로 열리지 않음 (헤더 '공지' 버튼으로는 열림)
+   · popupDelayMs             → 페이지를 연 뒤 팝업이 열리기까지(ms)
+   · popupHideHours           → '오늘 그만 보기'로 닫은 뒤 다시 뜨지 않을 시간
+
    · hero.delay               → 첫 화면 진입을 몇 ms 뒤에 시작할지
    · hero.bgSpeed             → 히어로 배경(옅은 실내 사진)이 스크롤을 따라가는 정도
    · hero.imgSpeed            → 히어로 앞쪽 인물 사진이 배경과 엇갈리는 정도
    · hero.textSpeed           → 영문 타이포(JEONGWON)가 사진과 엇갈리는 정도
    · hero.capSpeed            → 사진 위 카드가 움직이는 정도
-   · reveal.distance          → 섹션이 나타날 때 올라오는 거리(px)
-   · reveal.startAt           → 화면 아래에서 몇 % 지점에서 나타날지 (0.9 = 90%)
    · showcase.panelDuration   → 장비 쇼케이스 한 장면에 머무는 스크롤 길이(화면 높이 배수)
    · showcase.imgSpeed        → 장면 사진이 프레임 안에서 움직이는 거리(px)
    · showcase.copySpeed       → 글 컬럼이 사진과 엇갈리는 거리(px)
@@ -28,6 +41,12 @@ const MOTION_CONFIG = {
   lerp: 0.085,
   mobileScale: 0.5,
 
+  /* 순차 장면 리빌 — 한 장면씩 사진 → 제목 → 설명 → 항목 순서로 열립니다 */
+  staggerMs: 90,
+  revealDistance: 26,
+  revealDuration: 900,
+  sceneStartAt: 0.88,
+
   hero: {
     enabled: true,
     delay: 80,
@@ -36,8 +55,6 @@ const MOTION_CONFIG = {
     textSpeed: 0.12,    /* ③ 영문 타이포 겹 — 사진과 반대 결 */
     capSpeed: 0.36      /* ④ 카드 겹 — 가장 앞 */
   },
-
-  reveal: { enabled: true, distance: 26, startAt: 0.9 },
 
   showcase: {
     enabled: true,
@@ -50,7 +67,12 @@ const MOTION_CONFIG = {
 
   band: { enabled: true, bgSpeed: 0.26, textSpeed: 0.14, maxTravel: 54 },
 
-  figure: { enabled: true, imgSpeed: 0.13 }
+  figure: { enabled: true, imgSpeed: 0.13 },
+
+  /* 공지 슬라이드 팝업 — 문구는 assets/popup.js 의 POPUP_SLIDES 에서 */
+  popupEnabled: true,
+  popupDelayMs: 1400,
+  popupHideHours: 24
 };
 
 (function () {
@@ -77,23 +99,77 @@ const MOTION_CONFIG = {
     });
   }
 
-  /* ---------- ③ 스크롤 리빌 (섹션 · 목록 · 아코디언) ---------- */
-  var rvs = [].slice.call(document.querySelectorAll('.rv'));
-  rvs.forEach(function (el) { el.style.setProperty('--rv-y', C.reveal.distance + 'px'); });
-  if (C.reveal.enabled && 'IntersectionObserver' in window) {
+  /* ---------- ② 순차 장면 리빌 ----------
+     .rv                 → 블록째 한 번에
+     [data-scene] 안의 [data-rv] → 사진 → 제목 → 설명 → 항목 순서로 staggerMs 간격
+     .rv 안의 목록 행     → 같은 간격으로 순차 (행 2·3·4…) */
+  var rvBoxes = [].slice.call(document.querySelectorAll('.rv'));
+  var scenes = [].slice.call(document.querySelectorAll('[data-scene], .scene-mo'));
+
+  function sceneStep(sc) {
+    var v = parseFloat(sc.getAttribute('data-stagger'));
+    return isNaN(v) ? C.staggerMs : v;
+  }
+
+  scenes.forEach(function (sc) {
+    var items = [].slice.call(sc.querySelectorAll('[data-rv]'));
+    if (!items.length) {
+      items = [].slice.call(sc.children);
+      items.forEach(function (el) { el.setAttribute('data-rv', ''); });
+    }
+    var step = sceneStep(sc);
+    items.forEach(function (el, i) {
+      el.style.setProperty('--rv-y', C.revealDistance + 'px');
+      el.style.setProperty('--rv-t', C.revealDuration + 'ms');
+      el.style.setProperty('--rv-d', Math.round(i * step) + 'ms');
+    });
+  });
+
+  /* .rv 안의 행 목록은 CSS가 개별로 감추므로, 지연만 여기서 계산해 넣습니다 */
+  var LIST_ROWS = '.rows__row,.rail__item,.step,.faq details,.mile li,.doc__list li';
+  rvBoxes.forEach(function (box) {
+    [].slice.call(box.querySelectorAll(LIST_ROWS)).forEach(function (el, i) {
+      if (el.closest('[data-scene]')) return;
+      el.style.setProperty('--rv-d', Math.round(i * C.staggerMs) + 'ms');
+    });
+  });
+
+  function revealAll() {
+    rvBoxes.forEach(function (el) { el.classList.add('is-in'); });
+    scenes.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* 탭으로 새로 드러나는 내용(진료 분야 등)은 스크롤을 기다리지 않고 바로 열어 줍니다.
+     assets/js/main.js 가 탭을 바꿈 때 호출합니다. */
+  window.jwReveal = function (root) {
+    if (!root) return;
+    var list = [].slice.call(root.querySelectorAll('[data-scene],.rv'));
+    if (root.matches && root.matches('[data-scene],.rv')) list.push(root);
+    requestAnimationFrame(function () {
+      list.forEach(function (el) { el.classList.add('is-in'); });
+    });
+  };
+
+  if ('IntersectionObserver' in window) {
+    var margin = '0px 0px -' + Math.round((1 - C.sceneStartAt) * 100) + '% 0px';
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         en.target.classList.add('is-in');
         io.unobserve(en.target);
       });
-    }, { rootMargin: '0px 0px -' + Math.round((1 - C.reveal.startAt) * 100) + '% 0px', threshold: 0.05 });
-    rvs.forEach(function (el) { io.observe(el); });
+    }, { rootMargin: margin, threshold: 0.02 });
+
+    rvBoxes.forEach(function (el) {
+      el.style.setProperty('--rv-y', C.revealDistance + 'px');
+      io.observe(el);
+    });
+    scenes.forEach(function (el) { io.observe(el); });
   } else {
-    rvs.forEach(function (el) { el.classList.add('is-in'); });
+    revealAll();
   }
 
-  /* ---------- ② 패럴렉스 엔진 ----------
+  /* ---------- ③ 패럴렉스 엔진 ----------
      겹마다 속도(speed)와 방향(dir)이 다릅니다.
      dir:+1 = 화면보다 느리게 따라감(배경·사진) / dir:-1 = 화면보다 빠르게 앞서감(글자·카드)
      이동량 y = -p * speed * 화면높이 * dir  (p = 요소 중심이 화면 중심에서 얼마나 떨어졌는지) */

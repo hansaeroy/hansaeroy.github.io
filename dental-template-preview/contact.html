@@ -14,6 +14,7 @@
 <script>window.__errs=[];addEventListener('error',function(e){window.__errs.push((e.target&&e.target.tagName?e.target.tagName+' '+(e.target.src||e.target.href||''):e.message))},true);</script>
 <script>document.documentElement.classList.add('motion-on');setTimeout(function(){if(!window.MOTION_CONFIG)document.documentElement.classList.remove('motion-on')},1500);</script>
 <script src="assets/motion.js" defer></script>
+<script src="assets/popup.js" defer></script>
 </head>
 <body>
 
@@ -46,6 +47,7 @@
       <a href="contact.html" aria-current="page">오시는 길·예약</a>
     </nav>
     <div class="hd__act">
+      <button class="notice-btn" type="button" data-notice-open aria-haspopup="dialog" aria-controls="notice">공지 <b>4</b></button>
       <a class="hd__tel" href="tel:0310000000"><span>전화</span>031-000-0000</a>
       <a class="hd__btn" href="contact.html">예약하기</a>
       <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">
@@ -72,32 +74,32 @@
 <main id="main">
 
   <div class="phead">
-    <div class="shell">
-      <nav class="crumb" aria-label="위치"><a href="index.html">정원치과</a><span>›</span><span>오시는 길·예약</span></nav>
-      <h1>오시는 길과<br>예약 안내</h1>
-      <p class="lead">하남풍산역 2번 출구에서 도보 6분, 건물 2층입니다. 급한 통증은 전화가 더 빠르고, 그 외에는 아래 신청서를 남겨 주시면 다음 진료일 안내까지 문자로 회신드립니다.</p>
+    <div class="shell" data-scene>
+      <nav class="crumb" aria-label="위치" data-rv><a href="index.html">정원치과</a><span>›</span><span>오시는 길·예약</span></nav>
+      <h1 data-rv>오시는 길과<br>예약 안내</h1>
+      <p class="lead" data-rv>하남풍산역 2번 출구에서 도보 6분, 건물 2층입니다. 급한 통증은 전화가 더 빠르고, 그 외에는 아래 신청서를 남겨 주시면 다음 진료일 안내까지 문자로 회신드립니다.</p>
     </div>
   </div>
 
   <!-- 예약 -->
   <section class="sec" id="booking">
-    <div class="shell split">
-      <div class="rv">
-        <span class="label">예약</span>
-        <h2 style="margin-top:18px">어떤 진료로<br>오시나요?</h2>
-        <p class="lead" style="margin-top:20px;max-width:30em">네 가지 중 하나만 고르시면 됩니다. 정확하지 않아도 괜찮습니다. 접수할 때 다시 확인합니다.</p>
+    <div class="shell split" data-scene data-stagger="80">
+      <div>
+        <span class="label" data-rv>예약</span>
+        <h2 style="margin-top:18px" data-rv>어떤 진료로<br>오시나요?</h2>
+        <p class="lead" style="margin-top:20px;max-width:30em" data-rv>네 가지 중 하나만 고르시면 됩니다. 정확하지 않아도 괜찮습니다. 접수할 때 다시 확인합니다.</p>
         <div class="rows rows--single" style="margin-top:26px">
-          <div class="rows__row">
+          <div class="rows__row" data-rv>
             <div class="rows__a"><b>전화</b><a href="tel:0310000000" style="border-bottom:1px solid var(--line-2)">031-000-0000</a> · 평일 09:30–18:30, 화·목 21:00까지</div>
           </div>
-          <div class="rows__row">
+          <div class="rows__row" data-rv>
             <div class="rows__a"><b>문자</b>같은 번호로 남겨 주세요. 진료 중에는 받지 못합니다. 확인 후 회신드립니다.</div>
           </div>
-          <div class="rows__row">
+          <div class="rows__row" data-rv>
             <div class="rows__a"><b>방문</b>경기 하남시 풍산중앙로 00, 2층 · 하남풍산역 2번 출구 도보 6분</div>
           </div>
         </div>
-        <p class="note" style="margin-top:18px">응급 상황(얼굴이 붓고 열이 나는 경우, 출혈이 멈추지 않는 경우)은 119 또는 가까운 응급실을 먼저 이용해 주세요.</p>
+        <p class="note" style="margin-top:18px" data-rv>응급 상황(얼굴이 붓고 열이 나는 경우, 출혈이 멈추지 않는 경우)은 119 또는 가까운 응급실을 먼저 이용해 주세요.</p>
       </div>
 
       <div class="rv">
@@ -200,13 +202,13 @@
 
   <!-- 절차 -->
   <section class="sec sec--paper sec--line">
-    <div class="shell">
-      <div class="head rv">
+    <div class="shell" data-scene data-stagger="70">
+      <div class="head">
         <div>
-          <span class="label">진행 순서</span>
-          <h2>예약 절차</h2>
+          <span class="label" data-rv>진행 순서</span>
+          <h2 data-rv>예약 절차</h2>
         </div>
-        <p class="lead">첫 방문은 30분 안쪽입니다. 검사와 설명에 20분, 결정에 10분을 씁니다.</p>
+        <p class="lead" data-rv>첫 방문은 30분 안쪽입니다. 검사와 설명에 20분, 결정에 10분을 씁니다.</p>
       </div>
       <div class="steps rv" style="margin-top:clamp(30px,3.6vw,50px)">
         <div class="step">
@@ -235,13 +237,13 @@
 
   <!-- FAQ -->
   <section class="sec">
-    <div class="shell split split--faq">
-      <div class="aside rv">
-        <span class="label">자주 묻는 질문</span>
-        <h2>오시기 전에<br>많이 물으시는 것</h2>
-        <p>여기에 없는 질문은 전화로 물어보세요. 접수할 때 바로 답해 드립니다.</p>
+    <div class="shell split split--faq" data-scene>
+      <div class="aside">
+        <span class="label" data-rv>자주 묻는 질문</span>
+        <h2 data-rv>오시기 전에<br>많이 물으시는 것</h2>
+        <p data-rv>여기에 없는 질문은 전화로 물어보세요. 접수할 때 바로 답해 드립니다.</p>
       </div>
-      <div class="faq rv">
+      <div class="faq" data-rv>
         <details open>
           <summary>상담만 받고 그냥 나와도 되나요?</summary>
           <div class="ans"><p>네. 상담만 받고 결정하지 않으셔도 됩니다. 상담 자리에서 치료를 권하는 말은 하지 않습니다. 촬영과 설명까지는 보험 적용 검진 비용만 받습니다.</p></div>
@@ -281,12 +283,12 @@
   <!-- 오시는 길 -->
   <section class="sec sec--paper sec--line" id="way">
     <div class="shell">
-      <div class="head rv">
+      <div class="head" data-scene>
         <div>
-          <span class="label">오시는 길</span>
-          <h2>하남풍산역 2번 출구에서<br>도보 6분</h2>
+          <span class="label" data-rv>오시는 길</span>
+          <h2 data-rv>하남풍산역 2번 출구에서<br>도보 6분</h2>
         </div>
-        <p class="lead">건물 2층입니다. 1층 약국 옆 계단과 엘리베이터를 이용하세요. 주소는 경기 하남시 풍산중앙로 00, 2층입니다.</p>
+        <p class="lead" data-rv>건물 2층입니다. 1층 약국 옆 계단과 엘리베이터를 이용하세요. 주소는 경기 하남시 풍산중앙로 00, 2층입니다.</p>
       </div>
 
       <div class="split split--map rv" style="margin-top:clamp(26px,3.2vw,42px)">
