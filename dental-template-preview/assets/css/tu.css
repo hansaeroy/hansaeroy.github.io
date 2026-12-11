@@ -308,8 +308,7 @@ body{color:var(--body)}
 @media (max-width:900px){
   :root{--hd:64px;--ask:116px}
   .tu-hero__media img{object-position:74% 32%}
-  .tu-hero__type{padding-bottom:calc(var(--ask) + 150px + env(safe-area-inset-bottom,0px))}
-  .tu-hero__word{font-size:8vw}
+  .tu-hero__word{font-size:7.4vw}
   .tu-band{height:clamp(420px,74svh,640px)}
   .tu-band__word{font-size:12.6vw}
   .tu-visit__in{grid-template-columns:1fr;gap:34px}
@@ -338,7 +337,7 @@ body{color:var(--body)}
   .tu-phil__p{font-size:14px}
 }
 @media (max-width:480px){
-  .tu-hero__word{font-size:7.8vw}
+  .tu-hero__word{font-size:7.2vw}
   .tu-hero__line{font-size:11.5px}
   .tu-band__sub{font-size:13px}
 }
