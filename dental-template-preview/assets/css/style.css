@@ -150,58 +150,78 @@ h3{font-size:clamp(17px,1.55vw,20px);line-height:1.55;letter-spacing:-.03em;font
 .mmenu nav a[aria-current="page"]{color:var(--accent-deep)}
 .mmenu__foot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-/* 4. 히어로 --------------------------------------------------------------- */
-.hero{
-  --hero-media:min(34vw,520px);
-  position:relative;overflow:hidden;background:var(--paper);
-  min-height:calc(100svh - 108px);
-  display:flex;flex-direction:column;
-  padding-bottom:calc(var(--ask) + 44px);
-  isolation:isolate;
-}
-/* ① 배경 겹 — 실내 사진을 아주 옅게 깔고, 스크롤에서 가장 느리게 따라갑니다 */
-.hero__bg{position:absolute;left:0;right:0;top:-9%;bottom:-9%;z-index:0;overflow:hidden;pointer-events:none}
-.hero__bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) blur(26px);opacity:.12;transform-origin:center;will-change:transform}
-/* ② 영문 타이포 겹 — 카드·사진과 다른 속도로 미끄러집니다 (장식, 읽히지 않아도 되는 글자) */
-.hero__disp{
-  position:relative;z-index:1;pointer-events:none;
-  font-weight:200;line-height:.82;letter-spacing:-.045em;white-space:nowrap;
-}
-.hero__disp span{display:block;font-size:clamp(52px,7.6vw,112px);color:rgba(20,22,25,.13)}
-.hero__disp em{
-  display:block;margin-top:clamp(10px,1.2vw,16px);font-style:normal;
-  font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--faint);
-}
-/* ③ 사진 겹 — 히어로 오른쪽을 꽉 채우고, 안쪽 그림이 반대 결로 미끄러집니다 */
-.hero__media{position:absolute;top:0;right:0;bottom:0;width:var(--hero-media);z-index:2;overflow:hidden;background:var(--paper-3)}
-.hero__img{width:100%;height:100%;object-fit:cover;object-position:52% 42%;will-change:transform}
-.hero__cap{
-  position:absolute;left:calc(100% - var(--hero-media) + 22px);bottom:calc(var(--ask) + 44px);z-index:3;
-  width:216px;padding:15px 17px 16px;background:var(--paper);border:1px solid rgba(20,22,25,.1);
-  display:flex;flex-direction:column;gap:5px;will-change:transform;
-}
-.hero__cap b{font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
-.hero__cap span{font-size:11px;line-height:1.6;color:var(--muted);letter-spacing:0}
-.hero__in{
-  position:relative;z-index:3;
-  display:grid;grid-template-rows:auto 1fr auto;flex:1 1 auto;width:100%;min-width:0;
-  padding-top:clamp(22px,3vw,38px);padding-right:calc(var(--hero-media) + 28px);
-}
-.hero__top{display:flex;align-items:center;justify-content:space-between;gap:18px}
-.hero__where{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.16em;color:var(--ink-2);font-weight:500}
-.hero__where i{display:block;width:26px;height:1px;background:var(--accent)}
-.hero__note{font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
-.hero__body{align-self:center;max-width:min(100%,720px);padding:clamp(22px,4.4vh,58px) 0}
-.hero__title{font-size:clamp(32px,4.7vw,68px);line-height:1.22;letter-spacing:-.05em;font-weight:500}
-.hero__sub{margin-top:clamp(16px,2vw,26px);font-size:clamp(14.5px,1.2vw,16.5px);color:var(--ink-2);letter-spacing:-.012em}
-.hero__cta{display:flex;align-items:center;gap:clamp(14px,2vw,28px);margin-top:clamp(22px,3vw,38px);flex-wrap:wrap}
-.hero__tel{display:inline-flex;align-items:baseline;gap:10px;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
-.hero__tel span{font-size:10.5px;letter-spacing:.16em;color:var(--muted)}
-.hero__tel:hover{color:var(--accent-deep)}
-.hero__foot{display:flex;flex-direction:column;gap:clamp(16px,2vw,30px)}
-.hero__facts{display:flex;flex-wrap:wrap;gap:8px 0;font-size:12px;color:var(--ink-2);letter-spacing:.01em}
+/* 4. 히어로 — 사진 먼저, 스크롤하면 글이 사진 위로 올라옵니다 --------------
+   · 기본(JS·모션 없음, prefers-reduced-motion): 사진 블록 아래에 글 블록이
+     겹치지 않고 그대로 놓입니다.
+   · .motion-on: 히어로를 2화면 높이로 잡고 첫 화면은 사진만,
+     스크롤하면 사진이 살짝 밀리고 어두워지며 아래에서 먹색 패널이 올라옵니다.
+     구간·거리·속도는 MOTION_CONFIG.hero (assets/motion.js)에서 조절합니다. */
+.hero{position:relative;background:var(--accent-deep)}
+.hero__pin{position:relative;display:flex;flex-direction:column}
+
+/* 사진 — 첫 화면을 채우는 한 장 */
+.hero__media{position:relative;margin:0;overflow:hidden;background:#0D151A;
+  height:clamp(320px,62svh,580px)}
+.hero__media picture{display:block;width:100%;height:100%}
+.hero__photo{width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+  transform-origin:50% 50%;will-change:transform}
+.hero__shade{position:absolute;inset:0;pointer-events:none;opacity:.36;
+  background:linear-gradient(180deg,rgba(7,11,14,.72) 0%,rgba(7,11,14,.18) 20%,rgba(7,11,14,0) 44%,rgba(7,11,14,.4) 100%)}
+
+/* 사진 위 작은 영문 — 읽히는 정보가 아니라 질감으로 (aria-hidden) */
+.hero__word{position:absolute;left:0;right:0;top:clamp(18px,2.6vw,32px);z-index:2;
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  max-width:var(--shell);margin:0 auto;padding:0 var(--gutter);
+  color:#fff;pointer-events:none;will-change:opacity}
+.hero__word span{font-size:10.5px;font-weight:400;letter-spacing:.44em;text-transform:uppercase;opacity:.92}
+.hero__word em{font-style:normal;font-size:10px;letter-spacing:.2em;opacity:.5;white-space:nowrap}
+
+/* 글 패널 */
+.hero__copy{position:relative;z-index:3;background:var(--accent-deep);color:#fff;
+  border-top:1px solid rgba(255,255,255,.07)}
+.hero__copy-in{padding:clamp(34px,4.2vw,54px) var(--gutter) calc(var(--ask) + 26px)}
+.hero__where{display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.62);font-weight:500}
+.hero__where i{display:block;width:26px;height:1px;background:rgba(255,255,255,.5)}
+.hero__title{margin-top:clamp(14px,1.8vw,22px);color:#fff;
+  font-size:clamp(29px,4.35vw,58px);line-height:1.2;letter-spacing:-.05em;font-weight:500}
+.hero__sub{margin-top:clamp(14px,1.7vw,20px);max-width:34em;color:rgba(255,255,255,.74);
+  font-size:clamp(14px,1.14vw,16.5px);line-height:1.85;letter-spacing:-.012em}
+.hero__cta{display:flex;align-items:center;gap:clamp(14px,2vw,26px);margin-top:clamp(20px,2.6vw,32px);flex-wrap:wrap}
+.hero__cta .btn{background:#fff;border-color:#fff;color:var(--ink)}
+.hero__cta .btn:hover{background:var(--paper-3);border-color:var(--paper-3);color:var(--accent-deep)}
+.hero__tel{display:inline-flex;align-items:baseline;gap:10px;font-size:15px;color:#fff;font-variant-numeric:tabular-nums}
+.hero__tel span{font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.5)}
+.hero__tel:hover{color:#fff}
+.hero__facts{display:flex;flex-wrap:wrap;margin-top:clamp(18px,2.2vw,28px);
+  font-size:11.5px;color:rgba(255,255,255,.56);letter-spacing:.01em}
 .hero__facts li{display:flex;align-items:center}
-.hero__facts li+li::before{content:"";width:1px;height:10px;background:var(--line-2);margin:0 14px}
+.hero__facts li+li::before{content:"";width:1px;height:9px;background:rgba(255,255,255,.24);margin:0 12px}
+
+/* 스크롤 안내 — 모션일 때만 */
+/* 상단 띠(32px)가 남아 있는 첫 화면에서도 하단 바를 침범하지 않게 */
+.hero__hint{position:absolute;left:50%;bottom:calc(var(--ask) + 56px);z-index:3;
+  display:none;flex-direction:column;align-items:center;gap:9px;
+  transform:translateX(-50%);color:rgba(255,255,255,.78);
+  font-size:9.5px;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;
+  pointer-events:none;will-change:opacity;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.hero__hint i{display:block;width:1px;height:32px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.85));
+  animation:hintline 2.4s var(--ease) infinite}
+@keyframes hintline{0%{transform:scaleY(.35);transform-origin:bottom;opacity:.25}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:1}}
+
+/* 모션 — 핀/스크럽: 첫 화면은 사진만, 글이 아래에서 올라옵니다 */
+.motion-on .hero{--hero-scrub:2;height:calc((100svh - var(--hd)) * var(--hero-scrub))}
+.motion-on .hero__pin{position:sticky;top:var(--hd);display:block;
+  height:calc(100svh - var(--hd));overflow:hidden}
+.motion-on .hero__media{position:absolute;inset:0;height:auto}
+.motion-on .hero__copy{position:absolute;left:0;right:0;bottom:0;
+  transform:translate3d(0,104%,0);will-change:transform}
+.motion-on .hero__copy-in{padding-top:clamp(26px,3.4vw,44px)}
+.motion-on .hero__hint{display:flex}
+/* JS가 값을 넣기 전 한 프레임도 새지 않게 — 글은 아직 아래에서 대기 */
+.motion-on .hero__copy [data-hi]{opacity:0;transform:translate3d(0,var(--hero-rise,30px),0)}
 
 /* 공통 버튼 */
 .btn{
@@ -636,8 +656,8 @@ table.data tbody tr:hover th,table.data tbody tr:hover td{background:rgba(46,63,
 
 /* 10. 모션 · 반응형 ------------------------------------------------------- */
 /* 패럴렉스 기본값 — JS가 transform을 덮어씁니다. JS가 없으면 이 상태 그대로 보입니다. */
-.hero__bg img,.hero__img,.figure img,.showcase__frame img{transform:scale(1.06)}
-.band__in,.showcase__copy,.hero__cap,.showcase__plate,.record{will-change:transform}
+.figure img,.showcase__frame img{transform:scale(1.06)}
+.band__in,.showcase__copy,.showcase__plate,.record{will-change:transform}
 
 /* JS가 없으면 콘텐츠는 그대로 보입니다. motion-on일 때만 초기 상태를 감춥니다.
    거리·간격·시간은 MOTION_CONFIG(revealDistance · staggerMs · revealDuration)에서 옵니다.
@@ -669,32 +689,14 @@ table.data tbody tr:hover th,table.data tbody tr:hover td{background:rgba(46,63,
 .motion-on .mile.rv.is-in li,
 .motion-on .doc__list.rv.is-in li{opacity:1;transform:none}
 
-/* 히어로 진입 모션 (transform은 JS가 .is-ready를 붙이며 해제) */
-.hero__title .l{display:block}
-.motion-on .hero__title .l{overflow:hidden}
-.motion-on .hero__title .l>span{display:block;transform:translate3d(0,108%,0);transition:transform 1.05s var(--ease)}
-.motion-on .hero__title .l:nth-child(2)>span{transition-delay:.1s}
-.motion-on .hero__where,
-.motion-on .hero__note,
-.motion-on .hero__sub,
-.motion-on .hero__cta,
-.motion-on .hero__facts{opacity:0;transform:translate3d(0,16px,0);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.motion-on .hero__disp{opacity:0;transition:opacity 1.4s var(--ease)}
-.motion-on .hero__media{opacity:0;transform:translate3d(0,26px,0);transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
-.motion-on .hero__cap{opacity:0;transition:opacity 1s var(--ease) .5s}
-.motion-on .hero.is-ready .hero__title .l>span{transform:none}
-.motion-on .hero.is-ready .hero__where,
-.motion-on .hero.is-ready .hero__note,
-.motion-on .hero.is-ready .hero__sub,
-.motion-on .hero.is-ready .hero__cta,
-.motion-on .hero.is-ready .hero__facts,
-.motion-on .hero.is-ready .hero__disp,
-.motion-on .hero.is-ready .hero__cap{opacity:1;transform:none}
-.motion-on .hero.is-ready .hero__media{opacity:1;transform:none}
-.motion-on .hero.is-ready .hero__sub{transition-delay:.24s}
-.motion-on .hero.is-ready .hero__cta{transition-delay:.32s}
-.motion-on .hero.is-ready .hero__facts{transition-delay:.42s}
-.motion-on .hero.is-ready .hero__disp{transition-delay:.3s}
+/* 노트북처럼 세로가 짧은 화면 — 사진이 남을 자리를 비웁니다 */
+@media (min-width:901px) and (max-height:780px){
+  .hero__copy-in{padding-top:clamp(20px,2.2vw,30px);padding-bottom:calc(var(--ask) + 14px)}
+  .hero__title{margin-top:12px;font-size:clamp(27px,3.3vw,44px)}
+  .hero__sub{margin-top:11px}
+  .hero__cta{margin-top:16px}
+  .hero__facts{margin-top:12px}
+}
 
 @media (max-width:1180px){
   .hd__tel{display:none}
@@ -706,14 +708,8 @@ table.data tbody tr:hover th,table.data tbody tr:hover td{background:rgba(46,63,
   /* 장비 쇼케이스는 세로로 쌓이므로 모바일에서만 순차 등장 (assets/motion.js .scene-mo) */
   .motion-on .scene-mo>[data-rv]{opacity:0;transform:translate3d(0,var(--rv-y,26px),0);transition:opacity var(--rv-t,800ms) var(--ease) var(--rv-d,0ms),transform var(--rv-t,800ms) var(--ease) var(--rv-d,0ms)}
   .motion-on .scene-mo.is-in>[data-rv]{opacity:1;transform:none}
-  .hero{--hero-media:100%;min-height:auto}
-  .hero__in{order:1;padding-right:var(--gutter)}
-  .hero__bg{display:none}
-  .hero__media{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:clamp(300px,46svh,520px);margin-top:clamp(22px,3vw,34px);order:2}
-  .hero__img{object-position:50% 34%}
-  .hero__cap{display:none}
-  .hero__disp{margin-top:clamp(14px,2.4vw,22px)}
-  .hero__disp span{font-size:clamp(46px,9vw,84px)}
+  /* 히어로는 폭과 상관없이 같은 구조 — 사진이 먼저, 글이 올라옵니다 */
+  .hero__word{top:20px}
   .showcase__plate{display:none}
   .split,.split--rev{grid-template-columns:1fr;gap:clamp(26px,4vw,44px)}
   .head{grid-template-columns:1fr;gap:18px}
@@ -735,13 +731,12 @@ table.data tbody tr:hover th,table.data tbody tr:hover td{background:rgba(46,63,
   :root{--hd:64px;--ask:72px}
   .notice-btn{height:34px;font-size:11.5px}
   .topstrip__right{display:none}
-  .hero{min-height:calc(100svh - 96px);padding-bottom:calc(var(--ask) + 20px)}
-  .hero__media{height:clamp(290px,42svh,430px)}
-  .hero__disp span{font-size:clamp(42px,12.4vw,72px)}
-  .hero__disp em{font-size:9.5px;letter-spacing:.28em;margin-top:10px}
+  .hero__media{height:clamp(300px,56svh,520px)}
+  .hero__word span{letter-spacing:.34em}
+  .hero__title{font-size:clamp(27px,6.4vw,40px)}
+  .hero__copy-in{padding-top:clamp(26px,5vw,36px)}
   .showcase__frame figcaption b{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
   .showcase__frame{aspect-ratio:3/2}
-  .hero__note{display:none}
   .ask__status{display:none}
   .ask__in{height:var(--ask);justify-content:center;gap:0}
   .ask__acts{width:100%;gap:6px}
@@ -792,10 +787,14 @@ table.data tbody tr:hover th,table.data tbody tr:hover td{background:rgba(46,63,
   h1{font-size:clamp(30px,8.6vw,40px);line-height:1.26}
   .sec{padding:64px 0}
   .sec--sm{padding:48px 0}
-  .hero__title{font-size:clamp(31px,8.6vw,42px);line-height:1.3}
-  .hero__body{align-self:start;padding:clamp(14px,3vw,26px) 0 8px}
-  .hero__facts{font-size:11px;gap:4px 0}
+  .hero__title{font-size:clamp(26px,8.2vw,34px);line-height:1.26}
+  .hero__sub{font-size:13.5px;line-height:1.8}
+  .hero__cta .btn{height:48px;padding:0 20px;font-size:13px}
+  .hero__tel{font-size:14px}
+  .hero__facts{font-size:11px;margin-top:16px;gap:4px 0}
   .hero__facts li+li::before{margin:0 9px}
+  .hero__word em{display:none}
+  .hero__copy-in{padding-bottom:calc(var(--ask) + 20px)}
   .rows__row{grid-template-columns:1fr;gap:8px}
   .rows__q{font-size:16px}
   .rows__a{font-size:13.5px}
@@ -814,13 +813,18 @@ table.data tbody tr:hover th,table.data tbody tr:hover td{background:rgba(46,63,
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .motion-on .rv,.motion-on [data-scene] [data-rv],.motion-on .rows.rv .rows__row,.motion-on .rail.rv .rail__item,.motion-on .steps.rv .step,.motion-on .faq.rv details,.motion-on .mile.rv li,.motion-on .doc__list.rv li,
-  .motion-on .hero__title .l>span,.motion-on .hero__where,.motion-on .hero__note,.motion-on .hero__sub,.motion-on .hero__cta,.motion-on .hero__facts,.motion-on .hero__disp,
-  .motion-on .hero__media,.motion-on .hero__cap{
+  .motion-on .rv,.motion-on [data-scene] [data-rv],.motion-on .rows.rv .rows__row,.motion-on .rail.rv .rail__item,.motion-on .steps.rv .step,.motion-on .faq.rv details,.motion-on .mile.rv li,.motion-on .doc__list.rv li{
     opacity:1!important;transform:none!important;transition:none!important;
   }
+  /* 히어로는 핀·스크럽을 풀고 사진과 글을 위아래로 그대로 보여 줍니다 */
+  .motion-on .hero{height:auto!important}
+  .motion-on .hero__pin{position:static!important;height:auto!important;overflow:visible!important}
+  .motion-on .hero__media{position:relative!important;inset:auto!important;height:clamp(300px,58svh,540px)!important}
+  .motion-on .hero__copy{position:relative!important;transform:none!important}
+  .motion-on .hero__copy [data-hi]{opacity:1!important;transform:none!important}
+  .motion-on .hero__hint{display:none!important}
   .brand,.dot{animation:none!important}
-  .band img,.hero__img,.hero__bg img,.figure img,.showcase__frame img,.showcase__plate{transform:none!important}
+  .band img,.figure img,.showcase__frame img,.showcase__plate{transform:none!important}
   .notice,.notice *{transition:none!important}
   .notice__track{transition:none!important}
 }
@@ -828,6 +832,11 @@ table.data tbody tr:hover th,table.data tbody tr:hover td{background:rgba(46,63,
   .notice,.notice-btn,.hd,.topstrip,.ask,.mmenu,.toast,.showcase__meter,.skip{display:none!important}
   body{background:#fff}
   .sec{padding:24px 0}
-  .hero{min-height:auto}
+  .hero{height:auto!important}
+  .hero__pin{position:static!important;height:auto!important;overflow:visible!important}
+  .hero__copy{position:relative!important;transform:none!important}
+  .hero__copy [data-hi]{opacity:1!important;transform:none!important}
+  .hero__hint,.hero__shade{display:none!important}
+  .hero__media{position:relative!important;height:70mm!important}
   .band img{position:static;height:auto}
 }
