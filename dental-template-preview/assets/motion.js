@@ -23,11 +23,9 @@
 
    ── 히어로 (화면 꽉 찬 사진 + 초대형 영문 → 스크롤하면 작은 중앙 컷) ──
    · hero.photoScale / photoRise → 스크롤 끝에서 사진 축소율 / 위로 물러나는 정도(%)
-   · hero.photoFade              → 스크롤 끝 사진 불투명도 (1 = 그대로)
    · hero.photoSpan              → 사진이 다 물러나는 진행률
-   · hero.veilStart / veilEnd    → 흰 김이 덮기 시작/마치는 진행률
-   · hero.typeSpan               → 초대형 영문이 빠지는 진행률
-   · hero.philStart / philEnd    → 작은 중앙 컷이 떠오르는 구간
+   · hero.typeStart / typeSpan   → 초대형 영문이 빠지기 시작/마치는 진행률
+   · hero.panelStart / panelEnd  → 진료 철학 시트가 올라오는 구간
    · hero.lerp                   → 진행률을 따라붙는 부드러움
    · (진행률 0 = 첫 화면, 1 = 진료 철학 중앙 컷)
    · showcase.panelDuration   → 장비 쇼케이스 한 장면에 머무는 스크롤 길이(화면 높이 배수)
@@ -53,15 +51,13 @@ const MOTION_CONFIG = {
 
   hero: {
     enabled: true,
-    photoScale: 0.74,   /* 스크롤 끝에서 사진 축소율 (1 → 0.74) */
-    photoRise: 9,       /* 사진이 위로 물러나는 정도(사진 높이 %) */
-    photoFade: 0.55,    /* 스크롤 끝 사진 불투명도 (1 → 0.55, 흰 김이 덮습니다) */
-    photoSpan: 0.70,    /* 사진이 다 물러나는 진행률 */
-    veilStart: 0.24,    /* 흰 김이 덮기 시작하는 진행률 */
-    veilEnd: 0.80,      /* 흰 김이 다 덮는 진행률 */
-    typeSpan: 0.36,     /* 초대형 영문이 빠지는 진행률 */
-    philStart: 0.44,    /* 작은 중앙 컷이 떠오르기 시작하는 진행률 */
-    philEnd: 0.86,      /* 작은 중앙 컷이 다 올라오는 진행률 */
+    photoScale: 0.86,   /* 스크롤 끝에서 사진 축소율 (1 → 0.86) */
+    photoRise: 10,      /* 사진이 위로 물러나는 정도(사진 높이 %) */
+    photoSpan: 0.80,    /* 사진이 다 물러나는 진행률 */
+    typeStart: 0.06,    /* 초대형 영문이 빠지기 시작하는 진행률 */
+    typeSpan: 0.50,     /* 초대형 영문이 다 빠지는 진행률 */
+    panelStart: 0.20,   /* 진료 철학 시트가 올라오기 시작하는 진행률 */
+    panelEnd: 0.80,     /* 시트가 화면을 다 덮는 진행률 */
     lerp: 0.12          /* 진행률 보간 부드러움 */
   },
 
@@ -134,18 +130,14 @@ const MOTION_CONFIG = {
     var back = easeInOut(seg(p, 0, HE.photoSpan));
     var sc = 1 + (HE.photoScale - 1) * back;
     heroPhoto.style.transform = 'translate3d(0,' + (-HE.photoRise * back).toFixed(2) + '%,0) scale(' + sc.toFixed(4) + ')';
-    heroPhoto.style.opacity = (1 - (1 - HE.photoFade) * back).toFixed(3);
-    /* ② 흰 김 — 사진이 흰 바탕으로 풀립니다 */
-    heroVeil.style.opacity = seg(p, HE.veilStart, HE.veilEnd).toFixed(3);
-    /* ③ 초대형 영문 — 위로 살짝 빠지며 사라짐 */
-    var t = seg(p, 0, HE.typeSpan);
+    /* ② 초대형 영문 — 위로 살짝 빠지며 사라짐 */
+    var t = seg(p, HE.typeStart, HE.typeSpan);
     heroType.style.opacity = (1 - t).toFixed(3);
-    heroType.style.transform = 'translate3d(0,' + (-34 * t).toFixed(1) + 'px,0)';
-    /* ④ 작은 중앙 컷 — 아래에서 떠오름 */
-    var ph = easeOut(seg(p, HE.philStart, HE.philEnd));
-    heroPhil.style.opacity = ph.toFixed(3);
-    heroPhil.style.transform = 'translate3d(0,' + ((1 - ph) * 40).toFixed(1) + 'px,0)';
-    heroPhil.style.pointerEvents = ph > .92 ? 'auto' : 'none';
+    heroType.style.transform = 'translate3d(0,' + (-40 * t).toFixed(1) + 'px,0)';
+    /* ③ 진료 철학 시트 — 흰 바탕이 아래에서 올라와 사진을 덮습니다 (TU치과 방식) */
+    var rise = 1 - easeOut(seg(p, HE.panelStart, HE.panelEnd));
+    heroPhil.style.transform = 'translate3d(0,' + (rise * 100).toFixed(2) + '%,0)';
+    heroPhil.style.pointerEvents = rise < .02 ? 'auto' : 'none';
   }
 
   /* PC + 모션일 때만 핀 모드를 켭니다 (모바일·모션 끔 = 일반 섹션 흐름) */
@@ -155,9 +147,9 @@ const MOTION_CONFIG = {
     heroOn = on;
     root.classList.toggle('hero-pin', on);
     if (!on) {
-      heroPhoto.style.transform = ''; heroPhoto.style.opacity = '';
-      heroVeil.style.opacity = ''; heroType.style.opacity = ''; heroType.style.transform = '';
-      heroPhil.style.opacity = ''; heroPhil.style.transform = ''; heroPhil.style.pointerEvents = '';
+      heroPhoto.style.transform = '';
+      heroType.style.opacity = ''; heroType.style.transform = '';
+      heroPhil.style.transform = ''; heroPhil.style.pointerEvents = '';
       return;
     }
     heroPinTop = parseFloat(getComputedStyle(heroPin).top) || 0;

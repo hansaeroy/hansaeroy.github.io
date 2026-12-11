@@ -96,12 +96,12 @@ body{color:var(--body)}
 .pill--sm{height:42px;padding:0 20px;font-size:12.5px}
 
 /* 핀 모드 (PC + 모션 켜짐) — hero-pin 클래스를 JS가 붙입니다 */
-.hero-pin .tu-hero{height:calc((100svh - var(--hd)) * 2.2)}
+.hero-pin .tu-hero{height:calc((100svh - var(--hd)) * 1.9)}
 .hero-pin .tu-hero__pin{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));overflow:hidden}
-.hero-pin .tu-hero__media{position:absolute;inset:0;height:100%}
+.hero-pin .tu-hero__media{position:absolute;inset:0;height:100%;background:var(--paper)}
 .hero-pin .tu-hero__phil{position:absolute;inset:0;z-index:4;display:grid;place-items:center;
-  padding:clamp(16px,3vh,40px) var(--gutter);background:var(--paper);opacity:0;pointer-events:none;
-  will-change:transform,opacity}
+  padding:clamp(16px,3vh,40px) var(--gutter);background:var(--paper);pointer-events:none;
+  will-change:transform}
 .hero-pin .tu-phil__in{max-width:600px;width:100%}
 .hero-pin .tu-phil__fig{max-width:min(360px,62%)}
 .hero-pin .tu-hero__veil{will-change:opacity}
