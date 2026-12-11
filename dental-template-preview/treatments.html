@@ -5,22 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>진료 안내 | 정원치과의원 — 검진·충치·임플란트·교정</title>
 <meta name="description" content="정원치과의원 진료 안내. 검진·예방, 충치·신경, 임플란트·보철, 교정. 진료 흐름과 비급여 진료비를 미리 확인하실 수 있습니다.">
+<meta property="og:title" content="정원치과의원 — 진료 안내">
+<meta property="og:description" content="정원치과의원 진료 안내. 검진·예방, 충치·신경, 임플란트·보철, 교정. 진료 흐름과 비급여 진료비를 미리 확인하실 수 있습니다.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>window.__errs=[];addEventListener('error',function(e){window.__errs.push((e.target&&e.target.tagName?e.target.tagName+' '+(e.target.src||e.target.href||''):e.message))},true);</script>
+<script>document.documentElement.classList.add('motion-on');setTimeout(function(){if(!window.MOTION_CONFIG)document.documentElement.classList.remove('motion-on')},1500);</script>
+<script src="assets/motion.js" defer></script>
 </head>
 <body>
 
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<div class="topbar">
-  <div class="shell topbar__in">
-    <p class="topbar__today" id="todayline" data-hours="일:휴진|월:09:30–18:30|화:09:30–21:00|수:09:30–18:30|목:09:30–21:00|금:09:30–18:30|토:09:30–13:00">
-      <span class="topbar__dot" aria-hidden="true"></span>
+<div class="topstrip">
+  <div class="shell topstrip__in">
+    <p class="topstrip__today" id="todayline" data-hours="일:휴진|월:09:30–18:30|화:09:30–21:00|수:09:30–18:30|목:09:30–21:00|금:09:30–18:30|토:09:30–13:00">
+      <span class="dot" aria-hidden="true"></span>
       <span><b>오늘 진료</b> · 평일 09:30–18:30 · 화·목 21:00까지 · 토 13:00까지</span>
     </p>
-    <p class="topbar__right">
+    <p class="topstrip__right">
       <span>점심시간 13:00–14:00</span>
       <a href="tel:0310000000">031-000-0000</a>
     </p>
@@ -28,11 +33,11 @@
 </div>
 
 <header class="hd">
-  <div class="hd__in shell">
+  <div class="shell hd__in">
     <a class="brand" href="index.html" aria-label="정원치과의원 홈">
-      <span class="brand__mark" aria-hidden="true"></span>
       <span class="brand__word">정원치과</span>
       <span class="brand__dept">치과의원</span>
+      <span class="brand__en">Jeongwon Dental</span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
       <a href="about.html">병원 소개</a>
@@ -42,7 +47,7 @@
     </nav>
     <div class="hd__act">
       <a class="hd__tel" href="tel:0310000000"><span>전화</span>031-000-0000</a>
-      <a class="btn btn--sm" href="contact.html">예약하기</a>
+      <a class="hd__btn" href="contact.html">예약하기</a>
       <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">
         <span></span><span></span><span></span>
       </button>
@@ -59,25 +64,10 @@
     <a href="contact.html">오시는 길·예약 <small>시간·주차</small></a>
   </nav>
   <div class="mmenu__foot">
-    <a class="btn btn--cream" href="tel:0310000000">031-000-0000</a>
+    <a class="btn btn--ghost" href="tel:0310000000">031-000-0000</a>
     <a class="btn" href="contact.html">예약하기</a>
   </div>
 </div>
-
-<aside class="quickbar" aria-label="빠른 메뉴">
-  <a href="contact.html#booking" class="is-key">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-    예약
-  </a>
-  <a href="tel:0310000000">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>
-    전화
-  </a>
-  <a href="contact.html#way">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-    오시는 길
-  </a>
-</aside>
 
 <main id="main">
 
@@ -101,21 +91,19 @@
 
       <!-- 검진 -->
       <div class="panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check">
-        <div class="asym">
-          <div>
-            <div class="rows">
-              <div class="rows__row" style="grid-template-columns:1fr">
-                <div class="rows__a"><b>이런 경우</b>이가 아프지 않아도 1년에 한 번은 오시는 편이 좋습니다. 잇몸은 아프기 전까지 증상이 거의 없습니다.</div>
-              </div>
-              <div class="rows__row" style="grid-template-columns:1fr">
-                <div class="rows__a"><b>무엇을 보나</b>치아 하나하나의 마모·금, 잇몸 깊이, 씹는 면의 접촉. 파노라마 촬영으로 뿌리와 잇몸뼈까지 봅니다.</div>
-              </div>
-              <div class="rows__row" style="grid-template-columns:1fr">
-                <div class="rows__a"><b>기록</b>이번 검진에서 “지켜볼 치아”를 따로 적어 드립니다. 다음 검진에서 같은 자리를 먼저 봅니다.</div>
-              </div>
+        <div class="split split--wide">
+          <div class="rows">
+            <div class="rows__row">
+              <div class="rows__a"><b>이런 경우</b>이가 아프지 않아도 1년에 한 번은 오시는 편이 좋습니다. 잇몸은 아프기 전까지 증상이 거의 없습니다.</div>
+            </div>
+            <div class="rows__row">
+              <div class="rows__a"><b>무엇을 보나</b>치아 하나하나의 마모·금, 잇몸 깊이, 씹는 면의 접촉. 파노라마 촬영으로 뿌리와 잇몸뼈까지 봅니다.</div>
+            </div>
+            <div class="rows__row">
+              <div class="rows__a"><b>기록</b>이번 검진에서 “지켜볼 치아”를 따로 적어 드립니다. 다음 검진에서 같은 자리를 먼저 봅니다.</div>
             </div>
           </div>
-          <div class="asym__offset">
+          <div>
             <figure class="figure figure--43">
               <img src="assets/img/tray.jpg" alt="흰 천 위에 순서대로 놓인 치과 기구" loading="lazy">
               <figcaption>검진에 쓰는 기구는 환자마다 교체하고 소독합니다.</figcaption>
@@ -127,21 +115,19 @@
 
       <!-- 충치 -->
       <div class="panel" id="panel-cavity" role="tabpanel" aria-labelledby="tab-cavity" hidden>
-        <div class="asym">
-          <div>
-            <div class="rows">
-              <div class="rows__row" style="grid-template-columns:1fr">
-                <div class="rows__a"><b>이런 경우</b>찬물에 시리고, 씹을 때 욱신거리고, 치아 사이가 까맣게 보일 때. 통증이 없어도 촬영에서 발견되는 충치가 있습니다.</div>
-              </div>
-              <div class="rows__row" style="grid-template-columns:1fr">
-                <div class="rows__a"><b>무엇을 보나</b>충치가 상아질까지 갔는지, 신경까지 닿았는지. 신경까지 닿지 않았으면 레진으로 채우고 끝냅니다.</div>
-              </div>
-              <div class="rows__row" style="grid-template-columns:1fr">
-                <div class="rows__a"><b>신경치료</b>신경을 지워야 하는 경우에는 이유를 먼저 설명합니다. 신경치료 후에는 크라운이 필요해 비용이 달라지므로 미리 말씀드립니다.</div>
-              </div>
+        <div class="split split--wide">
+          <div class="rows">
+            <div class="rows__row">
+              <div class="rows__a"><b>이런 경우</b>찬물에 시리고, 씹을 때 욱신거리고, 치아 사이가 까맣게 보일 때. 통증이 없어도 촬영에서 발견되는 충치가 있습니다.</div>
+            </div>
+            <div class="rows__row">
+              <div class="rows__a"><b>무엇을 보나</b>충치가 상아질까지 갔는지, 신경까지 닿았는지. 신경까지 닿지 않았으면 레진으로 채우고 끝냅니다.</div>
+            </div>
+            <div class="rows__row">
+              <div class="rows__a"><b>신경치료</b>신경을 지워야 하는 경우에는 이유를 먼저 설명합니다. 신경치료 후에는 크라운이 필요해 비용이 달라지므로 미리 말씀드립니다.</div>
             </div>
           </div>
-          <div class="asym__offset">
+          <div>
             <figure class="figure figure--43">
               <img src="assets/img/scan.jpg" alt="구강 스캐너로 치아 모형을 스캔하는 장갑 낀 손" loading="lazy">
               <figcaption>구강 스캐너로 본을 뜨면, 보철이 들어갈 자리를 화면에서 같이 확인할 수 있습니다.</figcaption>
@@ -153,21 +139,19 @@
 
       <!-- 임플란트 -->
       <div class="panel" id="panel-implant" role="tabpanel" aria-labelledby="tab-implant" hidden>
-        <div class="asym">
-          <div>
-            <div class="rows">
-              <div class="rows__row" style="grid-template-columns:1fr">
-                <div class="rows__a"><b>이런 경우</b>이가 빠진 자리가 오래되었거나, 뿌리가 갈라져 뽑아야 할 때. 앞니가 깨져 붙일 수 없을 때도 여기서 시작합니다.</div>
-              </div>
-              <div class="rows__row" style="grid-template-columns:1fr">
-                <div class="rows__a"><b>먼저 비교</b>브릿지·틀니와 기간·비용·관리 방법을 나란히 적어 드리고, 환자분이 고르십니다.</div>
-              </div>
-              <div class="rows__row" style="grid-template-columns:1fr">
-                <div class="rows__a"><b>수술 뒤</b>수술은 김도현 대표원장이 직접 합니다. 다음 날 전화로 붓기와 통증을 확인하고, 7~10일 뒤 실밥을 풉니다.</div>
-              </div>
+        <div class="split split--wide">
+          <div class="rows">
+            <div class="rows__row">
+              <div class="rows__a"><b>이런 경우</b>이가 빠진 자리가 오래되었거나, 뿌리가 갈라져 뽑아야 할 때. 앞니가 깨져 붙일 수 없을 때도 여기서 시작합니다.</div>
+            </div>
+            <div class="rows__row">
+              <div class="rows__a"><b>먼저 비교</b>브릿지·틀니와 기간·비용·관리 방법을 나란히 적어 드리고, 환자분이 고르십니다.</div>
+            </div>
+            <div class="rows__row">
+              <div class="rows__a"><b>수술 뒤</b>수술은 김도현 대표원장이 직접 합니다. 다음 날 전화로 붓기와 통증을 확인하고, 7~10일 뒤 실밥을 풉니다.</div>
             </div>
           </div>
-          <div class="asym__offset">
+          <div>
             <figure class="figure figure--43">
               <img src="assets/img/room.jpg" alt="큰 창가에 놓인 치과 진료 의자와 기구" loading="lazy">
               <figcaption>수술은 두 번째 진료실에서 합니다. 창가 자리라 낮에는 조명을 줄입니다.</figcaption>
@@ -179,21 +163,19 @@
 
       <!-- 교정 -->
       <div class="panel" id="panel-ortho" role="tabpanel" aria-labelledby="tab-ortho" hidden>
-        <div class="asym">
-          <div>
-            <div class="rows">
-              <div class="rows__row" style="grid-template-columns:1fr">
-                <div class="rows__a"><b>이런 경우</b>이가 겹쳐 칫솔이 닿지 않거나, 앞니가 튀어나와 입이 잘 다물어지지 않을 때. 턱관절 소리나 한쪽 씹기도 함께 봅니다.</div>
-              </div>
-              <div class="rows__row" style="grid-template-columns:1fr">
-                <div class="rows__a"><b>무엇을 보나</b>구강 스캔과 촬영으로 배열·맞물림·뼈를 확인한 뒤, 검사 결과로 장치와 예상 기간을 안내합니다.</div>
-              </div>
-              <div class="rows__row" style="grid-template-columns:1fr">
-                <div class="rows__a"><b>기간</b>보통 18~30개월입니다. 조정은 4주 간격으로 오시고, 마지막 6개월은 유지장치를 끼고 지냅니다.</div>
-              </div>
+        <div class="split split--wide">
+          <div class="rows">
+            <div class="rows__row">
+              <div class="rows__a"><b>이런 경우</b>이가 겹쳐 칫솔이 닿지 않거나, 앞니가 튀어나와 입이 잘 다물어지지 않을 때. 턱관절 소리나 한쪽 씹기도 함께 봅니다.</div>
+            </div>
+            <div class="rows__row">
+              <div class="rows__a"><b>무엇을 보나</b>구강 스캔과 촬영으로 배열·맞물림·뼈를 확인한 뒤, 검사 결과로 장치와 예상 기간을 안내합니다.</div>
+            </div>
+            <div class="rows__row">
+              <div class="rows__a"><b>기간</b>보통 18~30개월입니다. 조정은 4주 간격으로 오시고, 마지막 6개월은 유지장치를 끼고 지냅니다.</div>
             </div>
           </div>
-          <div class="asym__offset">
+          <div>
             <figure class="figure figure--43">
               <img src="assets/img/consult.jpg" alt="모니터의 구강 촬영 사진을 가리키며 환자에게 설명하는 원장" loading="lazy">
               <figcaption>교정 상담은 검사 뒤 30분을 잡습니다. 방법이 두 가지 이상이면 둘 다 적어 드립니다.</figcaption>
@@ -206,14 +188,14 @@
   </section>
 
   <!-- 진료 과정 -->
-  <section class="sec sec--night">
+  <section class="sec sec--ink sec--line">
     <div class="shell">
-      <div class="sec__head rv">
+      <div class="head rv">
         <div>
           <span class="label">진료 과정</span>
           <h2>첫 방문은<br>이렇게 진행됩니다</h2>
         </div>
-        <p class="lead" style="color:#C2CDC9">첫 방문은 대개 30분입니다. 촬영과 설명에 20분, 결정에 10분을 씁니다.</p>
+        <p class="lead">첫 방문은 대개 30분입니다. 촬영과 설명에 20분, 결정에 10분을 씁니다.</p>
       </div>
       <div class="steps rv" style="margin-top:clamp(30px,3.6vw,50px)">
         <div class="step">
@@ -243,7 +225,7 @@
   <!-- 진료비 -->
   <section class="sec" id="fee">
     <div class="shell">
-      <div class="sec__head rv">
+      <div class="head rv">
         <div>
           <span class="label">비급여 진료비</span>
           <h2>진료 항목과<br>비용 범위</h2>
@@ -273,28 +255,30 @@
   </section>
 
   <!-- 장비 -->
-  <section class="sec sec--mist">
-    <div class="shell asym">
-      <div class="rv">
+  <section class="sec sec--paper sec--line">
+    <div class="shell split">
+      <div class="aside rv">
         <span class="label">검사 장비</span>
         <h2>촬영한 화면을<br>함께 봅니다</h2>
-        <p class="lead" style="margin-top:16px;max-width:32em">촬영한 영상을 모니터로 같이 보면서, 어느 치아의 어느 부분인지 짚어 드립니다.</p>
-        <div class="rows" style="margin-top:26px">
-          <div class="rows__row" style="grid-template-columns:1fr">
+        <p>촬영한 영상을 모니터로 같이 보면서, 어느 치아의 어느 부분인지 짚어 드립니다.</p>
+      </div>
+      <div class="rv">
+        <div class="rows">
+          <div class="rows__row">
             <div class="rows__a"><b>파노라마 촬영</b>위아래 턱과 잇몸뼈, 사랑니 위치까지 한 장에 담습니다. 첫 방문에 기본으로 찍습니다.</div>
           </div>
-          <div class="rows__row" style="grid-template-columns:1fr">
+          <div class="rows__row">
             <div class="rows__a"><b>구강 스캐너</b>입안을 스캔해 모형을 화면으로 확인합니다. 보철·교정에 씁니다.</div>
           </div>
-          <div class="rows__row" style="grid-template-columns:1fr">
+          <div class="rows__row">
             <div class="rows__a"><b>치과용 CT</b>임플란트·매복 사랑니처럼 뼈와 신경관을 봐야 할 때만 촬영합니다.</div>
           </div>
         </div>
+        <figure class="figure figure--169" style="margin-top:24px">
+          <img src="assets/img/ct.jpg" alt="어두운 진료실 모니터에 띄운 파노라마 촬영 영상" loading="lazy">
+          <figcaption><b>파노라마 촬영</b>촬영 영상은 모니터로 같이 봅니다. 필요하면 캡처해서 드립니다.</figcaption>
+        </figure>
       </div>
-      <figure class="figure figure--45 asym__offset rv">
-        <img src="assets/img/ct.jpg" alt="어두운 진료실 모니터에 띄운 파노라마 촬영 영상" loading="lazy">
-        <figcaption>촬영 영상은 모니터로 같이 봅니다. 필요하면 캡처해서 드립니다.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -303,13 +287,13 @@
     <div class="shell hours-cta rv">
       <div>
         <span class="label">예약</span>
-        <h2 style="margin-top:14px">어디가 아픈지만<br>알려주셔도 됩니다</h2>
-        <p class="lead" style="margin-top:16px;max-width:34em">접수할 때 증상을 듣고 필요한 검사부터 안내합니다. 진료과를 미리 고르지 않으셔도 됩니다.</p>
+        <h2 style="margin-top:18px">어디가 아픈지만<br>알려주셔도 됩니다</h2>
+        <p class="lead" style="margin-top:20px;max-width:34em">접수할 때 증상을 듣고 필요한 검사부터 안내합니다. 진료과를 미리 고르지 않으셔도 됩니다.</p>
       </div>
       <div class="cta-card">
         <h3>진료 시간</h3>
-        <p style="margin-top:10px">평일 09:30–18:30 · 화·목 21:00까지<br>토 09:30–13:00 · 일·공휴일 휴진</p>
-        <a class="btn" href="contact.html#booking">예약 신청서 작성 <span class="btn__arrow">→</span></a>
+        <p>평일 09:30–18:30 · 화·목 21:00까지<br>토 09:30–13:00 · 일·공휴일 휴진</p>
+        <a class="btn btn--wide" href="contact.html#booking">예약 신청서 작성 <span class="btn__a" aria-hidden="true">→</span></a>
         <a class="cta-tel" href="tel:0310000000">031-000-0000</a>
       </div>
     </div>
@@ -322,8 +306,9 @@
     <div class="ft__top">
       <div class="ft__brand">
         <a class="brand" href="index.html" aria-label="정원치과의원 홈">
-          <span class="brand__mark" aria-hidden="true"></span>
           <span class="brand__word">정원치과</span>
+          <span class="brand__dept">치과의원</span>
+          <span class="brand__en">Jeongwon Dental</span>
         </a>
         <p>하남 풍산동에서 2013년부터 진료하고 있습니다. 구강악안면외과·교정과·보존과 전문의 세 명이 진료합니다.</p>
       </div>
@@ -359,9 +344,27 @@
   </div>
 </footer>
 
-<div class="dock">
-  <a class="btn btn--line" href="tel:0310000000">전화</a>
-  <a class="btn" href="contact.html#booking">예약하기</a>
+<div class="ask" role="complementary" aria-label="빠른 상담과 예약">
+  <div class="ask__in">
+    <div class="ask__status">
+      <b><span class="dot" aria-hidden="true"></span><span id="asktoday">오늘 진료</span></b>
+      <span id="askhours">점심 13:00–14:00 · 접수는 종료 30분 전까지</span>
+    </div>
+    <div class="ask__acts">
+      <a class="ask__btn" href="tel:0310000000">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.6-2.3 1.4a11.6 11.6 0 0 0 5.7 5.7l1.4-2.3 4.6 1.9v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>
+        전화
+      </a>
+      <a class="ask__btn" href="#" data-link-slot="" data-link-msg="카카오톡 채널 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.3c0 4-4 7.2-9 7.2a10 10 0 0 1-2.8-.4L4.5 20l1.2-3.4A6.8 6.8 0 0 1 3 11.3c0-4 4-7.2 9-7.2s9 3.2 9 7.2z"/></svg>
+        <span class="ask__label-long">카카오톡 상담</span><span class="ask__label-short">카톡</span>
+      </a>
+      <a class="ask__btn ask__btn--accent" href="#" data-link-slot="" data-link-msg="네이버 예약 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+        네이버 예약
+      </a>
+    </div>
+  </div>
 </div>
 
 <script src="assets/js/main.js"></script>

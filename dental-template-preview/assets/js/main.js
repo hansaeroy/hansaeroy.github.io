@@ -1,8 +1,18 @@
-/* 정원치과 템플릿 — 공통 스크립트
-   모션은 한 종류(등장 페이드 + 밴드 패럴랙스)만 씁니다. */
+/* 정원치과 템플릿 — 공통 동작 (assets/js/main.js)
+   모션은 assets/motion.js 에서 따로 관리합니다. */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 헤더 그림자 ---------- */
+  var hd = document.querySelector('.hd');
+  if (hd) {
+    var onScroll = function () {
+      hd.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
 
   /* ---------- 모바일 메뉴 ---------- */
   var burger = document.querySelector('.burger');
@@ -29,8 +39,10 @@
     });
   }
 
-  /* ---------- 오늘 진료 안내 (요일·시간은 data-hours에서) ---------- */
+  /* ---------- 오늘 진료 (요일·시간은 data-hours에서) ---------- */
   var todayEl = document.getElementById('todayline');
+  var barToday = document.getElementById('asktoday');
+  var barHours = document.getElementById('askhours');
   if (todayEl && todayEl.dataset.hours) {
     var NAMES = ['일', '월', '화', '수', '목', '금', '토'];
     var table = {};
@@ -42,72 +54,42 @@
     var dayName = NAMES[now.getDay()];
     var value = table[dayName] || '휴진';
     var slot = todayEl.querySelector('span:last-child');
-    var dot = todayEl.querySelector('.topbar__dot');
+    var dot = todayEl.querySelector('.dot');
     var line = '<b>오늘 ' + dayName + '요일</b> · ';
+    var shortLine = dayName + '요일 ';
+    var state = '';
 
     if (value === '휴진' || value.indexOf('–') === -1) {
       if (dot) dot.classList.add('is-off');
       line += '휴진입니다. 다음 진료는 평일 09:30부터입니다.';
+      shortLine += '휴진';
+      state = '휴진';
     } else {
       var parts = value.split('–');
       var toMin = function (s) { var t = s.split(':'); return (+t[0]) * 60 + (+t[1]); };
       var open = toMin(parts[0]), close = toMin(parts[1]);
       var mins = now.getHours() * 60 + now.getMinutes();
       var night = close >= 20 * 60 ? ' 야간진료' : '';
-      if (mins < open) line += value + night + ' · ' + parts[0] + '부터 진료합니다.';
-      else if (mins > close) line += value + night + ' · 오늘 진료가 끝났습니다.';
-      else line += value + night + ' · 지금 진료 중입니다.';
+      if (mins < open) { line += value + night + ' · ' + parts[0] + '부터 진료합니다.'; state = parts[0] + '부터 진료'; }
+      else if (mins > close) { line += value + night + ' · 오늘 진료가 끝났습니다.'; state = '오늘 진료 종료'; }
+      else { line += value + night + ' · 지금 진료 중입니다.'; state = '지금 진료 중'; if (dot) dot.classList.add('is-live'); }
       if (dot) dot.classList.remove('is-off');
+      shortLine += value + night;
     }
     if (slot) slot.innerHTML = line;
+    if (barToday) barToday.textContent = shortLine + ' · ' + state;
+    if (barHours) barHours.textContent = '점심 13:00–14:00 · 접수는 종료 30분 전까지';
 
-    var rows = document.querySelectorAll('.hours tr[data-day]');
-    Array.prototype.forEach.call(rows, function (tr) {
+    Array.prototype.forEach.call(document.querySelectorAll('.hours tr[data-day]'), function (tr) {
       if (tr.getAttribute('data-day') === String(now.getDay())) tr.classList.add('is-today');
     });
-  }
-
-  /* ---------- 등장 모션 ---------- */
-  var rvs = Array.prototype.slice.call(document.querySelectorAll('.rv'));
-  if (!reduce && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('is-in');
-          io.unobserve(en.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    rvs.forEach(function (el) { io.observe(el); });
-  } else {
-    rvs.forEach(function (el) { el.classList.add('is-in'); });
-  }
-
-  /* ---------- 밴드 패럴랙스 (±30px) ---------- */
-  var bands = Array.prototype.slice.call(document.querySelectorAll('.band'));
-  if (!reduce && bands.length) {
-    var ticking = false;
-    var move = function () {
-      bands.forEach(function (band) {
-        var r = band.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
-        var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
-        var img = band.querySelector('img');
-        if (img) img.style.transform = 'translate3d(0,' + (p * -30).toFixed(1) + 'px,0) scale(1.08)';
-      });
-      ticking = false;
-    };
-    window.addEventListener('scroll', function () {
-      if (!ticking) { window.requestAnimationFrame(move); ticking = true; }
-    }, { passive: true });
-    move();
   }
 
   /* ---------- 진료 분야 탭 (해시 #check #cavity …) ---------- */
   var tablist = document.querySelector('[role="tablist"]');
   if (tablist) {
     var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
-    var select = function (tab) {
+    var select = function (tab, push) {
       tabs.forEach(function (t) {
         var on = t === tab;
         t.setAttribute('aria-selected', String(on));
@@ -115,7 +97,7 @@
         var panel = document.getElementById(t.getAttribute('aria-controls'));
         if (panel) panel.hidden = !on;
       });
-      history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
+      if (push !== false) history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
     };
     tabs.forEach(function (tab, i) {
       tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
@@ -130,22 +112,23 @@
       });
     });
 
-    var fromHash = function () {
+    var fromHash = function (first) {
       var h = (location.hash || '').replace('#', '');
       if (!h) return;
       var tab = document.getElementById('tab-' + h);
       if (!tab || tabs.indexOf(tab) === -1) return;
-      select(tab);
-      var panel = document.getElementById(tab.getAttribute('aria-controls'));
-      if (panel) {
-        var y = panel.getBoundingClientRect().top + window.pageYOffset - 110;
-        window.scrollTo({ top: y, behavior: 'auto' });
+      select(tab, false);
+      if (first) {
+        var panel = document.getElementById(tab.getAttribute('aria-controls'));
+        if (panel) {
+          var y = panel.getBoundingClientRect().top + window.pageYOffset - 110;
+          window.scrollTo({ top: y, behavior: 'auto' });
+        }
       }
     };
-    fromHash();
-    window.addEventListener('hashchange', fromHash);
+    fromHash(true);
+    window.addEventListener('hashchange', function () { fromHash(false); });
   } else {
-    /* 해시 이동 시 고정 헤더 높이만큼 띄우기 */
     var jump = function () {
       var id = (location.hash || '').replace('#', '');
       var el = id && document.getElementById(id);
@@ -155,6 +138,17 @@
     };
     window.addEventListener('hashchange', jump);
   }
+
+  /* ---------- 아코디언: 한 번에 하나만 열기(같은 묶음 안에서) ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq'), function (group) {
+    var all = group.querySelectorAll('details');
+    Array.prototype.forEach.call(all, function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        Array.prototype.forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      });
+    });
+  });
 
   /* ---------- 예약 폼 (시안: 실제 전송 없음) ---------- */
   var form = document.getElementById('booking-form');
@@ -194,4 +188,27 @@
       ok.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     });
   }
+
+  /* ---------- 네이버 예약 · 카카오톡 자리 (주소를 넣기 전 안내) ---------- */
+  var toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  var toastTimer = null;
+  var showToast = function (msg) {
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 3600);
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-link-slot]'), function (a) {
+    a.addEventListener('click', function (e) {
+      var url = a.getAttribute('data-link-slot');
+      if (url && url !== '#') return;
+      e.preventDefault();
+      showToast(a.dataset.linkMsg || '여기에 예약 주소를 연결하면 바로 이동합니다.');
+    });
+  });
 })();

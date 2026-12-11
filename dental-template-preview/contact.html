@@ -5,22 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오시는 길·예약 | 정원치과의원 — 하남풍산역 도보 6분</title>
 <meta name="description" content="정원치과의원 오시는 길과 예약. 경기 하남시 풍산중앙로 00, 2층. 하남풍산역 2번 출구 도보 6분, 건물 주차 4대. 평일 09:30–18:30, 화·목 21:00까지, 토 13:00까지.">
+<meta property="og:title" content="정원치과의원 — 오시는 길·예약">
+<meta property="og:description" content="정원치과의원 오시는 길과 예약. 경기 하남시 풍산중앙로 00, 2층. 하남풍산역 2번 출구 도보 6분, 건물 주차 4대. 평일 09:30–18:30, 화·목 21:00까지, 토 13:00까지.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>window.__errs=[];addEventListener('error',function(e){window.__errs.push((e.target&&e.target.tagName?e.target.tagName+' '+(e.target.src||e.target.href||''):e.message))},true);</script>
+<script>document.documentElement.classList.add('motion-on');setTimeout(function(){if(!window.MOTION_CONFIG)document.documentElement.classList.remove('motion-on')},1500);</script>
+<script src="assets/motion.js" defer></script>
 </head>
 <body>
 
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<div class="topbar">
-  <div class="shell topbar__in">
-    <p class="topbar__today" id="todayline" data-hours="일:휴진|월:09:30–18:30|화:09:30–21:00|수:09:30–18:30|목:09:30–21:00|금:09:30–18:30|토:09:30–13:00">
-      <span class="topbar__dot" aria-hidden="true"></span>
+<div class="topstrip">
+  <div class="shell topstrip__in">
+    <p class="topstrip__today" id="todayline" data-hours="일:휴진|월:09:30–18:30|화:09:30–21:00|수:09:30–18:30|목:09:30–21:00|금:09:30–18:30|토:09:30–13:00">
+      <span class="dot" aria-hidden="true"></span>
       <span><b>오늘 진료</b> · 평일 09:30–18:30 · 화·목 21:00까지 · 토 13:00까지</span>
     </p>
-    <p class="topbar__right">
+    <p class="topstrip__right">
       <span>점심시간 13:00–14:00</span>
       <a href="tel:0310000000">031-000-0000</a>
     </p>
@@ -28,11 +33,11 @@
 </div>
 
 <header class="hd">
-  <div class="hd__in shell">
+  <div class="shell hd__in">
     <a class="brand" href="index.html" aria-label="정원치과의원 홈">
-      <span class="brand__mark" aria-hidden="true"></span>
       <span class="brand__word">정원치과</span>
       <span class="brand__dept">치과의원</span>
+      <span class="brand__en">Jeongwon Dental</span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
       <a href="about.html">병원 소개</a>
@@ -42,7 +47,7 @@
     </nav>
     <div class="hd__act">
       <a class="hd__tel" href="tel:0310000000"><span>전화</span>031-000-0000</a>
-      <a class="btn btn--sm" href="contact.html#booking">예약하기</a>
+      <a class="hd__btn" href="contact.html">예약하기</a>
       <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">
         <span></span><span></span><span></span>
       </button>
@@ -59,25 +64,10 @@
     <a href="contact.html" aria-current="page">오시는 길·예약 <small>시간·주차</small></a>
   </nav>
   <div class="mmenu__foot">
-    <a class="btn btn--cream" href="tel:0310000000">031-000-0000</a>
-    <a class="btn" href="#booking">예약하기</a>
+    <a class="btn btn--ghost" href="tel:0310000000">031-000-0000</a>
+    <a class="btn" href="contact.html">예약하기</a>
   </div>
 </div>
-
-<aside class="quickbar" aria-label="빠른 메뉴">
-  <a href="#booking" class="is-key">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-    예약
-  </a>
-  <a href="tel:0310000000">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>
-    전화
-  </a>
-  <a href="#way">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-    오시는 길
-  </a>
-</aside>
 
 <main id="main">
 
@@ -91,23 +81,23 @@
 
   <!-- 예약 -->
   <section class="sec" id="booking">
-    <div class="shell asym asym--rev" style="grid-template-columns:minmax(0,4.1fr) minmax(0,7.2fr)">
+    <div class="shell split">
       <div class="rv">
         <span class="label">예약</span>
-        <h2 style="margin-top:14px;font-size:clamp(23px,2.7vw,36px)">어떤 진료로 오시나요?</h2>
-        <p class="lead" style="margin-top:15px;max-width:30em">네 가지 중 하나만 고르시면 됩니다. 정확하지 않아도 괜찮습니다. 접수할 때 다시 확인합니다.</p>
-        <div class="rows" style="margin-top:24px">
-          <div class="rows__row" style="grid-template-columns:1fr">
-            <div class="rows__a"><b>전화</b><a href="tel:0310000000" style="border-bottom:1px solid var(--line)">031-000-0000</a> · 평일 09:30–18:30, 화·목 21:00까지</div>
+        <h2 style="margin-top:18px">어떤 진료로<br>오시나요?</h2>
+        <p class="lead" style="margin-top:20px;max-width:30em">네 가지 중 하나만 고르시면 됩니다. 정확하지 않아도 괜찮습니다. 접수할 때 다시 확인합니다.</p>
+        <div class="rows rows--single" style="margin-top:26px">
+          <div class="rows__row">
+            <div class="rows__a"><b>전화</b><a href="tel:0310000000" style="border-bottom:1px solid var(--line-2)">031-000-0000</a> · 평일 09:30–18:30, 화·목 21:00까지</div>
           </div>
-          <div class="rows__row" style="grid-template-columns:1fr">
+          <div class="rows__row">
             <div class="rows__a"><b>문자</b>같은 번호로 남겨 주세요. 진료 중에는 받지 못합니다. 확인 후 회신드립니다.</div>
           </div>
-          <div class="rows__row" style="grid-template-columns:1fr">
+          <div class="rows__row">
             <div class="rows__a"><b>방문</b>경기 하남시 풍산중앙로 00, 2층 · 하남풍산역 2번 출구 도보 6분</div>
           </div>
         </div>
-        <p class="note" style="margin-top:16px">응급 상황(얼굴이 붓고 열이 나는 경우, 출혈이 멈추지 않는 경우)은 119 또는 가까운 응급실을 먼저 이용해 주세요.</p>
+        <p class="note" style="margin-top:18px">응급 상황(얼굴이 붓고 열이 나는 경우, 출혈이 멈추지 않는 경우)은 119 또는 가까운 응급실을 먼저 이용해 주세요.</p>
       </div>
 
       <div class="rv">
@@ -186,7 +176,7 @@
           </div>
 
           <div class="field">
-            <label for="memo">궁금한 점 <span style="color:var(--muted);font-weight:400">(선택)</span></label>
+            <label for="memo">궁금한 점 <span style="color:var(--faint)">(선택)</span></label>
             <textarea id="memo" name="memo" placeholder="예: 오른쪽 아래 어금니가 씹을 때 아픕니다. 임플란트 비용도 궁금합니다."></textarea>
           </div>
 
@@ -198,7 +188,7 @@
           </div>
 
           <div class="form__foot">
-            <button class="btn" type="submit">예약 신청 <span class="btn__arrow">→</span></button>
+            <button class="btn" type="submit">예약 신청 <span class="btn__a" aria-hidden="true">→</span></button>
             <small>지금은 템플릿 시안이라 실제로 전송되지 않습니다. 실제 사이트에서는 신청 내용이 병원 문자와 메일로 갑니다.</small>
           </div>
 
@@ -209,9 +199,9 @@
   </section>
 
   <!-- 절차 -->
-  <section class="sec sec--mist">
+  <section class="sec sec--paper sec--line">
     <div class="shell">
-      <div class="sec__head rv">
+      <div class="head rv">
         <div>
           <span class="label">진행 순서</span>
           <h2>예약 절차</h2>
@@ -245,8 +235,8 @@
 
   <!-- FAQ -->
   <section class="sec">
-    <div class="shell split">
-      <div class="split__aside rv">
+    <div class="shell split split--faq">
+      <div class="aside rv">
         <span class="label">자주 묻는 질문</span>
         <h2>오시기 전에<br>많이 물으시는 것</h2>
         <p>여기에 없는 질문은 전화로 물어보세요. 접수할 때 바로 답해 드립니다.</p>
@@ -289,9 +279,9 @@
   </section>
 
   <!-- 오시는 길 -->
-  <section class="sec sec--mist" id="way">
+  <section class="sec sec--paper sec--line" id="way">
     <div class="shell">
-      <div class="sec__head rv">
+      <div class="head rv">
         <div>
           <span class="label">오시는 길</span>
           <h2>하남풍산역 2번 출구에서<br>도보 6분</h2>
@@ -299,12 +289,12 @@
         <p class="lead">건물 2층입니다. 1층 약국 옆 계단과 엘리베이터를 이용하세요. 주소는 경기 하남시 풍산중앙로 00, 2층입니다.</p>
       </div>
 
-      <div class="asym rv" style="margin-top:clamp(26px,3.2vw,42px);grid-template-columns:minmax(0,7fr) minmax(0,4fr)">
+      <div class="split split--map rv" style="margin-top:clamp(26px,3.2vw,42px)">
         <div>
           <div class="map">
             <svg viewBox="0 0 800 440" role="img" aria-label="하남풍산역에서 정원치과의원까지 도보 경로를 그린 약도">
-              <rect width="800" height="440" fill="#EBEEE9"/>
-              <g fill="#DEE3DC">
+              <rect width="800" height="440" fill="#F3F0EA"/>
+              <g fill="#E7E2D9">
                 <rect x="42" y="42" width="170" height="112" rx="2"/>
                 <rect x="246" y="52" width="126" height="96" rx="2"/>
                 <rect x="404" y="38" width="146" height="108" rx="2"/>
@@ -314,7 +304,7 @@
                 <rect x="468" y="330" width="128" height="78" rx="2"/>
                 <rect x="636" y="336" width="118" height="72" rx="2"/>
               </g>
-              <g stroke="#CFD5CE" stroke-width="1">
+              <g stroke="#DCD6CB" stroke-width="1">
                 <line x1="0" y1="196" x2="800" y2="196"/>
                 <line x1="0" y1="300" x2="800" y2="300"/>
                 <line x1="228" y1="0" x2="228" y2="440"/>
@@ -322,43 +312,43 @@
                 <line x1="576" y1="0" x2="576" y2="440"/>
               </g>
               <g>
-                <rect x="0" y="205" width="800" height="42" fill="#F6F7F3"/>
-                <line x1="0" y1="226" x2="800" y2="226" stroke="#DBE0D8" stroke-width="1" stroke-dasharray="10 12"/>
-                <text x="24" y="200" font-family="sans-serif" font-size="12" fill="#5E6A64" letter-spacing="1" paint-order="stroke" stroke="#F6F7F3" stroke-width="3.5" stroke-linejoin="round">풍산중앙로</text>
+                <rect x="0" y="205" width="800" height="42" fill="#FCFBF9"/>
+                <line x1="0" y1="226" x2="800" y2="226" stroke="#E3DED4" stroke-width="1" stroke-dasharray="10 12"/>
+                <text x="24" y="200" font-family="sans-serif" font-size="12" fill="#8C857A" letter-spacing="1" paint-order="stroke" stroke="#F3F0EA" stroke-width="3.5" stroke-linejoin="round">풍산중앙로</text>
               </g>
               <g>
-                <rect x="0" y="296" width="800" height="34" fill="#F6F7F3"/>
-                <line x1="0" y1="313" x2="800" y2="313" stroke="#DBE0D8" stroke-width="1" stroke-dasharray="10 12"/>
-                <text x="24" y="291" font-family="sans-serif" font-size="12" fill="#5E6A64" letter-spacing="1" paint-order="stroke" stroke="#F6F7F3" stroke-width="3.5" stroke-linejoin="round">덕풍로</text>
+                <rect x="0" y="296" width="800" height="34" fill="#FCFBF9"/>
+                <line x1="0" y1="313" x2="800" y2="313" stroke="#E3DED4" stroke-width="1" stroke-dasharray="10 12"/>
+                <text x="24" y="291" font-family="sans-serif" font-size="12" fill="#8C857A" letter-spacing="1" paint-order="stroke" stroke="#F3F0EA" stroke-width="3.5" stroke-linejoin="round">덕풍로</text>
               </g>
               <g>
-                <circle cx="112" cy="226" r="11" fill="#101E28"/>
-                <circle cx="112" cy="226" r="4" fill="#F3F1E9"/>
-                <text x="60" y="264" font-family="sans-serif" font-size="13" font-weight="600" fill="#101E28" paint-order="stroke" stroke="#EBEEE9" stroke-width="4" stroke-linejoin="round">하남풍산역 2번 출구</text>
+                <circle cx="112" cy="226" r="11" fill="#141619"/>
+                <circle cx="112" cy="226" r="4" fill="#FCFBF9"/>
+                <text x="52" y="264" font-family="sans-serif" font-size="13" font-weight="600" fill="#141619" paint-order="stroke" stroke="#F3F0EA" stroke-width="4" stroke-linejoin="round">하남풍산역 2번 출구</text>
               </g>
-              <path d="M124 226 L468 226 L468 148 L606 148" fill="none" stroke="#2F5C57" stroke-width="2" stroke-dasharray="7 7"/>
-              <text x="270" y="212" font-family="sans-serif" font-size="12" fill="#2F5C57" paint-order="stroke" stroke="#F6F7F3" stroke-width="4" stroke-linejoin="round">도보 6분</text>
+              <path d="M124 226 L468 226 L468 148 L606 148" fill="none" stroke="#E56733" stroke-width="2" stroke-dasharray="7 7"/>
+              <text x="268" y="212" font-family="sans-serif" font-size="12" fill="#C2501F" paint-order="stroke" stroke="#FCFBF9" stroke-width="4" stroke-linejoin="round">도보 6분</text>
               <g>
-                <rect x="586" y="118" width="132" height="60" fill="#101E28"/>
-                <text x="600" y="143" font-family="sans-serif" font-size="13" font-weight="700" fill="#F3F1E9">정원치과의원</text>
-                <text x="600" y="162" font-family="sans-serif" font-size="11" fill="#C2CDC9">2층 · 201호</text>
+                <rect x="586" y="118" width="132" height="60" fill="#141619"/>
+                <text x="600" y="143" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">정원치과의원</text>
+                <text x="600" y="162" font-family="sans-serif" font-size="11" fill="#C9C4BC">2층 · 201호</text>
               </g>
               <g>
-                <rect x="430" y="238" width="88" height="34" fill="#F6F7F3" stroke="#CFD5CE"/>
-                <text x="442" y="260" font-family="sans-serif" font-size="11" fill="#37474D">주차 4대</text>
+                <rect x="430" y="238" width="88" height="34" fill="#FCFBF9" stroke="#DCD6CB"/>
+                <text x="442" y="260" font-family="sans-serif" font-size="11" fill="#41444A">주차 4대</text>
               </g>
-              <text x="606" y="386" font-family="sans-serif" font-size="12" fill="#707C75" paint-order="stroke" stroke="#EBEEE9" stroke-width="4" stroke-linejoin="round">풍산근린공원</text>
+              <text x="606" y="386" font-family="sans-serif" font-size="12" fill="#8C857A" paint-order="stroke" stroke="#F3F0EA" stroke-width="4" stroke-linejoin="round">풍산근린공원</text>
               <g transform="translate(744 396)">
-                <circle r="16" fill="none" stroke="#C3CBC4"/>
-                <path d="M0 -10 L4 2 L0 -1 L-4 2 Z" fill="#37474D"/>
-                <text y="14" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#707C75">N</text>
+                <circle r="16" fill="none" stroke="#DCD6CB"/>
+                <path d="M0 -10 L4 2 L0 -1 L-4 2 Z" fill="#41444A"/>
+                <text y="14" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8C857A">N</text>
               </g>
             </svg>
           </div>
           <div class="map__legend">
             <span><i></i>정원치과의원</span>
-            <span><i style="background:#101E28"></i>지하철역</span>
-            <span><i style="background:#C3CBC4"></i>도보 경로</span>
+            <span><i style="background:#141619"></i>지하철역</span>
+            <span><i style="background:#DCD6CB"></i>도보 경로</span>
           </div>
           <p class="note" style="margin-top:10px">약도는 위치를 설명하기 위한 그림입니다. 실제 도로와 다를 수 있습니다. 정확한 길은 지도 앱에서 “정원치과의원”으로 검색해 주세요.</p>
         </div>
@@ -386,7 +376,7 @@
               <dd>5호선 하남풍산역 2번 출구<br>버스 30-5, 87번 정류장 하차</dd>
             </div>
           </dl>
-          <figure class="figure figure--43" style="margin-top:22px">
+          <figure class="figure figure--43" style="margin-top:24px">
             <img src="assets/img/exterior.jpg" alt="저녁 무렵 불이 켜진 치과 건물 입구" loading="lazy">
             <figcaption>건물 1층 입구. 약국 옆 엘리베이터로 2층에 오시면 됩니다.</figcaption>
           </figure>
@@ -402,8 +392,9 @@
     <div class="ft__top">
       <div class="ft__brand">
         <a class="brand" href="index.html" aria-label="정원치과의원 홈">
-          <span class="brand__mark" aria-hidden="true"></span>
           <span class="brand__word">정원치과</span>
+          <span class="brand__dept">치과의원</span>
+          <span class="brand__en">Jeongwon Dental</span>
         </a>
         <p>하남 풍산동에서 2013년부터 진료하고 있습니다. 구강악안면외과·교정과·보존과 전문의 세 명이 진료합니다.</p>
       </div>
@@ -439,9 +430,27 @@
   </div>
 </footer>
 
-<div class="dock">
-  <a class="btn btn--line" href="tel:0310000000">전화</a>
-  <a class="btn" href="#booking">예약하기</a>
+<div class="ask" role="complementary" aria-label="빠른 상담과 예약">
+  <div class="ask__in">
+    <div class="ask__status">
+      <b><span class="dot" aria-hidden="true"></span><span id="asktoday">오늘 진료</span></b>
+      <span id="askhours">점심 13:00–14:00 · 접수는 종료 30분 전까지</span>
+    </div>
+    <div class="ask__acts">
+      <a class="ask__btn" href="tel:0310000000">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.6-2.3 1.4a11.6 11.6 0 0 0 5.7 5.7l1.4-2.3 4.6 1.9v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>
+        전화
+      </a>
+      <a class="ask__btn" href="#" data-link-slot="" data-link-msg="카카오톡 채널 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.3c0 4-4 7.2-9 7.2a10 10 0 0 1-2.8-.4L4.5 20l1.2-3.4A6.8 6.8 0 0 1 3 11.3c0-4 4-7.2 9-7.2s9 3.2 9 7.2z"/></svg>
+        <span class="ask__label-long">카카오톡 상담</span><span class="ask__label-short">카톡</span>
+      </a>
+      <a class="ask__btn ask__btn--accent" href="#" data-link-slot="" data-link-msg="네이버 예약 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+        네이버 예약
+      </a>
+    </div>
+  </div>
 </div>
 
 <script src="assets/js/main.js"></script>

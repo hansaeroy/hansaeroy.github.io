@@ -5,22 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>병원 소개 | 정원치과의원 — 2013년 개원, 원장 3인</title>
 <meta name="description" content="하남 풍산동 정원치과의원 소개. 2013년 개원, 원장 3명, 진료실 3개. 하는 일과 하지 않는 일, 그리고 지켜온 진료 원칙을 적었습니다.">
+<meta property="og:title" content="정원치과의원 — 병원 소개">
+<meta property="og:description" content="하남 풍산동 정원치과의원 소개. 2013년 개원, 원장 3명, 진료실 3개. 하는 일과 하지 않는 일, 그리고 지켜온 진료 원칙을 적었습니다.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>window.__errs=[];addEventListener('error',function(e){window.__errs.push((e.target&&e.target.tagName?e.target.tagName+' '+(e.target.src||e.target.href||''):e.message))},true);</script>
+<script>document.documentElement.classList.add('motion-on');setTimeout(function(){if(!window.MOTION_CONFIG)document.documentElement.classList.remove('motion-on')},1500);</script>
+<script src="assets/motion.js" defer></script>
 </head>
 <body>
 
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<div class="topbar">
-  <div class="shell topbar__in">
-    <p class="topbar__today" id="todayline" data-hours="일:휴진|월:09:30–18:30|화:09:30–21:00|수:09:30–18:30|목:09:30–21:00|금:09:30–18:30|토:09:30–13:00">
-      <span class="topbar__dot" aria-hidden="true"></span>
+<div class="topstrip">
+  <div class="shell topstrip__in">
+    <p class="topstrip__today" id="todayline" data-hours="일:휴진|월:09:30–18:30|화:09:30–21:00|수:09:30–18:30|목:09:30–21:00|금:09:30–18:30|토:09:30–13:00">
+      <span class="dot" aria-hidden="true"></span>
       <span><b>오늘 진료</b> · 평일 09:30–18:30 · 화·목 21:00까지 · 토 13:00까지</span>
     </p>
-    <p class="topbar__right">
+    <p class="topstrip__right">
       <span>점심시간 13:00–14:00</span>
       <a href="tel:0310000000">031-000-0000</a>
     </p>
@@ -28,11 +33,11 @@
 </div>
 
 <header class="hd">
-  <div class="hd__in shell">
+  <div class="shell hd__in">
     <a class="brand" href="index.html" aria-label="정원치과의원 홈">
-      <span class="brand__mark" aria-hidden="true"></span>
       <span class="brand__word">정원치과</span>
       <span class="brand__dept">치과의원</span>
+      <span class="brand__en">Jeongwon Dental</span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
       <a href="about.html" aria-current="page">병원 소개</a>
@@ -42,7 +47,7 @@
     </nav>
     <div class="hd__act">
       <a class="hd__tel" href="tel:0310000000"><span>전화</span>031-000-0000</a>
-      <a class="btn btn--sm" href="contact.html">예약하기</a>
+      <a class="hd__btn" href="contact.html">예약하기</a>
       <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">
         <span></span><span></span><span></span>
       </button>
@@ -59,25 +64,10 @@
     <a href="contact.html">오시는 길·예약 <small>시간·주차</small></a>
   </nav>
   <div class="mmenu__foot">
-    <a class="btn btn--cream" href="tel:0310000000">031-000-0000</a>
+    <a class="btn btn--ghost" href="tel:0310000000">031-000-0000</a>
     <a class="btn" href="contact.html">예약하기</a>
   </div>
 </div>
-
-<aside class="quickbar" aria-label="빠른 메뉴">
-  <a href="contact.html#booking" class="is-key">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-    예약
-  </a>
-  <a href="tel:0310000000">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>
-    전화
-  </a>
-  <a href="contact.html#way">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-    오시는 길
-  </a>
-</aside>
 
 <main id="main">
 
@@ -91,28 +81,30 @@
 
   <!-- 원장 인사 -->
   <section class="sec">
-    <div class="shell asym">
+    <div class="shell split">
       <div class="rv">
         <span class="label">원장 인사</span>
-        <blockquote class="quote" style="margin-top:20px">“오늘 안 하셔도 됩니다.”<br>진료실에서 자주 하는 말입니다.</blockquote>
-        <div class="lead" style="margin-top:26px;max-width:36em">
+        <blockquote class="quote" style="margin-top:24px">“오늘 안 하셔도 됩니다.”<br>진료실에서 자주 하는 말입니다.</blockquote>
+        <div class="lead" style="margin-top:28px;max-width:36em">
           <p>치과에 오시는 분들이 가장 많이 물으시는 것은 얼마인지, 몇 번 와야 하는지입니다. 그 이야기를 먼저 하는 편이 낫다고 생각해 개원 때부터 촬영과 설명을 먼저 해 왔습니다.</p>
           <p style="margin-top:16px">촬영한 화면을 함께 보면서 지금 상태를 설명하고, 오늘 할 치료와 지켜볼 치아를 종이에 적어 드립니다. 치료를 미루고 돌아가셔도 그 기록은 남습니다.</p>
           <p style="margin-top:16px">다음에 오셨을 때는 그 기록을 보면서 이어서 이야기합니다. 6개월 전에 무엇을 봤고 무엇을 미뤘는지 그 자리에서 확인하실 수 있습니다.</p>
         </div>
-        <p style="margin-top:24px;font-family:var(--serif);font-size:19px;color:var(--ink)">정원치과의원 대표원장 김도현</p>
+        <p style="margin-top:26px;font-size:13px;letter-spacing:.04em;color:var(--muted)">정원치과의원 대표원장 <b style="color:var(--ink);font-weight:600">김도현</b></p>
       </div>
-      <figure class="figure figure--43 asym__offset rv">
-        <img src="assets/img/consult.jpg" alt="모니터에 띄운 파노라마 촬영 사진을 가리키며 환자에게 설명하는 원장" loading="lazy">
-        <figcaption>상담실. 촬영 사진을 같이 보면서 설명합니다.</figcaption>
-      </figure>
+      <div class="rv">
+        <figure class="figure figure--45">
+          <img src="assets/img/consult.jpg" alt="모니터에 띄운 파노라마 촬영 사진을 가리키며 환자에게 설명하는 원장" loading="lazy">
+          <figcaption>상담실. 촬영 사진을 같이 보면서 설명합니다.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <!-- 진료 원칙 -->
-  <section class="sec sec--mist" id="principle">
+  <section class="sec sec--paper sec--line" id="principle">
     <div class="shell">
-      <div class="sec__head rv">
+      <div class="head rv">
         <div>
           <span class="label">진료 원칙</span>
           <h2>저희가 하는 일과<br>하지 않는 일</h2>
@@ -120,37 +112,37 @@
         <p class="lead">상담 때 자주 나오는 질문이라 먼저 적어 두었습니다.</p>
       </div>
 
-      <div class="asym rv" style="margin-top:clamp(32px,4vw,54px)">
+      <div class="cols2 rv" style="margin-top:clamp(32px,4vw,54px)">
         <div>
-          <h3 style="margin-bottom:10px">하는 일</h3>
-          <div class="rows">
-            <div class="rows__row" style="grid-template-columns:1fr">
+          <h3 style="margin-bottom:12px">하는 일</h3>
+          <div class="rows rows--single">
+            <div class="rows__row">
               <div class="rows__a"><b>촬영 먼저</b>구강 검사와 파노라마 촬영을 먼저 하고, 화면을 띄워 놓고 설명드립니다.</div>
             </div>
-            <div class="rows__row" style="grid-template-columns:1fr">
+            <div class="rows__row">
               <div class="rows__a"><b>급한 것과 미룰 것 구분</b>오늘 할 치료와 6개월 뒤에 볼 치아를 나눠 적어 드립니다. 통증만 줄이고 돌아가시는 날도 있습니다.</div>
             </div>
-            <div class="rows__row" style="grid-template-columns:1fr">
+            <div class="rows__row">
               <div class="rows__a"><b>진료비 먼저 안내</b>치료를 시작하기 전에 횟수와 금액을 적어 드립니다. 중간에 늘어나면 그 자리에서 말씀드립니다.</div>
             </div>
-            <div class="rows__row" style="grid-template-columns:1fr">
+            <div class="rows__row">
               <div class="rows__a"><b>경과 확인</b>발치·임플란트처럼 손이 들어가는 치료는 다음 날 전화로 붓기와 통증을 확인합니다.</div>
             </div>
           </div>
         </div>
-        <div class="asym__offset">
-          <h3 style="margin-bottom:10px">하지 않는 일</h3>
-          <div class="rows">
-            <div class="rows__row" style="grid-template-columns:1fr">
+        <div>
+          <h3 style="margin-bottom:12px">하지 않는 일</h3>
+          <div class="rows rows--single">
+            <div class="rows__row">
               <div class="rows__a"><b>상담에서 치료 권하기</b>상담만 받고 나가셔도 됩니다. 결정은 집에서 하셔도 됩니다.</div>
             </div>
-            <div class="rows__row" style="grid-template-columns:1fr">
+            <div class="rows__row">
               <div class="rows__a"><b>필요 없는 치료 늘리기</b>지금 치료하지 않아도 되는 치아는 목록에 적어두고, 다음 검진에서 다시 봅니다.</div>
             </div>
-            <div class="rows__row" style="grid-template-columns:1fr">
+            <div class="rows__row">
               <div class="rows__a"><b>“이번 달만” 할인</b>기간을 정해 압박하는 할인은 하지 않습니다. 진료비는 홈페이지와 접수대에 같은 금액으로 적습니다.</div>
             </div>
-            <div class="rows__row" style="grid-template-columns:1fr">
+            <div class="rows__row">
               <div class="rows__a"><b>결과 보장</b>“몇 년은 보장합니다” 같은 말은 하지 않습니다. 관리 방법과 다시 와야 하는 시기를 적어 드립니다.</div>
             </div>
           </div>
@@ -159,9 +151,9 @@
     </div>
   </section>
 
-  <!-- 공간 밴드 -->
+  <!-- 진료실 밴드 -->
   <section class="band">
-    <img src="assets/img/room.jpg" alt="큰 창과 나무 수납장이 있는 정돈된 진료실" loading="lazy">
+    <img src="assets/img/hero.jpg" alt="오전 햇빛이 드는 진료실에서 환자에게 설명하는 치과 의사" loading="lazy">
     <div class="shell band__in">
       <span class="label">진료실</span>
       <h2>예약제로<br>진료합니다</h2>
@@ -172,7 +164,7 @@
   <!-- 연혁 -->
   <section class="sec">
     <div class="shell split">
-      <div class="split__aside rv">
+      <div class="aside rv">
         <span class="label">연혁</span>
         <h2>2013년부터<br>지금까지</h2>
         <p>같은 자리에서 13년입니다. 대표원장은 개원 때부터 같은 자리에서 진료하고 있습니다.</p>
@@ -189,17 +181,17 @@
   </section>
 
   <!-- CTA -->
-  <section class="sec sec--sm sec--line">
-    <div class="shell hours-cta rv">
-      <div>
+  <section class="sec sec--paper sec--line">
+    <div class="shell hours-cta">
+      <div class="rv">
         <span class="label">첫 방문</span>
-        <h2 style="margin-top:14px">검진은 30분,<br>치료 없이 끝나도 됩니다</h2>
-        <p class="lead" style="margin-top:16px;max-width:34em">촬영과 설명, 다음 계획을 적어 드리는 것까지가 첫 방문입니다. 그 자리에서 치료를 시작하지 않으셔도 됩니다.</p>
+        <h2 style="margin-top:18px">검진은 30분,<br>치료 없이 끝나도 됩니다</h2>
+        <p class="lead" style="margin-top:20px;max-width:34em">촬영과 설명, 다음 계획을 적어 드리는 것까지가 첫 방문입니다. 그 자리에서 치료를 시작하지 않으셔도 됩니다.</p>
       </div>
-      <div class="cta-card">
+      <div class="cta-card rv">
         <h3>예약 문의</h3>
-        <p style="margin-top:10px">전화가 가장 빠릅니다. 온라인 신청은 다음 진료일 안내까지 문자로 회신드립니다.</p>
-        <a class="btn" href="contact.html#booking">예약 신청서 작성 <span class="btn__arrow">→</span></a>
+        <p>전화가 가장 빠릅니다. 온라인 신청은 다음 진료일 안내까지 문자로 회신드립니다.</p>
+        <a class="btn btn--wide" href="contact.html#booking">예약 신청서 작성 <span class="btn__a" aria-hidden="true">→</span></a>
         <a class="cta-tel" href="tel:0310000000">031-000-0000</a>
       </div>
     </div>
@@ -212,8 +204,9 @@
     <div class="ft__top">
       <div class="ft__brand">
         <a class="brand" href="index.html" aria-label="정원치과의원 홈">
-          <span class="brand__mark" aria-hidden="true"></span>
           <span class="brand__word">정원치과</span>
+          <span class="brand__dept">치과의원</span>
+          <span class="brand__en">Jeongwon Dental</span>
         </a>
         <p>하남 풍산동에서 2013년부터 진료하고 있습니다. 구강악안면외과·교정과·보존과 전문의 세 명이 진료합니다.</p>
       </div>
@@ -249,9 +242,27 @@
   </div>
 </footer>
 
-<div class="dock">
-  <a class="btn btn--line" href="tel:0310000000">전화</a>
-  <a class="btn" href="contact.html#booking">예약하기</a>
+<div class="ask" role="complementary" aria-label="빠른 상담과 예약">
+  <div class="ask__in">
+    <div class="ask__status">
+      <b><span class="dot" aria-hidden="true"></span><span id="asktoday">오늘 진료</span></b>
+      <span id="askhours">점심 13:00–14:00 · 접수는 종료 30분 전까지</span>
+    </div>
+    <div class="ask__acts">
+      <a class="ask__btn" href="tel:0310000000">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.6-2.3 1.4a11.6 11.6 0 0 0 5.7 5.7l1.4-2.3 4.6 1.9v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>
+        전화
+      </a>
+      <a class="ask__btn" href="#" data-link-slot="" data-link-msg="카카오톡 채널 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.3c0 4-4 7.2-9 7.2a10 10 0 0 1-2.8-.4L4.5 20l1.2-3.4A6.8 6.8 0 0 1 3 11.3c0-4 4-7.2 9-7.2s9 3.2 9 7.2z"/></svg>
+        <span class="ask__label-long">카카오톡 상담</span><span class="ask__label-short">카톡</span>
+      </a>
+      <a class="ask__btn ask__btn--accent" href="#" data-link-slot="" data-link-msg="네이버 예약 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+        네이버 예약
+      </a>
+    </div>
+  </div>
 </div>
 
 <script src="assets/js/main.js"></script>
