@@ -52,12 +52,12 @@ const MOTION_CONFIG = {
   hero: {
     enabled: true,
     photoScale: 0.86,   /* 스크롤 끝에서 사진 축소율 (1 → 0.86) */
-    photoRise: 10,      /* 사진이 위로 물러나는 정도(사진 높이 %) */
+    photoRise: 4,       /* 사진이 위로 물러나는 정도(사진 높이 %) */
     photoSpan: 0.80,    /* 사진이 다 물러나는 진행률 */
     typeStart: 0.06,    /* 초대형 영문이 빠지기 시작하는 진행률 */
     typeSpan: 0.50,     /* 초대형 영문이 다 빠지는 진행률 */
-    panelStart: 0.20,   /* 진료 철학 시트가 올라오기 시작하는 진행률 */
-    panelEnd: 0.80,     /* 시트가 화면을 다 덮는 진행률 */
+    panelStart: 0.15,   /* 진료 철학 시트가 올라오기 시작하는 진행률 */
+    panelEnd: 0.95,     /* 시트가 화면을 다 덮는 진행률 */
     lerp: 0.12          /* 진행률 보간 부드러움 */
   },
 
@@ -135,7 +135,7 @@ const MOTION_CONFIG = {
     heroType.style.opacity = (1 - t).toFixed(3);
     heroType.style.transform = 'translate3d(0,' + (-40 * t).toFixed(1) + 'px,0)';
     /* ③ 진료 철학 시트 — 흰 바탕이 아래에서 올라와 사진을 덮습니다 (TU치과 방식) */
-    var rise = 1 - easeOut(seg(p, HE.panelStart, HE.panelEnd));
+    var rise = 1 - seg(p, HE.panelStart, HE.panelEnd);   /* 선형 — 스크롤에 그대로 따라 올라옵니다 */
     heroPhil.style.transform = 'translate3d(0,' + (rise * 100).toFixed(2) + '%,0)';
     heroPhil.style.pointerEvents = rise < .02 ? 'auto' : 'none';
   }
