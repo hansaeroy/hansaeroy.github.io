@@ -150,78 +150,131 @@ h3{font-size:clamp(17px,1.55vw,20px);line-height:1.55;letter-spacing:-.03em;font
 .mmenu nav a[aria-current="page"]{color:var(--accent-deep)}
 .mmenu__foot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-/* 4. 히어로 — 사진 먼저, 스크롤하면 글이 사진 위로 올라옵니다 --------------
+/* 4. 히어로 — 흰 캔버스 위에 사진 한 장, 스크롤하면 글이 그 위로 올라옵니다 ----
    · 기본(JS·모션 없음, prefers-reduced-motion): 사진 블록 아래에 글 블록이
-     겹치지 않고 그대로 놓입니다.
+     겹치지 않고 그대로 놓입니다(흰 바탕).
    · .motion-on: 히어로를 2화면 높이로 잡고 첫 화면은 사진만,
-     스크롤하면 사진이 살짝 밀리고 어두워지며 아래에서 먹색 패널이 올라옵니다.
+     스크롤하면 사진이 살짝 물러나며 옅어지고, 영문 워드마크·제목·설명·버튼이
+     박스 없이 흰 캔버스 위로 직접 올라옵니다. 사진과 글은 겹쳐도 서로 가리지 않습니다.
      구간·거리·속도는 MOTION_CONFIG.hero (assets/motion.js)에서 조절합니다. */
-.hero{position:relative;background:var(--accent-deep)}
-.hero__pin{position:relative;display:flex;flex-direction:column}
+.hero{position:relative;background:var(--paper)}
+.hero__pin{position:relative;display:flex;flex-direction:column;background:var(--paper)}
 
-/* 사진 — 첫 화면을 채우는 한 장 */
-.hero__media{position:relative;margin:0;overflow:hidden;background:#0D151A;
-  height:clamp(320px,62svh,580px)}
-.hero__media picture{display:block;width:100%;height:100%}
-.hero__photo{width:100%;height:100%;object-fit:cover;object-position:50% 42%;
-  transform-origin:50% 50%;will-change:transform}
-.hero__shade{position:absolute;inset:0;pointer-events:none;opacity:.36;
-  background:linear-gradient(180deg,rgba(7,11,14,.72) 0%,rgba(7,11,14,.18) 20%,rgba(7,11,14,0) 44%,rgba(7,11,14,.4) 100%)}
+/* 사진 — 아래쪽이 흰색으로 녹아든 한 장 (녹이는 처리는 이미지에 들어 있습니다) */
+.hero__portrait{position:relative;margin:0;display:flex;justify-content:center;align-items:flex-start;
+  height:clamp(340px,58svh,580px);background:var(--paper)}
+.hero__photo{height:100%;width:auto;max-width:none;object-fit:contain;object-position:50% 0;
+  transform-origin:50% 42%;will-change:transform,opacity}
 
-/* 사진 위 작은 영문 — 읽히는 정보가 아니라 질감으로 (aria-hidden) */
-.hero__word{position:absolute;left:0;right:0;top:clamp(18px,2.6vw,32px);z-index:2;
-  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
-  max-width:var(--shell);margin:0 auto;padding:0 var(--gutter);
-  color:#fff;pointer-events:none;will-change:opacity}
-.hero__word span{font-size:10.5px;font-weight:400;letter-spacing:.44em;text-transform:uppercase;opacity:.92}
-.hero__word em{font-style:normal;font-size:10px;letter-spacing:.2em;opacity:.5;white-space:nowrap}
-
-/* 글 패널 */
-.hero__copy{position:relative;z-index:3;background:var(--accent-deep);color:#fff;
-  border-top:1px solid rgba(255,255,255,.07)}
-.hero__copy-in{padding:clamp(34px,4.2vw,54px) var(--gutter) calc(var(--ask) + 26px + env(safe-area-inset-bottom,0px))}
-.hero__where{display:inline-flex;align-items:center;gap:10px;
-  font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.62);font-weight:500}
-.hero__where i{display:block;width:26px;height:1px;background:rgba(255,255,255,.5)}
-.hero__title{margin-top:clamp(14px,1.8vw,22px);color:#fff;
-  font-size:clamp(29px,4.35vw,58px);line-height:1.2;letter-spacing:-.05em;font-weight:500}
-.hero__sub{margin-top:clamp(14px,1.7vw,20px);max-width:34em;color:rgba(255,255,255,.74);
-  font-size:clamp(14px,1.14vw,16.5px);line-height:1.85;letter-spacing:-.012em}
-.hero__cta{display:flex;align-items:center;gap:clamp(14px,2vw,26px);margin-top:clamp(20px,2.6vw,32px);flex-wrap:wrap}
-.hero__cta .btn{background:#fff;border-color:#fff;color:var(--ink)}
-.hero__cta .btn:hover{background:var(--paper-3);border-color:var(--paper-3);color:var(--accent-deep)}
-.hero__tel{display:inline-flex;align-items:baseline;gap:10px;font-size:15px;color:#fff;font-variant-numeric:tabular-nums}
-.hero__tel span{font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.5)}
-.hero__tel:hover{color:#fff}
-.hero__facts{display:flex;flex-wrap:wrap;margin-top:clamp(18px,2.2vw,28px);
-  font-size:11.5px;color:rgba(255,255,255,.56);letter-spacing:.01em}
+/* 글 — 박스 없이 흰 바탕 위에 */
+.hero__copy{position:relative;z-index:3;background:var(--paper);color:var(--ink)}
+.hero__copy-in{max-width:var(--shell);margin:0 auto;text-align:center;
+  padding:clamp(10px,2vw,26px) var(--gutter) calc(var(--ask) + 44px + env(safe-area-inset-bottom,0px))}
+.hero__word{margin:0;color:var(--accent-deep);
+  font-size:clamp(19px,3.05vw,38px);font-weight:200;line-height:1.1;
+  letter-spacing:.4em;text-indent:.4em;text-transform:uppercase;opacity:.92}
+.hero__title{margin-top:clamp(18px,2.4vw,34px);color:var(--ink);
+  font-size:clamp(29px,3.5vw,50px);line-height:1.24;letter-spacing:-.045em;font-weight:500}
+.hero__sub{margin:clamp(15px,1.9vw,22px) auto 0;max-width:34em;color:var(--muted);
+  font-size:clamp(13.5px,1.05vw,15.5px);line-height:1.9;letter-spacing:-.012em}
+.hero__cta{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.8vw,26px);
+  margin-top:clamp(22px,2.6vw,32px);flex-wrap:wrap}
+.hero__tel{display:inline-flex;align-items:baseline;gap:9px;font-size:14.5px;color:var(--ink);
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hero__tel span{font-size:10px;letter-spacing:.16em;color:var(--faint)}
+.hero__tel:hover{color:var(--accent-deep)}
+.hero__facts{display:flex;flex-wrap:wrap;justify-content:center;margin-top:clamp(16px,2vw,24px);
+  font-size:11.5px;color:var(--faint);letter-spacing:.01em}
 .hero__facts li{display:flex;align-items:center}
-.hero__facts li+li::before{content:"";width:1px;height:9px;background:rgba(255,255,255,.24);margin:0 12px}
+.hero__facts li+li::before{content:"";width:1px;height:9px;background:var(--line-2);margin:0 12px}
 
 /* 스크롤 안내 — 모션일 때만 */
-/* 상단 띠(32px)가 남아 있는 첫 화면에서도 하단 바를 침범하지 않게 */
-.hero__hint{position:absolute;left:50%;bottom:calc(var(--ask) + 56px + env(safe-area-inset-bottom,0px));z-index:3;
-  display:none;flex-direction:column;align-items:center;gap:9px;
-  transform:translateX(-50%);color:rgba(255,255,255,.92);
-  font-size:10px;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;
-  pointer-events:none;will-change:opacity;
-  filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
-.hero__hint i{display:block;width:1px;height:32px;
-  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.85));
+.hero__hint{position:absolute;left:50%;bottom:calc(var(--ask) + 26px + env(safe-area-inset-bottom,0px));z-index:3;
+  display:none;flex-direction:column;align-items:center;gap:11px;
+  transform:translateX(-50%);color:var(--ink-2);opacity:.5;
+  font-size:9.5px;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;
+  pointer-events:none;will-change:opacity}
+.hero__hint i{display:block;width:1px;height:34px;
+  background:linear-gradient(180deg,var(--line-2),rgba(212,207,197,0));
   animation:hintline 2.4s var(--ease) infinite}
-@keyframes hintline{0%{transform:scaleY(.35);transform-origin:bottom;opacity:.25}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:1}}
+@keyframes hintline{0%{transform:scaleY(.35);transform-origin:bottom;opacity:.3}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:1}}
 
-/* 모션 — 핀/스크럽: 첫 화면은 사진만, 글이 아래에서 올라옵니다 */
+/* 모션 — 핀/스크럽: 첫 화면은 사진만, 스크롤하면 사진이 물러나고 글이 올라옵니다 */
 .motion-on .hero{--hero-scrub:2;height:calc((100svh - var(--hd)) * var(--hero-scrub))}
 .motion-on .hero__pin{position:sticky;top:var(--hd);display:block;
   height:calc(100svh - var(--hd));overflow:hidden}
-.motion-on .hero__media{position:absolute;inset:0;height:auto}
-.motion-on .hero__copy{position:absolute;left:0;right:0;bottom:0;
-  transform:translate3d(0,104%,0);will-change:transform}
-.motion-on .hero__copy-in{padding-top:clamp(26px,3.4vw,44px)}
+.motion-on .hero__portrait{position:absolute;left:50%;top:0;height:calc(100% - 130px);
+  transform:translateX(-50%);will-change:transform,opacity}
+.motion-on .hero__copy{position:absolute;left:0;right:0;bottom:0;background:transparent;
+  opacity:0;transform:translate3d(0,var(--hero-rise,40px),0);will-change:transform,opacity}
+/* 글 뒤 흰 김 — 사진이 옅어진 자리에서도 글자가 또렷하게 */
+.motion-on .hero__copy::before{content:"";position:absolute;left:0;right:0;bottom:0;height:132%;
+  z-index:-1;pointer-events:none;
+  background:linear-gradient(to top,#fff 0%,#fff 52%,rgba(255,255,255,.86) 76%,rgba(255,255,255,0) 100%)}
+.motion-on .hero__copy-in{padding-top:0}
 .motion-on .hero__hint{display:flex}
 /* JS가 값을 넣기 전 한 프레임도 새지 않게 — 글은 아직 아래에서 대기 */
 .motion-on .hero__copy [data-hi]{opacity:0;transform:translate3d(0,var(--hero-rise,30px),0)}
+
+/* 4-b. 알약 버튼 — 히어로·장면의 행동 하나 (테두리만, 채우면 강조) */
+.pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:52px;padding:0 clamp(24px,2.4vw,32px);border-radius:999px;
+  border:1px solid var(--line-2);background:transparent;color:var(--ink);
+  font-size:13.5px;font-weight:500;letter-spacing:.005em;
+  transition:background .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease),transform .35s var(--ease);
+}
+.pill:hover{border-color:var(--accent-deep);color:var(--accent-deep);transform:translateY(-1px)}
+.pill--solid{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.pill--solid:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill span[aria-hidden]{transition:transform .35s var(--ease)}
+.pill:hover span[aria-hidden]{transform:translateX(4px)}
+
+/* 4-c. 중앙 정렬 장면 — 사진 → 포인트 제목 → 짧은 설명 → 알약 버튼 ---------- */
+.scene{position:relative;padding:clamp(72px,9vw,148px) 0;border-top:1px solid var(--line)}
+.scene__in{max-width:940px;margin:0 auto;padding:0 var(--gutter);text-align:center}
+.scene__in--mid{max-width:820px}
+.scene__in--wide{max-width:var(--shell)}
+.scene__fig{position:relative;margin:0 auto clamp(30px,4vw,56px);max-width:760px}
+.scene__fig img{width:100%;height:auto}
+.scene__kicker{display:inline-block;font-size:11px;font-weight:600;color:var(--accent);
+  letter-spacing:.24em;line-height:1;text-indent:.24em}
+.scene h2{margin-top:clamp(16px,2vw,22px);color:var(--accent-deep);
+  font-size:clamp(27px,3.1vw,44px);line-height:1.34}
+.scene__lead{margin:clamp(15px,1.9vw,22px) auto 0;max-width:36em;color:var(--muted);
+  font-size:clamp(14.5px,1.14vw,16.5px);line-height:1.9}
+.scene__body{margin-top:clamp(34px,4.4vw,58px)}
+.scene__cta{margin-top:clamp(30px,3.6vw,46px)}
+.scene--quiet{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(84px,10vw,168px) 0}
+.scene--quiet h2{font-size:clamp(29px,3.6vw,52px);line-height:1.3}
+
+/* 장면 안의 문답 — 가운데 정렬 헤어라인 목록 */
+.qa{max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
+.qa__row{padding:clamp(22px,2.6vw,32px) 0;border-bottom:1px solid var(--line)}
+.qa__q{color:var(--ink);font-size:clamp(15.5px,1.35vw,18px);font-weight:600;
+  letter-spacing:-.028em;line-height:1.6}
+.qa__a{margin:10px auto 0;max-width:40em;color:var(--muted);font-size:14.5px;line-height:1.85}
+
+/* 장면 안의 장비 목록 */
+.eqlist{max-width:600px;margin:0 auto;border-top:1px solid var(--line)}
+.eqlist li{display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  padding:17px 0;border-bottom:1px solid var(--line);text-align:left}
+.eqlist b{font-size:14.5px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.eqlist span{font-size:12.5px;color:var(--muted);text-align:right}
+
+/* 장면 안의 의료진 3인 */
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,54px);text-align:center}
+.crew__item{padding-top:22px;border-top:1px solid var(--line-2)}
+.crew__item b{display:block;font-size:clamp(21px,2vw,28px);font-weight:500;color:var(--ink);
+  letter-spacing:-.04em;line-height:1.3}
+.crew__item span{display:block;margin-top:9px;font-size:11px;letter-spacing:.1em;color:var(--accent)}
+.crew__item p{margin-top:16px;font-size:13px;line-height:1.85;color:var(--muted)}
+
+/* 장면 안의 진단 기록 카드 · 표 · FAQ */
+.record.record--light{max-width:620px;margin:0 auto;text-align:left;
+  background:var(--paper-2);border:1px solid var(--line);box-shadow:none}
+.hours--center{max-width:560px;margin:0 auto;text-align:left}
+.faq--center{max-width:800px;margin:0 auto;text-align:left}
 
 /* 공통 버튼 */
 .btn{
@@ -709,7 +762,6 @@ table.data tbody tr:hover th,table.data tbody tr:hover td{background:rgba(46,63,
   .motion-on .scene-mo>[data-rv]{opacity:0;transform:translate3d(0,var(--rv-y,26px),0);transition:opacity var(--rv-t,800ms) var(--ease) var(--rv-d,0ms),transform var(--rv-t,800ms) var(--ease) var(--rv-d,0ms)}
   .motion-on .scene-mo.is-in>[data-rv]{opacity:1;transform:none}
   /* 히어로는 폭과 상관없이 같은 구조 — 사진이 먼저, 글이 올라옵니다 */
-  .hero__word{top:20px}
   .showcase__plate{display:none}
   .split,.split--rev{grid-template-columns:1fr;gap:clamp(26px,4vw,44px)}
   .head{grid-template-columns:1fr;gap:18px}
@@ -731,10 +783,13 @@ table.data tbody tr:hover th,table.data tbody tr:hover td{background:rgba(46,63,
   :root{--hd:64px;--ask:72px}
   .notice-btn{height:34px;font-size:11.5px}
   .topstrip__right{display:none}
-  .hero__media{height:clamp(300px,56svh,520px)}
-  .hero__word span{letter-spacing:.34em}
+  .hero__portrait{height:clamp(360px,66svh,600px)}
+  .motion-on .hero__portrait{height:66svh}
+  .hero__word{letter-spacing:.3em;text-indent:.3em}
   .hero__title{font-size:clamp(27px,6.4vw,40px)}
-  .hero__copy-in{padding-top:clamp(26px,5vw,36px)}
+  .hero__copy-in{padding-top:clamp(4px,1.6vw,14px)}
+  .crew{grid-template-columns:1fr;gap:clamp(24px,3vw,34px)}
+  .crew__item p{max-width:32em;margin-left:auto;margin-right:auto}
   .showcase__frame figcaption b{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
   .showcase__frame{aspect-ratio:3/2}
   .ask__status{display:none}
@@ -789,12 +844,17 @@ table.data tbody tr:hover th,table.data tbody tr:hover td{background:rgba(46,63,
   .sec--sm{padding:48px 0}
   .hero__title{font-size:clamp(26px,8.2vw,34px);line-height:1.26}
   .hero__sub{font-size:13.5px;line-height:1.8}
-  .hero__cta .btn{height:48px;padding:0 20px;font-size:13px}
+  .pill{height:48px;padding:0 22px;font-size:13px}
   .hero__tel{font-size:14px}
   .hero__facts{font-size:11px;margin-top:16px;gap:4px 0}
   .hero__facts li+li::before{margin:0 9px}
-  .hero__word em{display:none}
-  .hero__copy-in{padding-bottom:calc(var(--ask) + 20px + env(safe-area-inset-bottom,0px))}
+  .hero__word{font-size:clamp(17px,5.4vw,26px);letter-spacing:.28em;text-indent:.28em;margin-bottom:2px}
+  .hero__copy-in{padding-bottom:calc(var(--ask) + 26px + env(safe-area-inset-bottom,0px))}
+  .scene{padding:clamp(56px,9vw,84px) 0}
+  .scene__fig{margin-bottom:clamp(26px,7vw,36px)}
+  .scene__body{margin-top:clamp(28px,7vw,36px)}
+  .scene h2{font-size:clamp(24px,6.6vw,32px)}
+  .scene__lead{font-size:14px;line-height:1.85}
   .rows__row{grid-template-columns:1fr;gap:8px}
   .rows__q{font-size:16px}
   .rows__a{font-size:13.5px}
@@ -819,7 +879,7 @@ table.data tbody tr:hover th,table.data tbody tr:hover td{background:rgba(46,63,
   /* 히어로는 핀·스크럽을 풀고 사진과 글을 위아래로 그대로 보여 줍니다 */
   .motion-on .hero{height:auto!important}
   .motion-on .hero__pin{position:static!important;height:auto!important;overflow:visible!important}
-  .motion-on .hero__media{position:relative!important;inset:auto!important;height:clamp(300px,58svh,540px)!important}
+  .motion-on .hero__portrait{position:relative!important;left:auto!important;transform:none!important;height:clamp(300px,58svh,540px)!important}
   .motion-on .hero__copy{position:relative!important;transform:none!important}
   .motion-on .hero__copy [data-hi]{opacity:1!important;transform:none!important}
   .motion-on .hero__hint{display:none!important}
@@ -836,7 +896,7 @@ table.data tbody tr:hover th,table.data tbody tr:hover td{background:rgba(46,63,
   .hero__pin{position:static!important;height:auto!important;overflow:visible!important}
   .hero__copy{position:relative!important;transform:none!important}
   .hero__copy [data-hi]{opacity:1!important;transform:none!important}
-  .hero__hint,.hero__shade{display:none!important}
-  .hero__media{position:relative!important;height:70mm!important}
+  .hero__hint{display:none!important}
+  .hero__portrait{position:relative!important;left:auto!important;transform:none!important;height:70mm!important}
   .band img{position:static;height:auto}
 }

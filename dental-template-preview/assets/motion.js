@@ -21,16 +21,17 @@
    · popupDelayMs             → 페이지를 연 뒤 팝업이 열리기까지(ms)
    · popupHideHours           → '오늘 그만 보기'로 닫은 뒤 다시 뜨지 않을 시간
 
-   ── 히어로 (사진 먼저 → 스크롤하면 글이 올라옴) ──
+   ── 히어로 (흰 화면에 사진 한 장 → 스크롤하면 글이 그 위로 올라옴) ──
    · hero.scrub               → 핀으로 붙잡아 두는 구간 길이 (화면 높이 배수, 1.8~2.2 권장)
-   · hero.panelFrom / panelTo → 먹색 글 패널이 아래에서 올라오는 진행률 구간
-   · hero.textStart           → 첫 문구가 올라오기 시작하는 진행률
-   · hero.textSpan            → 문구 한 항목이 다 올라오는 데 쓰는 진행률
-   · hero.textStagger         → 문구 항목(라벨·제목·설명·버튼·팩트) 사이 간격(진행률)
-   · hero.textRise            → 문구가 아래에서 올라오는 거리(px)
-   · hero.imgScale / imgDrift → 스크롤 끝에서 사진 확대율 / 위로 밀리는 정도(%)
-   · hero.shade               → 스크롤 끝에서 사진이 어두워지는 정도
-   · hero.wordFade / hintFade → 영문 타이틀·스크롤 안내가 사라지는 진행률
+   · hero.copyStart / copySpan→ 글 블록이 떠오르기 시작하는 진행률 / 다 올라오는 구간
+   · hero.copyRise            → 글 블록 전체가 아래에서 올라오는 거리(px)
+   · hero.textStart           → 첫 항목(영문 워드마크)이 올라오기 시작하는 진행률
+   · hero.textSpan            → 항목 하나가 다 올라오는 데 쓰는 진행률
+   · hero.textStagger         → 항목(영문·제목·설명·버튼·팩트) 사이 간격(진행률)
+   · hero.textRise            → 항목이 아래에서 올라오는 거리(px)
+   · hero.imgScale / imgDrift → 스크롤 끝에서 사진 축소율 / 위로 밀리는 정도(%)
+   · hero.imgFade             → 스크롤 끝에서 사진이 옅어지는 정도 (1 = 그대로)
+   · hero.hintFade            → 스크롤 안내가 사라지는 진행률
    · hero.lerp                → 진행률을 따라붙는 부드러움
    · (진행률 0 = 첫 화면 사진만, 1 = 글이 다 올라온 상태)
    · showcase.panelDuration   → 장비 쇼케이스 한 장면에 머무는 스크롤 길이(화면 높이 배수)
@@ -57,18 +58,19 @@ const MOTION_CONFIG = {
   hero: {
     enabled: true,
     scrub: 2,           /* 핀 구간 길이(화면 높이 배수) — 첫 화면 1 + 스크럽 1 */
-    panelFrom: 0,       /* 글 패널이 올라오기 시작하는 진행률 */
-    panelTo: 0.36,      /* 글 패널이 다 올라온 진행률 */
-    textStart: 0.16,    /* 첫 문구가 올라오기 시작하는 진행률 */
-    textSpan: 0.36,     /* 문구 한 항목이 다 올라오는 데 쓰는 진행률 */
-    textStagger: 0.06,  /* 문구 항목 사이 간격(진행률) */
-    textRise: 28,       /* 문구가 아래에서 올라오는 거리(px) */
-    imgScale: 1.06,     /* 스크롤 끝에서 사진 확대율 */
-    imgDrift: 3,        /* 사진이 위로 밀리는 정도(사진 높이 %) */
-    shadeFrom: 0.36,    /* 첫 화면에서 사진 위 그라데이션(스크롤 안내 가독) */
-    shade: 0.62,        /* 스크롤 끝에서 그라데이션이 진해지는 정도 */
-    wordFade: 0.34,     /* 영문 타이틀이 사라지는 진행률 */
-    hintFade: 0.14,     /* 스크롤 안내가 사라지는 진행률 */
+    copyStart: 0,       /* 글이 올라오기 시작하는 진행률 */
+    copySpan: 0.16,     /* 글 블록이 다 올라오는 데 쓰는 진행률 */
+    copyRise: 44,       /* 글 블록이 아래에서 올라오는 거리(px) */
+    textStart: 0.08,    /* 첫 항목(영문)이 올라오기 시작하는 진행률 */
+    textSpan: 0.30,     /* 항목 하나가 다 올라오는 데 쓰는 진행률 */
+    textStagger: 0.055, /* 항목(영문·제목·설명·버튼·팩트) 사이 간격(진행률) */
+    textRise: 30,       /* 항목이 아래에서 올라오는 거리(px) */
+    imgScale: 0.955,    /* 스크롤 끝에서 사진이 뒤로 물러나는 정도(축소율) */
+    imgDrift: 3.2,      /* 사진이 위로 밀리는 정도(사진 높이 %) */
+    objScaleMo: 0.93,   /* 900px 이하: 사진 축소율 (글이 사진 아래에서 겹치지 않게) */
+    imgDriftMo: 12,     /* 900px 이하: 사진이 위로 밀리는 정도(%) */
+    imgFade: 0.5,       /* 스크롤 끝에서 사진이 옅어지는 정도(1 → 이 값) */
+    hintFade: 0.08,     /* 스크롤 안내가 사라지는 진행률 */
     lerp: 0.12          /* 진행률 보간 부드러움 */
   },
 
@@ -114,9 +116,7 @@ const MOTION_CONFIG = {
   var heroEl = document.querySelector('[data-hero]');
   var heroPin = heroEl ? heroEl.querySelector('.hero__pin') : null;
   var heroPhoto = heroEl ? heroEl.querySelector('.hero__photo') : null;
-  var heroShade = heroEl ? heroEl.querySelector('.hero__shade') : null;
   var heroPanel = heroEl ? heroEl.querySelector('.hero__copy') : null;
-  var heroWord = heroEl ? heroEl.querySelector('.hero__word') : null;
   var heroHint = heroEl ? heroEl.querySelector('.hero__hint') : null;
   var heroItems = heroPanel ? [].slice.call(heroPanel.querySelectorAll('[data-hi]')) : [];
   var heroOn = !!(HE.enabled && heroEl && heroPin && heroPhoto && heroPanel && heroItems.length);
@@ -142,21 +142,25 @@ const MOTION_CONFIG = {
   function drawHero() {
     if (!heroOn) return;
     var p = heroP;
-    /* ① 먹색 패널이 사진 아래에서 올라옴 */
-    var up = easeOut(seg(p, HE.panelFrom, HE.panelTo));
-    heroPanel.style.transform = 'translate3d(0,' + ((1 - up) * 104).toFixed(2) + '%,0)';
-    /* ② 문구는 항목마다 조금씩 늦게, 아래에서 위로 */
+    /* ① 사진은 뒤로 물러나며 옅어짐 (첫 화면은 사진 한 장) */
+    var back = easeOut(p);
+    var mo = window.innerWidth <= 900;
+    var sc = mo ? HE.objScaleMo : HE.imgScale;
+    var dr = mo ? HE.imgDriftMo : HE.imgDrift;
+    var zoom = 1 + (sc - 1) * back;
+    heroPhoto.style.transform = 'translate3d(0,' + (-dr * back).toFixed(2) + '%,0) scale(' + zoom.toFixed(4) + ')';
+    heroPhoto.style.opacity = (1 - (1 - HE.imgFade) * back).toFixed(3);
+    /* ② 글 블록이 흰 캔버스 위로 떠오름 */
+    var cv = easeOut(seg(p, HE.copyStart, HE.copyStart + HE.copySpan));
+    heroPanel.style.opacity = cv.toFixed(3);
+    heroPanel.style.transform = 'translate3d(0,' + ((1 - cv) * HE.copyRise).toFixed(2) + 'px,0)';
+    /* ③ 문구는 항목마다 조금씩 늦게, 아래에서 위로 */
     for (var i = 0; i < heroItems.length; i++) {
       var s0 = HE.textStart + i * HE.textStagger;
       var v = easeOut(seg(p, s0, Math.min(1, s0 + HE.textSpan)));
       heroItems[i].style.opacity = v.toFixed(3);
       heroItems[i].style.transform = 'translate3d(0,' + ((1 - v) * HE.textRise).toFixed(2) + 'px,0)';
     }
-    /* ③ 사진은 살짝 밀리고 어두워짐 */
-    var zoom = 1 + (HE.imgScale - 1) * p;
-    heroPhoto.style.transform = 'translate3d(0,' + (-HE.imgDrift * p).toFixed(2) + '%,0) scale(' + zoom.toFixed(4) + ')';
-    if (heroShade) heroShade.style.opacity = (HE.shadeFrom + (HE.shade - HE.shadeFrom) * p).toFixed(3);
-    if (heroWord) heroWord.style.opacity = (1 - seg(p, 0.02, HE.wordFade)).toFixed(3);
     if (heroHint) heroHint.style.opacity = (1 - seg(p, 0, HE.hintFade)).toFixed(3);
   }
 
