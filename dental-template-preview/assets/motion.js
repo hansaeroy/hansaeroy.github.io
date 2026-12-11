@@ -102,7 +102,7 @@ const MOTION_CONFIG = {
     return {
       heroBg:   { speed: h.bgSpeed,   dir:  1, max: 54, scale: 1.10, anchor: 'top' },
       heroImg:  { speed: h.imgSpeed,  dir:  1, max: 64, scale: 1.18, anchor: 'top' },
-      heroText: { speed: h.textSpeed, dir: -1, max: 48, scale: 1,    anchor: 'top' },
+      heroText: { speed: h.textSpeed, dir: -1, max: 30, scale: 1,    anchor: 'top' },
       heroCap:  { speed: h.capSpeed,  dir: -1, max: 84, scale: 1,    anchor: 'top' },
       band:     { speed: b.bgSpeed,   dir:  1, max: b.maxTravel, scale: 1.12 },
       bandText: { speed: b.textSpeed, dir: -1, max: 44, scale: 1 },
