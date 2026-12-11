@@ -72,7 +72,7 @@ const POPUP_SLIDES = [
   /* ---------- 마크업 만들기 ---------- */
   function slideHTML(s, i) {
     return '<article class="notice__slide" role="tabpanel" id="notice-p' + i + '" aria-labelledby="notice-t' + i + '"' + (i ? ' aria-hidden="true"' : '') + '>'
-      + '<img src="' + s.img + '" alt="' + s.alt + '"' + (i ? ' loading="lazy"' : '') + ' decoding="async">'
+      + '<img src="' + s.img + '" alt="' + s.alt + '" decoding="async">'
       + '<div class="notice__cap">'
       + '<span class="notice__chip">' + s.chip + '</span>'
       + '<h3 class="notice__title">' + s.title + '</h3>'

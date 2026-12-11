@@ -71,7 +71,7 @@ body{color:var(--body)}
 .tu-hero__line{margin:0;color:var(--accent);font-size:clamp(12.5px,1.02vw,15px);font-weight:500;letter-spacing:.01em}
 .tu-hero__word{
   margin:.14em 0 0;color:var(--accent);font-weight:200;text-transform:uppercase;
-  font-size:clamp(34px,9.2vw,176px);line-height:.9;letter-spacing:.005em;white-space:nowrap;
+  font-size:clamp(28px,8.2vw,158px);line-height:.9;letter-spacing:.005em;white-space:nowrap;max-width:100%;
 }
 .tu-hero__meta{margin-top:clamp(8px,1vw,14px);font-size:10px;letter-spacing:.26em;text-indent:.26em;
   text-transform:uppercase;color:#7C878B}
@@ -308,7 +308,7 @@ body{color:var(--body)}
 @media (max-width:900px){
   :root{--hd:64px;--ask:116px}
   .tu-hero__media img{object-position:52% 36%}
-  .tu-hero__word{font-size:10.6vw}
+  .tu-hero__word{font-size:8.4vw}
   .tu-band{height:clamp(420px,74svh,640px)}
   .tu-band__word{font-size:12.6vw}
   .tu-visit__in{grid-template-columns:1fr;gap:34px}
@@ -332,7 +332,7 @@ body{color:var(--body)}
   .tu-phil__p{font-size:14px}
 }
 @media (max-width:480px){
-  .tu-hero__word{font-size:10.2vw}
+  .tu-hero__word{font-size:8.2vw}
   .tu-hero__line{font-size:11.5px}
   .tu-band__sub{font-size:13px}
 }
