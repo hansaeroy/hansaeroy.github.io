@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/tu.css">
 <script>window.__errs=[];addEventListener('error',function(e){window.__errs.push((e.target&&e.target.tagName?e.target.tagName+' '+(e.target.src||e.target.href||''):e.message))},true);</script>
 <script>document.documentElement.classList.add('motion-on');setTimeout(function(){if(!window.MOTION_CONFIG)document.documentElement.classList.remove('motion-on')},1500);</script>
 <script src="assets/motion.js" defer></script>
@@ -20,25 +21,11 @@
 
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<div class="topstrip">
-  <div class="shell topstrip__in">
-    <p class="topstrip__today" id="todayline" data-hours="일:휴진|월:09:30–18:30|화:09:30–21:00|수:09:30–18:30|목:09:30–21:00|금:09:30–18:30|토:09:30–13:00">
-      <span class="dot" aria-hidden="true"></span>
-      <span><b>오늘 진료</b> · 평일 09:30–18:30 · 화·목 21:00까지 · 토 13:00까지</span>
-    </p>
-    <p class="topstrip__right">
-      <span>점심시간 13:00–14:00</span>
-      <a href="tel:0310000000">031-000-0000</a>
-    </p>
-  </div>
-</div>
-
 <header class="hd">
   <div class="shell hd__in">
     <a class="brand" href="index.html" aria-label="정원치과의원 홈">
       <span class="brand__word">정원치과</span>
       <span class="brand__dept">치과의원</span>
-      <span class="brand__en">Jeongwon Dental</span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
       <a href="about.html">병원 소개</a>
@@ -48,7 +35,6 @@
     </nav>
     <div class="hd__act">
       <button class="notice-btn" type="button" data-notice-open aria-haspopup="dialog" aria-controls="notice">공지 <b>4</b></button>
-      <a class="hd__tel" href="tel:0310000000"><span>전화</span>031-000-0000</a>
       <a class="hd__btn" href="contact.html">예약하기</a>
       <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">
         <span></span><span></span><span></span>
@@ -267,27 +253,45 @@
   </div>
 </footer>
 
-<div class="ask" role="complementary" aria-label="빠른 상담과 예약">
-  <div class="ask__in">
-    <div class="ask__status">
-      <b><span class="dot" aria-hidden="true"></span><span id="asktoday">오늘 진료</span></b>
-      <span id="askhours">점심 13:00–14:00 · 접수는 종료 30분 전까지</span>
+<!-- 하단 고정 빠른 상담 바 — TU치과 문법(성함·연락처·진료과목·동의·상담신청) -->
+<div class="ask" role="complementary" aria-label="빠른 상담 신청">
+  <form class="ask__form" id="quick-form" novalidate>
+    <label class="sr" for="qf-name">성함</label>
+    <input id="qf-name" name="name" type="text" placeholder="성함" autocomplete="name">
+    <label class="sr" for="qf-tel">연락처</label>
+    <input id="qf-tel" name="tel" type="tel" placeholder="연락처" inputmode="tel" autocomplete="tel">
+    <label class="sr" for="qf-type">진료과목</label>
+    <select id="qf-type" name="type">
+      <option value="">진료과목</option>
+      <option value="첫 방문·검진">첫 방문·검진</option>
+      <option value="임플란트·보철">임플란트·보철</option>
+      <option value="교정">교정</option>
+      <option value="충치·신경치료">충치·신경치료</option>
+      <option value="잇몸·스케일링">잇몸·스케일링</option>
+    </select>
+    <div class="ask__agree">
+      <input id="qf-agree" name="agree" type="checkbox">
+      <label for="qf-agree">개인정보 동의</label>
+      <button class="ask__view" type="button" data-link-slot="" data-link-msg="개인정보 수집·이용 안내는 상담 접수 때 화면으로 확인하실 수 있습니다. (시안)">보기</button>
     </div>
-    <div class="ask__acts">
-      <a class="ask__btn" href="tel:0310000000">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.6-2.3 1.4a11.6 11.6 0 0 0 5.7 5.7l1.4-2.3 4.6 1.9v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>
-        전화
-      </a>
-      <a class="ask__btn" href="#" data-link-slot="" data-link-msg="카카오톡 채널 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요.">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.3c0 4-4 7.2-9 7.2a10 10 0 0 1-2.8-.4L4.5 20l1.2-3.4A6.8 6.8 0 0 1 3 11.3c0-4 4-7.2 9-7.2s9 3.2 9 7.2z"/></svg>
-        <span class="ask__label-long">카카오톡 상담</span><span class="ask__label-short">카톡</span>
-      </a>
-      <a class="ask__btn ask__btn--accent" href="#" data-link-slot="" data-link-msg="네이버 예약 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요.">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-        네이버 예약
-      </a>
-    </div>
-  </div>
+    <button class="ask__send" type="submit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+      상담신청
+    </button>
+  </form>
+</div>
+
+<!-- 우측 원형 플로팅 버튼 — 전화 · 네이버 예약 · 카카오톡 -->
+<div class="float" aria-label="빠른 연결">
+  <a class="float__b" href="tel:0310000000" aria-label="전화 031-000-0000">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.6-2.3 1.4a11.6 11.6 0 0 0 5.7 5.7l1.4-2.3 4.6 1.9v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>
+  </a>
+  <a class="float__b" href="#" data-link-slot="" data-link-msg="네이버 예약 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요." aria-label="네이버 예약">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+  </a>
+  <a class="float__b float__b--kakao" href="#" data-link-slot="" data-link-msg="카카오톡 채널 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요." aria-label="카카오톡 상담">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.3c0 4-4 7.2-9 7.2a10 10 0 0 1-2.8-.4L4.5 20l1.2-3.4A6.8 6.8 0 0 1 3 11.3c0-4 4-7.2 9-7.2s9 3.2 9 7.2z"/></svg>
+  </a>
 </div>
 
 <script src="assets/js/main.js"></script>

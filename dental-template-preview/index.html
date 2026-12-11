@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/tu.css">
 <script>window.__errs=[];addEventListener('error',function(e){window.__errs.push((e.target&&e.target.tagName?e.target.tagName+' '+(e.target.src||e.target.href||''):e.message))},true);</script>
 <script>document.documentElement.classList.add('motion-on');setTimeout(function(){if(!window.MOTION_CONFIG)document.documentElement.classList.remove('motion-on')},1500);</script>
 <script src="assets/motion.js" defer></script>
@@ -20,25 +21,11 @@
 
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<div class="topstrip">
-  <div class="shell topstrip__in">
-    <p class="topstrip__today" id="todayline" data-hours="일:휴진|월:09:30–18:30|화:09:30–21:00|수:09:30–18:30|목:09:30–21:00|금:09:30–18:30|토:09:30–13:00">
-      <span class="dot" aria-hidden="true"></span>
-      <span><b>오늘 진료</b> · 평일 09:30–18:30 · 화·목 21:00까지 · 토 13:00까지</span>
-    </p>
-    <p class="topstrip__right">
-      <span>점심시간 13:00–14:00</span>
-      <a href="tel:0310000000">031-000-0000</a>
-    </p>
-  </div>
-</div>
-
 <header class="hd">
   <div class="shell hd__in">
     <a class="brand" href="index.html" aria-label="정원치과의원 홈">
       <span class="brand__word">정원치과</span>
       <span class="brand__dept">치과의원</span>
-      <span class="brand__en">Jeongwon Dental</span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
       <a href="about.html">병원 소개</a>
@@ -48,7 +35,6 @@
     </nav>
     <div class="hd__act">
       <button class="notice-btn" type="button" data-notice-open aria-haspopup="dialog" aria-controls="notice">공지 <b>4</b></button>
-      <a class="hd__tel" href="tel:0310000000"><span>전화</span>031-000-0000</a>
       <a class="hd__btn" href="contact.html">예약하기</a>
       <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">
         <span></span><span></span><span></span>
@@ -73,210 +59,149 @@
 
 <main id="main">
 
-  <!-- 히어로 — 흰 바탕에 사진 한 장, 스크롤하면 사진이 물러나고 글이 그 위로 올라옵니다 -->
-  <section class="hero" data-hero>
-    <div class="hero__pin">
-      <figure class="hero__portrait">
-        <img class="hero__photo" src="assets/img/hero-feather-w.jpg" alt="밝은 창가에 서서 미소 짓는 사람" width="1122" height="1402" fetchpriority="high" decoding="async">
+  <!-- ── 히어로 · 진료 철학 ───────────────────────────────────────────────
+       첫 화면: 여백 없이 화면을 꽉 채운 사진 + 바닥을 가로지르는 초대형 영문.
+       스크롤: 사진이 축소되며 위로 물러나고, 작은 중앙 컷(진료 철학)이 이어집니다.
+       (핀·스크럽은 PC + 모션 켜짐에서만. 모바일·모션 끔에서는 일반 섹션으로 이어집니다) -->
+  <section class="tu-hero" data-hero>
+    <div class="tu-hero__pin">
+      <figure class="tu-hero__media">
+        <img src="assets/img/tu-hero.jpg" alt="밝은 창가에 앉아 미소 짓는 사람" width="1915" height="821" fetchpriority="high" decoding="async">
+        <div class="tu-hero__veil" aria-hidden="true"></div>
+        <div class="tu-hero__type">
+          <h1 class="tu-hero__line">정밀 진단 후, 필요한 치료만 권합니다</h1>
+          <p class="tu-hero__word" aria-hidden="true">Jeongwon Dental</p>
+          <p class="tu-hero__meta">하남 풍산동 · 2013년부터</p>
+        </div>
       </figure>
-      <div class="hero__copy">
-        <div class="hero__copy-in">
-          <p class="hero__word" aria-hidden="true" data-hi>Jeongwon Dental</p>
-          <h1 class="hero__title" data-hi>정밀 진단 후,<br>필요한 치료만 권합니다</h1>
-          <p class="hero__sub" data-hi>임플란트·교정·보존과 전문의 세 명이 직접 상담하고 치료합니다.<br>하남 풍산동에서 2013년부터 진료해 왔습니다.</p>
-          <div class="hero__cta" data-hi>
-            <a class="pill pill--solid" href="#book">진료 시간 보고 예약하기 <span aria-hidden="true">→</span></a>
-            <a class="hero__tel" href="tel:0310000000"><span>전화</span>031-000-0000</a>
-          </div>
-          <ul class="hero__facts" data-hi>
-            <li>하남풍산역 2번 출구 도보 6분</li>
-            <li>화·목 저녁 9시까지</li>
-            <li>건물 주차 4대</li>
-          </ul>
-        </div>
-      </div>
-      <p class="hero__hint" aria-hidden="true"><span>Scroll</span><i></i></p>
-    </div>
-  </section>
-
-  <!-- 1. 상담 전에 -->
-  <section class="scene">
-    <div class="scene__in" data-scene>
-      <figure class="scene__fig" data-rv>
-        <img src="assets/img/scene-consult.jpg" alt="밝은 상담실에서 촬영 영상을 함께 보며 설명하는 원장과 환자" width="1400" height="933" loading="lazy" decoding="async">
-      </figure>
-      <span class="scene__kicker" data-rv>상담 전에</span>
-      <h2 data-rv>이건 지금 안 하셔도 됩니다</h2>
-      <p class="scene__lead" data-rv>진료실에서 저희가 자주 드리는 말씀입니다.</p>
-      <div class="scene__body" data-rv>
-        <div class="qa">
-          <div class="qa__row">
-            <p class="qa__q">“이가 아픈데, 오늘 꼭 치료해야 하나요?”</p>
-            <p class="qa__a">아픈 치아부터 봅니다. 오늘은 통증을 줄이고, 원인 치료는 다음 예약으로 잡습니다.</p>
-          </div>
-          <div class="qa__row">
-            <p class="qa__q">“다른 병원에서는 임플란트가 필요 없다고 했어요.”</p>
-            <p class="qa__a">촬영한 사진을 함께 보며 왜 의견이 갈리는지 설명드립니다. 결정은 집에서 하셔도 됩니다.</p>
-          </div>
-          <div class="qa__row">
-            <p class="qa__q">“아이가 무서워해서 데려오지 못하겠어요.”</p>
-            <p class="qa__a">첫 방문은 치료 없이 둘러보기만 하고 돌아가셔도 됩니다. 5분이면 끝납니다.</p>
-          </div>
-        </div>
-      </div>
-      <div class="scene__cta" data-rv>
-        <a class="pill" href="treatments.html">진료 범위와 진료비 보기 <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. 진단 기록 -->
-  <section class="scene">
-    <div class="scene__in" data-scene>
-      <figure class="scene__fig" data-rv>
-        <img src="assets/img/scene-diagnose.jpg" alt="구강 스캐너와 촬영 화면을 확인하는 손" width="1400" height="1050" loading="lazy" decoding="async">
-      </figure>
-      <span class="scene__kicker" data-rv>진단</span>
-      <h2 data-rv>진단 결과는<br>기록표로 드립니다</h2>
-      <p class="scene__lead" data-rv>X-ray와 구강 사진을 함께 보며 설명드리고, 오늘 필요한 치료와 지켜봐도 되는 치아를 적어 드립니다.</p>
-      <div class="scene__body" data-rv>
-        <div class="record record--light">
-          <div class="record__top">
-            <b>진단 기록</b>
-            <span>2026-12-08 (화)<br>김도현 대표원장</span>
-          </div>
-          <dl>
-            <dt>지금 상태</dt>
-            <dd>오른쪽 아래 어금니 두 개에 충치. 신경까지 닿지는 않았습니다.</dd>
-            <dt>오늘 한 일</dt>
-            <dd>촬영과 통증 부위 확인. 치료는 하지 않았습니다.</dd>
-            <dt>다음에 할 일</dt>
-            <dd>오른쪽 어금니 충치 치료 2회. 왼쪽은 6개월 뒤 다시 보기.</dd>
-            <dt>환자분께</dt>
-            <dd>오늘 바로 시작하지 않아도 됩니다. 통증이 심해지면 언제든 오세요.</dd>
-          </dl>
-          <div class="record__foot">
-            <span class="record__stamp">원장 확인</span>
-            <span>사본은 문자로도 보내드립니다</span>
-          </div>
-        </div>
-      </div>
-      <div class="scene__cta" data-rv>
-        <a class="pill" href="treatments.html#fee">진료 과정과 진료비 보기 <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. 검사 장비와 공간 -->
-  <section class="scene">
-    <div class="scene__in scene__in--mid" data-scene>
-      <figure class="scene__fig" data-rv>
-        <img src="assets/img/scene-room-white.jpg" alt="흰 벽과 큰 창, 진료 의자 하나가 놓인 진료실" width="1400" height="933" loading="lazy" decoding="async">
-      </figure>
-      <span class="scene__kicker" data-rv>검사 장비</span>
-      <h2 data-rv>촬영한 화면을<br>함께 봅니다</h2>
-      <p class="scene__lead" data-rv>촬영한 영상을 모니터로 같이 보며, 어느 치아의 어느 부분인지 짚어 드립니다.</p>
-      <div class="scene__body" data-rv>
-        <ul class="eqlist">
-          <li><b>파노라마 촬영</b><span>한 장에 전체</span></li>
-          <li><b>구강 스캐너</b><span>본 대신 화면으로 확인</span></li>
-          <li><b>진료실</b><span>세 개를 원장 셋이 나눠 씁니다</span></li>
-        </ul>
-      </div>
-      <div class="scene__cta" data-rv>
-        <a class="pill" href="treatments.html#equip">검사 장비 자세히 보기 <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. 의료진 -->
-  <section class="scene">
-    <div class="scene__in" data-scene>
-      <span class="scene__kicker" data-rv>의료진</span>
-      <h2 data-rv>3인 전문의<br>분과별 협진</h2>
-      <p class="scene__lead" data-rv>상담한 원장이 치료와 경과 확인까지 맡습니다. 담당이 바뀌는 경우에는 미리 말씀드립니다.</p>
-      <div class="scene__body" data-rv>
-        <div class="crew">
-          <article class="crew__item">
-            <b>김도현</b>
-            <span>대표원장 · 구강악안면외과 전문의</span>
-            <p>임플란트·사랑니 발치를 담당합니다. 수술 다음 날 전화로 회복 상태를 확인합니다.</p>
-          </article>
-          <article class="crew__item">
-            <b>이서현</b>
-            <span>교정과 전문의</span>
-            <p>소아·성인 교정을 담당합니다. 3D 구강 스캔 후 치아 이동 기간과 장치를 안내합니다.</p>
-          </article>
-          <article class="crew__item">
-            <b>박준</b>
-            <span>보존과 전문의</span>
-            <p>충치·신경치료·보철을 담당합니다. 자연 치아를 최대한 남기는 치료를 먼저 봅니다.</p>
-          </article>
-        </div>
-      </div>
-      <div class="scene__cta" data-rv>
-        <a class="pill" href="doctors.html">의료진 약력 보기 <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. 증상 -->
-  <section class="scene">
-    <div class="scene__in scene__in--wide" data-scene data-stagger="70">
-      <span class="scene__kicker" data-rv>이런 때 오세요</span>
-      <h2 data-rv>증상별 진료 안내</h2>
-      <p class="scene__lead" data-rv>같은 통증이라도 원인이 다릅니다. 증상을 고르시면 진료실에서 무엇을 확인하는지 보실 수 있습니다.</p>
-      <div class="scene__body" data-rv>
-        <div class="rail">
-          <article class="rail__item">
-            <b>씹을 때</b>
-            <h3>한쪽으로만 씹습니다</h3>
-            <p>맞물림과 턱관절, 반대쪽 어금니의 마모를 확인합니다.</p>
-          </article>
-          <article class="rail__item">
-            <b>찬물에</b>
-            <h3>이가 시립니다</h3>
-            <p>잇몸이 내려간 것인지, 치아에 금이 간 것인지 확인합니다.</p>
-          </article>
-          <article class="rail__item">
-            <b>양치할 때</b>
-            <h3>잇몸에서 피가 납니다</h3>
-            <p>잇몸 깊이를 재고 스케일링 주기와 칫솔질 방법을 안내합니다.</p>
-          </article>
-          <article class="rail__item">
-            <b>갑자기</b>
-            <h3>앞니가 깨졌습니다</h3>
-            <p>깨진 범위와 신경 노출 여부를 확인하고, 붙일 수 있는지 말씀드립니다.</p>
-          </article>
-          <article class="rail__item">
-            <b>오래전에</b>
-            <h3>이가 빠진 자리가 있습니다</h3>
-            <p>임플란트·브릿지·틀니를 기간과 비용으로 비교해 설명합니다.</p>
-          </article>
+      <div class="tu-hero__phil">
+        <div class="tu-phil__in">
+          <figure class="tu-phil__fig">
+            <img src="assets/img/scene-consult.jpg" alt="상담실에서 촬영 영상을 함께 보며 설명하는 원장과 환자" width="1400" height="933" loading="lazy" decoding="async">
+          </figure>
+          <p class="tu-kicker">진료 철학</p>
+          <h2 class="tu-phil__h">이건 지금<br>안 하셔도 됩니다</h2>
+          <p class="tu-phil__p">진료실에서 자주 드리는 말씀입니다. 아픈 치아부터 보고, 오늘 할 치료와 6개월 뒤에 볼 치아를 나눠 적어 드립니다. 결정은 집에서 하셔도 됩니다.</p>
+          <div class="tu-phil__cta"><a class="pill" href="about.html#principle">진료 원칙 보기 <span aria-hidden="true">→</span></a></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. 검진 -->
-  <section class="scene scene--quiet">
-    <div class="scene__in" data-scene>
-      <span class="scene__kicker" data-rv>검진</span>
-      <h2 data-rv>아프기 전에 오시면<br>치료가 짧습니다</h2>
-      <p class="scene__lead" data-rv>검진은 30분이면 끝납니다. 진료비는 진료 안내 페이지에 적어 두었습니다.</p>
-      <div class="scene__cta" data-rv>
-        <a class="pill" href="#book">진료 시간 보고 예약하기 <span aria-hidden="true">→</span></a>
+  <!-- ── 풀블리드 전환 밴드 — 큰 흰 영문 ───────────────────────────────── -->
+  <section class="tu-band" aria-labelledby="tu-band-title">
+    <img class="tu-band__img" src="assets/img/tu-band.jpg" alt="해 질 무렵 불을 켠 진료실" width="1915" height="821" loading="lazy" decoding="async" data-parallax="band">
+    <div class="tu-band__in">
+      <p class="tu-band__kicker">정밀 진단</p>
+      <h2 class="tu-band__word" id="tu-band-title">Precision Care</h2>
+      <p class="tu-band__sub">촬영한 화면을 함께 보며, 어느 치아의 어느 부분인지 짚어 드립니다. 진단이 서면 오늘 할 치료와 지켜볼 치아를 나눠 적어 드립니다.</p>
+      <p class="tu-band__meta">파노라마 촬영 · 구강 스캐너 · 진료실 3</p>
+    </div>
+  </section>
+
+  <!-- ── ③ 거대 영문 타이틀 + 가로 슬라이드 카드 ────────────────────────── -->
+  <section class="tu-serv" id="services" data-scene>
+    <div class="shell tu-serv__head">
+      <p class="tu-kicker" data-rv>진료 안내</p>
+      <h2 class="tu-big" data-rv>Dental Services</h2>
+      <p class="tu-sec__lead" data-rv>네 가지 진료를 한 화면에 담았습니다. 옆으로 넘기며 진료 범위와 방문 횟수, 진료비를 확인하세요.</p>
+    </div>
+    <div class="tu-serv__rail" id="servrail" tabindex="0" aria-label="진료 안내 카드 — 좌우로 넘겨 보세요">
+      <article class="svc">
+        <figure class="svc__fig">
+          <img src="assets/img/ct.jpg" alt="파노라마 촬영 화면을 가리키며 설명하는 원장" width="1000" height="1250" loading="lazy" decoding="async">
+        </figure>
+        <div class="svc__body">
+          <h3 class="svc__name">임플란트<small>Implant</small></h3>
+          <p class="svc__desc">이가 빠진 자리에 뼈와 잇몸 상태를 먼저 확인합니다. 수술 전 촬영으로 위치와 각도를 정하고, 보통 4~6회 방문으로 마무리합니다.</p>
+        </div>
+        <div class="svc__cta"><a class="pill pill--sm" href="treatments.html#implant">임플란트 안내 <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="svc">
+        <figure class="svc__fig">
+          <img src="assets/img/scene-diagnose.jpg" alt="구강 스캐너와 촬영 화면을 확인하는 손" width="1400" height="1050" loading="lazy" decoding="async">
+        </figure>
+        <div class="svc__body">
+          <h3 class="svc__name">교정<small>Orthodontics</small></h3>
+          <p class="svc__desc">3D 구강 스캔으로 치아 배열과 맞물림을 확인합니다. 장치의 종류와 이동 기간, 비용을 상담 자리에서 적어 드립니다.</p>
+        </div>
+        <div class="svc__cta"><a class="pill pill--sm" href="treatments.html#ortho">교정 안내 <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="svc">
+        <figure class="svc__fig">
+          <img src="assets/img/tray.jpg" alt="정리된 치과 기구가 놓인 트레이" width="1000" height="1250" loading="lazy" decoding="async">
+        </figure>
+        <div class="svc__body">
+          <h3 class="svc__name">보존<small>Conservative</small></h3>
+          <p class="svc__desc">충치와 신경치료는 자연 치아를 남기는 쪽으로 계획합니다. 치료를 시작하기 전에 횟수와 금액을 안내합니다.</p>
+        </div>
+        <div class="svc__cta"><a class="pill pill--sm" href="treatments.html#cavity">보존 진료 안내 <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="svc">
+        <figure class="svc__fig">
+          <img src="assets/img/room.jpg" alt="큰 창과 나무 수납장이 있는 진료실" width="1400" height="1050" loading="lazy" decoding="async">
+        </figure>
+        <div class="svc__body">
+          <h3 class="svc__name">정기검진<small>Check-up</small></h3>
+          <p class="svc__desc">6개월에 한 번, 촬영과 잇몸 검사를 함께 합니다. 그날 치료가 필요하지 않으면 기록만 남기고 돌아가셔도 됩니다.</p>
+        </div>
+        <div class="svc__cta"><a class="pill pill--sm" href="treatments.html#check">검진 안내 <span aria-hidden="true">→</span></a></div>
+      </article>
+    </div>
+    <div class="tu-serv__ctrl">
+      <div class="tu-serv__bar" aria-hidden="true"><i></i></div>
+      <div class="tu-serv__arrows">
+        <button type="button" data-rail="prev" aria-label="이전 진료">←</button>
+        <button type="button" data-rail="next" aria-label="다음 진료">→</button>
       </div>
     </div>
   </section>
 
-  <!-- 7. FAQ -->
-  <section class="scene">
-    <div class="scene__in" data-scene>
-      <span class="scene__kicker" data-rv>자주 묻는 질문</span>
-      <h2 data-rv>처음 오시기 전에<br>확인하실 것</h2>
-      <p class="scene__lead" data-rv>접수할 때 가장 많이 받는 질문 네 가지입니다. 여기에 없는 질문은 전화로 물어보세요.</p>
-      <div class="scene__body faq faq--center" data-rv>
+  <!-- ── ④ 가로 카드 레일 — 진단 기록 · 장비 · 의료진 ──────────────────── -->
+  <section class="tu-stories" data-scene>
+    <div class="shell tu-stories__head">
+      <p class="tu-kicker" data-rv>진단 기록</p>
+      <h2 class="tu-big" data-rv>Clinic Stories</h2>
+      <p class="tu-sec__lead" data-rv>진료실에서 남기는 기록 세 가지입니다. 촬영한 화면, 적어 드린 기록표, 그리고 그 기록을 이어 보는 원장이 있습니다.</p>
+    </div>
+    <div class="tu-stories__rail">
+      <article class="story" data-rv>
+        <figure class="story__fig">
+          <img src="assets/img/consult.jpg" alt="모니터의 파노라마 촬영 사진을 가리키며 환자에게 설명하는 원장" width="1400" height="1050" loading="lazy" decoding="async">
+        </figure>
+        <p class="story__kicker">Record</p>
+        <h3 class="story__h">진단 결과는 기록표로 드립니다</h3>
+        <p class="story__p">지금 상태, 오늘 한 일, 다음에 할 일을 적어 문자로도 보냅니다. 6개월 뒤에 그 기록을 보며 이어서 이야기합니다.</p>
+        <a class="story__more" href="treatments.html#fee">진료 과정 보기</a>
+      </article>
+      <article class="story" data-rv>
+        <figure class="story__fig">
+          <img src="assets/img/scan.jpg" alt="구강 스캐너로 치아 모형을 스캔하는 손" width="1400" height="1050" loading="lazy" decoding="async">
+        </figure>
+        <p class="story__kicker">Equipment</p>
+        <h3 class="story__h">촬영한 화면을 함께 봅니다</h3>
+        <p class="story__p">파노라마와 구강 스캐너 화면을 모니터로 같이 보며, 어느 치아의 어느 부분인지 짚어 드립니다.</p>
+        <a class="story__more" href="treatments.html#equip">검사 장비 보기</a>
+      </article>
+      <article class="story" data-rv>
+        <figure class="story__fig">
+          <img src="assets/img/scene-consult.jpg" alt="밝은 상담실에서 환자와 마주 앉은 원장" width="1400" height="933" loading="lazy" decoding="async">
+        </figure>
+        <p class="story__kicker">Doctors</p>
+        <h3 class="story__h">3인 전문의가 분과를 나눕니다</h3>
+        <p class="story__p">구강악안면외과·교정과·보존과 전문의 세 명이 진료합니다. 상담한 원장이 치료와 경과 확인까지 맡습니다.</p>
+        <a class="story__more" href="doctors.html">의료진 보기</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── 초진 FAQ ──────────────────────────────────────────────────────── -->
+  <section class="tu-faq" data-scene>
+    <div class="tu-faq__in">
+      <p class="tu-kicker" data-rv>초진 FAQ</p>
+      <h2 class="tu-faq__h" data-rv>처음 오시기 전에<br>확인하실 것</h2>
+      <p class="tu-sec__lead" data-rv>접수할 때 가장 많이 받는 질문 네 가지입니다. 여기에 없는 질문은 전화로 물어보세요.</p>
+      <div class="faq faq--center" data-rv>
         <details open>
           <summary>초진은 얼마나 걸리고, 비용은 얼마인가요?</summary>
           <div class="ans"><p>촬영과 구강 검사까지 20분 안쪽입니다. 진찰료와 촬영비는 건강보험 기준으로 계산하고, 그날 치료를 시작하지 않으시면 치료비는 나가지 않습니다.</p></div>
@@ -297,37 +222,37 @@
     </div>
   </section>
 
-  <!-- 8. 진료 시간 · 예약 -->
-  <section class="scene" id="book">
-    <div class="scene__in" data-scene>
-      <span class="scene__kicker" data-rv>진료 시간</span>
-      <h2 data-rv>평일 저녁 9시까지,<br>토요일은 오후 1시까지</h2>
-      <p class="scene__lead" data-rv>진료 종료 30분 전까지 접수합니다. 수술·교정 상담은 전화로 미리 예약해 주세요.</p>
-      <div class="scene__body" data-rv>
-        <div class="hours hours--center">
-          <table>
-            <caption class="note">점심시간 13:00–14:00 · 일요일과 공휴일은 휴진입니다.</caption>
-            <thead><tr><th scope="col">요일</th><th scope="col">진료</th><th scope="col">접수</th></tr></thead>
-            <tbody>
-              <tr data-day="1"><th scope="row">월요일</th><td>09:30–18:30</td><td>18:00까지</td></tr>
-              <tr data-day="2"><th scope="row">화요일</th><td>09:30–21:00 <small>야간진료</small></td><td>20:30까지</td></tr>
-              <tr data-day="3"><th scope="row">수요일</th><td>09:30–18:30</td><td>18:00까지</td></tr>
-              <tr data-day="4"><th scope="row">목요일</th><td>09:30–21:00 <small>야간진료</small></td><td>20:30까지</td></tr>
-              <tr data-day="5"><th scope="row">금요일</th><td>09:30–18:30</td><td>18:00까지</td></tr>
-              <tr data-day="6"><th scope="row">토요일</th><td>09:30–13:00</td><td>12:30까지</td></tr>
-              <tr data-day="0" class="is-off"><th scope="row">일요일</th><td>휴진</td><td>—</td></tr>
-            </tbody>
-          </table>
+  <!-- ── 오시는 길 · 진료 시간 ─────────────────────────────────────────── -->
+  <section class="tu-visit" id="book" data-scene>
+    <div class="shell tu-visit__in">
+      <div>
+        <p class="tu-kicker" data-rv>오시는 길</p>
+        <h2 class="tu-visit__h" data-rv>평일 저녁 9시까지,<br>토요일은 오후 1시까지</h2>
+        <p class="tu-today" id="todayline" data-hours="일:휴진|월:09:30–18:30|화:09:30–21:00|수:09:30–18:30|목:09:30–21:00|금:09:30–18:30|토:09:30–13:00">
+          <span class="dot" aria-hidden="true"></span>
+          <span>오늘 진료</span>
+        </p>
+        <p class="tu-visit__p" data-rv>경기 하남시 풍산중앙로 00, 2층. 하남풍산역 2번 출구에서 도보 6분이고, 건물 뒤편에 4대까지 주차할 수 있습니다. 진료 종료 30분 전까지 접수합니다.</p>
+        <div class="tu-visit__acts" data-rv>
+          <a class="pill pill--sm" href="tel:0310000000">031-000-0000</a>
+          <a class="pill pill--sm" href="contact.html#booking">예약 신청서 작성 <span aria-hidden="true">→</span></a>
         </div>
+        <p class="tu-visit__note">점심시간 13:00–14:00 · 일요일과 공휴일은 휴진입니다.</p>
       </div>
-      <div class="scene__body" data-rv>
-        <h3 style="margin-bottom:12px">예약은 전화로도 됩니다</h3>
-        <p class="scene__lead" style="margin-top:0">온라인 예약은 다음 진료일 안내까지 문자로 회신드립니다. 급한 통증은 전화가 더 빠릅니다.</p>
-        <div class="scene__cta">
-          <a class="pill pill--solid" href="contact.html#booking">예약 신청서 작성 <span aria-hidden="true">→</span></a>
-        </div>
-        <a class="cta-tel" href="tel:0310000000" style="display:block;text-align:center;margin-top:26px">031-000-0000</a>
-        <p class="note">경기 하남시 풍산중앙로 00, 2층<br>하남풍산역 2번 출구 도보 6분 · 건물 주차 4대</p>
+      <div data-rv>
+        <table class="tu-hours">
+          <caption>진료 시간 · 접수는 진료 종료 30분 전까지</caption>
+          <thead><tr><th scope="col">요일</th><th scope="col">진료</th><th scope="col">접수</th></tr></thead>
+          <tbody>
+            <tr data-day="1"><th scope="row">월요일</th><td>09:30–18:30</td><td>18:00까지</td></tr>
+            <tr data-day="2"><th scope="row">화요일</th><td>09:30–21:00 <small>야간진료</small></td><td>20:30까지</td></tr>
+            <tr data-day="3"><th scope="row">수요일</th><td>09:30–18:30</td><td>18:00까지</td></tr>
+            <tr data-day="4"><th scope="row">목요일</th><td>09:30–21:00 <small>야간진료</small></td><td>20:30까지</td></tr>
+            <tr data-day="5"><th scope="row">금요일</th><td>09:30–18:30</td><td>18:00까지</td></tr>
+            <tr data-day="6"><th scope="row">토요일</th><td>09:30–13:00</td><td>12:30까지</td></tr>
+            <tr data-day="0" class="is-off"><th scope="row">일요일</th><td>휴진</td><td>—</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -377,27 +302,45 @@
   </div>
 </footer>
 
-<div class="ask" role="complementary" aria-label="빠른 상담과 예약">
-  <div class="ask__in">
-    <div class="ask__status">
-      <b><span class="dot" aria-hidden="true"></span><span id="asktoday">오늘 진료</span></b>
-      <span id="askhours">점심 13:00–14:00 · 접수는 종료 30분 전까지</span>
+<!-- 하단 고정 빠른 상담 바 — TU치과 문법(성함·연락처·진료과목·동의·상담신청) -->
+<div class="ask" role="complementary" aria-label="빠른 상담 신청">
+  <form class="ask__form" id="quick-form" novalidate>
+    <label class="sr" for="qf-name">성함</label>
+    <input id="qf-name" name="name" type="text" placeholder="성함" autocomplete="name">
+    <label class="sr" for="qf-tel">연락처</label>
+    <input id="qf-tel" name="tel" type="tel" placeholder="연락처" inputmode="tel" autocomplete="tel">
+    <label class="sr" for="qf-type">진료과목</label>
+    <select id="qf-type" name="type">
+      <option value="">진료과목</option>
+      <option value="첫 방문·검진">첫 방문·검진</option>
+      <option value="임플란트·보철">임플란트·보철</option>
+      <option value="교정">교정</option>
+      <option value="충치·신경치료">충치·신경치료</option>
+      <option value="잇몸·스케일링">잇몸·스케일링</option>
+    </select>
+    <div class="ask__agree">
+      <input id="qf-agree" name="agree" type="checkbox">
+      <label for="qf-agree">개인정보 동의</label>
+      <button class="ask__view" type="button" data-link-slot="" data-link-msg="개인정보 수집·이용 안내는 상담 접수 때 화면으로 확인하실 수 있습니다. (시안)">보기</button>
     </div>
-    <div class="ask__acts">
-      <a class="ask__btn" href="tel:0310000000">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.6-2.3 1.4a11.6 11.6 0 0 0 5.7 5.7l1.4-2.3 4.6 1.9v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>
-        전화
-      </a>
-      <a class="ask__btn" href="#" data-link-slot="" data-link-msg="카카오톡 채널 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요.">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.3c0 4-4 7.2-9 7.2a10 10 0 0 1-2.8-.4L4.5 20l1.2-3.4A6.8 6.8 0 0 1 3 11.3c0-4 4-7.2 9-7.2s9 3.2 9 7.2z"/></svg>
-        <span class="ask__label-long">카카오톡 상담</span><span class="ask__label-short">카톡</span>
-      </a>
-      <a class="ask__btn ask__btn--accent" href="#" data-link-slot="" data-link-msg="네이버 예약 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요.">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-        네이버 예약
-      </a>
-    </div>
-  </div>
+    <button class="ask__send" type="submit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+      상담신청
+    </button>
+  </form>
+</div>
+
+<!-- 우측 원형 플로팅 버튼 — 전화 · 네이버 예약 · 카카오톡 -->
+<div class="float" aria-label="빠른 연결">
+  <a class="float__b" href="tel:0310000000" aria-label="전화 031-000-0000">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.6-2.3 1.4a11.6 11.6 0 0 0 5.7 5.7l1.4-2.3 4.6 1.9v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>
+  </a>
+  <a class="float__b" href="#" data-link-slot="" data-link-msg="네이버 예약 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요." aria-label="네이버 예약">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+  </a>
+  <a class="float__b float__b--kakao" href="#" data-link-slot="" data-link-msg="카카오톡 채널 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요." aria-label="카카오톡 상담">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.3c0 4-4 7.2-9 7.2a10 10 0 0 1-2.8-.4L4.5 20l1.2-3.4A6.8 6.8 0 0 1 3 11.3c0-4 4-7.2 9-7.2s9 3.2 9 7.2z"/></svg>
+  </a>
 </div>
 
 <script src="assets/js/main.js"></script>

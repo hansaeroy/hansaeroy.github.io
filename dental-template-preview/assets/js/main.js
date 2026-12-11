@@ -41,8 +41,6 @@
 
   /* ---------- 오늘 진료 (요일·시간은 data-hours에서) ---------- */
   var todayEl = document.getElementById('todayline');
-  var barToday = document.getElementById('asktoday');
-  var barHours = document.getElementById('askhours');
   if (todayEl && todayEl.dataset.hours) {
     var NAMES = ['일', '월', '화', '수', '목', '금', '토'];
     var table = {};
@@ -55,30 +53,23 @@
     var value = table[dayName] || '휴진';
     var slot = todayEl.querySelector('span:last-child');
     var dot = todayEl.querySelector('.dot');
+    /* 하단 바가 아니라 '오시는 길' 섹션의 한 줄 알약에 넣습니다 — 짧게. */
     var line = '<b>오늘 ' + dayName + '요일</b> · ';
-    var shortLine = dayName + '요일 ';
-    var state = '';
-
     if (value === '휴진' || value.indexOf('–') === -1) {
       if (dot) dot.classList.add('is-off');
-      line += '휴진입니다. 다음 진료는 평일 09:30부터입니다.';
-      shortLine += '휴진';
-      state = '휴진';
+      line += '휴진';
     } else {
       var parts = value.split('–');
       var toMin = function (s) { var t = s.split(':'); return (+t[0]) * 60 + (+t[1]); };
       var open = toMin(parts[0]), close = toMin(parts[1]);
       var mins = now.getHours() * 60 + now.getMinutes();
       var night = close >= 20 * 60 ? ' 야간진료' : '';
-      if (mins < open) { line += value + night + ' · ' + parts[0] + '부터 진료합니다.'; state = parts[0] + '부터 진료'; }
-      else if (mins > close) { line += value + night + ' · 오늘 진료가 끝났습니다.'; state = '오늘 진료 종료'; }
-      else { line += value + night + ' · 지금 진료 중입니다.'; state = '지금 진료 중'; if (dot) dot.classList.add('is-live'); }
+      var state = mins < open ? parts[0] + ' 진료 시작' : (mins > close ? '오늘 진료 종료' : '지금 진료 중');
+      if (mins >= open && mins <= close && dot) dot.classList.add('is-live');
       if (dot) dot.classList.remove('is-off');
-      shortLine += value + night;
+      line += value + night + ' · ' + state;
     }
     if (slot) slot.innerHTML = line;
-    if (barToday) barToday.textContent = shortLine + ' · ' + state;
-    if (barHours) barHours.textContent = '점심 13:00–14:00 · 접수는 종료 30분 전까지';
 
     Array.prototype.forEach.call(document.querySelectorAll('.hours tr[data-day]'), function (tr) {
       if (tr.getAttribute('data-day') === String(now.getDay())) tr.classList.add('is-today');
@@ -189,6 +180,61 @@
       ok.classList.add('is-on');
       ok.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     });
+  }
+
+  /* ---------- 하단 고정 빠른 상담 바 (시안: 실제 전송 없음) ---------- */
+  var quick = document.getElementById('quick-form');
+  if (quick) {
+    quick.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = (quick.querySelector('#qf-name').value || '').trim();
+      var tel = (quick.querySelector('#qf-tel').value || '').trim();
+      var type = quick.querySelector('#qf-type').value || '첫 방문·검진';
+      var agree = quick.querySelector('#qf-agree').checked;
+      quick.classList.toggle('is-error', !name || !tel || !agree);
+      if (!name || !tel) {
+        showToast('성함과 연락처를 적어 주세요. 진료과목은 상담할 때 정해도 됩니다.');
+        return;
+      }
+      if (!agree) {
+        showToast('개인정보 수집·이용에 동의해 주셔야 상담을 받을 수 있습니다.');
+        return;
+      }
+      showToast(name + '님, ' + type + ' 상담 신청을 받았습니다. 지금은 시안이라 실제로 전송되지 않습니다.');
+    });
+    quick.addEventListener('input', function () { quick.classList.remove('is-error'); });
+  }
+
+  /* ---------- 진료 카드 가로 슬라이드 (DENTAL SERVICES) ---------- */
+  var rail = document.getElementById('servrail');
+  var bar = document.querySelector('.tu-serv__bar i');
+  if (rail) {
+    var cards = Array.prototype.slice.call(rail.querySelectorAll('.svc'));
+    var step = function () {
+      var w = cards.length ? cards[0].getBoundingClientRect().width : 0;
+      var gap = parseFloat(getComputedStyle(rail).columnGap || '0') || 0;
+      return w + gap;
+    };
+    var drawBar = function () {
+      if (!bar || !cards.length) return;
+      var max = rail.scrollWidth - rail.clientWidth;
+      var p = max > 4 ? rail.scrollLeft / max : 0;
+      var scale = Math.max(1 / cards.length, 1 / cards.length);
+      bar.style.width = (100 / cards.length) + '%';
+      bar.style.transform = 'translateX(' + (p * (cards.length - 1) * 100) + '%)';
+      var prev = document.querySelector('[data-rail="prev"]');
+      var next = document.querySelector('[data-rail="next"]');
+      if (prev) prev.disabled = rail.scrollLeft < 8;
+      if (next) next.disabled = rail.scrollLeft > max - 8;
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rail]'), function (b) {
+      b.addEventListener('click', function () {
+        rail.scrollBy({ left: (b.getAttribute('data-rail') === 'next' ? 1 : -1) * step(), behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+    rail.addEventListener('scroll', drawBar, { passive: true });
+    window.addEventListener('resize', drawBar);
+    drawBar();
   }
 
   /* ---------- 네이버 예약 · 카카오톡 자리 (주소를 넣기 전 안내) ---------- */

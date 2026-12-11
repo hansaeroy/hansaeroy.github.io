@@ -1,68 +1,52 @@
 /* ==========================================================================
    정원치과 템플릿 — 공지 슬라이드 팝업 (assets/popup.js)
+   TU치과 문법: 상단 알약 탭 4개 + 꽉 찬 사진 카드 + 하단 흰 바(다시 보지 않기 | 닫기)
 
    문구는 아래 POPUP_SLIDES 배열만 고치면 됩니다.
-   · tab     상단 알약 탭 이름 (6자 안쪽으로)
-   · kicker  탭 안 작은 라벨
+   · tab     상단 알약 탭 이름 (5자 안쪽으로)
+   · chip    사진 위 작은 라벨
+   · img     사진 경로 (assets/img/)
    · title   제목 — <br>로 줄을 끊을 수 있습니다
    · desc    한두 문장 설명
-   · rows    [라벨, 값] 세 쌍 — 라벨은 5자 안쪽
-   · note    맨 아래 작은 안내 (필요 없으면 빈 문자열)
 
-   슬라이드를 늘리거나 줄이면 탭·인디케이터·스와이프가 자동으로 따라갑니다.
+   슬라이드를 늘리거나 줄이면 탭·스와이프가 자동으로 따라갑니다.
    뜨는 시점과 여부는 assets/motion.js 의 MOTION_CONFIG 에서 바꿉니다.
    · popupEnabled  false → 저절로 열리지 않음 (헤더 '공지' 버튼으로는 열림)
    · popupDelayMs  페이지를 연 뒤 몇 ms 뒤에 열지
-   · popupHideHours  '오늘 그만 보기'로 닫은 뒤 다시 뜨지 않을 시간
+   · popupHideHours  '다시 보지 않기'로 닫은 뒤 다시 뜨지 않을 시간
    ========================================================================== */
 const POPUP_SLIDES = [
   {
-    tab: '이달 진료일정',
-    kicker: '12월 진료일정',
+    tab: '이달 일정',
+    chip: '12월 진료일정',
+    img: 'assets/img/room.jpg',
+    alt: '큰 창과 나무 수납장이 있는 진료실',
     title: '화·목 저녁 9시까지,<br>토요일 오후 1시까지',
-    desc: '야간진료는 화·목에 있습니다. 접수는 진료 종료 30분 전까지입니다.',
-    rows: [
-      ['야간진료', '화·목 09:30–21:00'],
-      ['토요일', '09:30–13:00'],
-      ['점심시간', '13:00–14:00']
-    ],
-    note: '12월 25일(금)은 휴진합니다. 일요일과 공휴일도 휴진입니다.'
+    desc: '야간진료는 화·목에 있습니다. 접수는 진료 종료 30분 전까지입니다.'
   },
   {
-    tab: '신분증 지참',
-    kicker: '접수 안내',
+    tab: '신분증',
+    chip: '접수 안내',
+    img: 'assets/img/consult.jpg',
+    alt: '모니터의 촬영 사진을 함께 보며 설명하는 원장과 환자',
     title: '건강보험 본인확인이<br>의무입니다',
-    desc: '접수할 때 신분증이나 모바일 건강보험증으로 본인을 확인합니다.',
-    rows: [
-      ['신분증', '주민등록증·운전면허증·여권'],
-      ['모바일', '건강보험 앱의 모바일 건강보험증'],
-      ['가족 대신', '가족관계 확인 서류를 함께 가져오세요']
-    ],
-    note: '휴대폰 본인인증으로 대신하는 경우도 있습니다. 접수할 때 확인해 드립니다.'
+    desc: '접수할 때 신분증이나 모바일 건강보험증으로 본인을 확인합니다.'
   },
   {
-    tab: '야간·주차',
-    kicker: '오시는 길',
-    title: '하남풍산역 2번 출구<br>도보 6분입니다',
-    desc: '건물 뒤편에 4대까지 주차할 수 있고, 진료를 받으시면 1시간은 무료입니다.',
-    rows: [
-      ['주차', '건물 뒤편 4대 · 1시간 무료'],
-      ['지하철', '5호선 하남풍산역 2번 출구'],
-      ['야간진료', '화·목 21:00까지']
-    ],
-    note: '주말 오전은 주차 자리가 빨리 찹니다. 가까운 공영주차장도 안내해 드립니다.'
+    tab: '오시는 길',
+    chip: '하남풍산역 2번 출구',
+    img: 'assets/img/exterior.jpg',
+    alt: '저녁 무렵 불이 켜진 치과 건물 입구',
+    title: '2번 출구에서<br>도보 6분입니다',
+    desc: '건물 뒤편에 4대까지 주차할 수 있고, 진료를 받으시면 1시간은 무료입니다.'
   },
   {
     tab: '초진 20분',
-    kicker: '초진',
+    chip: '초진 안내',
+    img: 'assets/img/scene-diagnose.jpg',
+    alt: '구강 스캐너와 촬영 화면을 확인하는 손',
     title: '촬영과 구강 검사까지<br>20분입니다',
-    desc: '첫 방문은 30분 안쪽입니다. 검사 20분, 설명과 결정에 10분을 씁니다.',
-    rows: [
-      ['검사', '파노라마 촬영 · 구강 검사'],
-      ['설명', '촬영 화면을 함께 보고 기록표를 드립니다'],
-      ['치료', '당일 치료를 시작하지 않으셔도 됩니다']
-    ],
-    note: '오늘 할 치료와 지켜볼 치아를 나눠서 적어 드립니다.'
+    desc: '첫 방문은 30분 안쪽입니다. 오늘 치료를 시작하지 않으셔도 됩니다.'
   }
 ];
 
@@ -87,25 +71,18 @@ const POPUP_SLIDES = [
 
   /* ---------- 마크업 만들기 ---------- */
   function slideHTML(s, i) {
-    var rows = s.rows.map(function (r) {
-      return '<div class="notice__row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
-    }).join('');
     return '<article class="notice__slide" role="tabpanel" id="notice-p' + i + '" aria-labelledby="notice-t' + i + '"' + (i ? ' aria-hidden="true"' : '') + '>'
-      + '<p class="notice__kicker">' + s.kicker + '</p>'
+      + '<img src="' + s.img + '" alt="' + s.alt + '"' + (i ? ' loading="lazy"' : '') + ' decoding="async">'
+      + '<div class="notice__cap">'
+      + '<span class="notice__chip">' + s.chip + '</span>'
       + '<h3 class="notice__title">' + s.title + '</h3>'
       + '<p class="notice__desc">' + s.desc + '</p>'
-      + '<dl class="notice__rows">' + rows + '</dl>'
-      + (s.note ? '<p class="notice__note">' + s.note + '</p>' : '')
-      + '</article>';
+      + '</div></article>';
   }
 
   var tabsHTML = POPUP_SLIDES.map(function (s, i) {
     return '<button class="notice__tab" type="button" role="tab" id="notice-t' + i + '" aria-controls="notice-p' + i + '"'
       + ' aria-selected="' + (i === 0 ? 'true' : 'false') + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + s.tab + '</button>';
-  }).join('');
-
-  var dotsHTML = POPUP_SLIDES.map(function (_, i) {
-    return '<i class="' + (i === 0 ? 'is-on' : '') + '"></i>';
   }).join('');
 
   var box = document.createElement('div');
@@ -118,20 +95,12 @@ const POPUP_SLIDES = [
   box.setAttribute('tabindex', '-1');
   box.innerHTML =
     '<div class="notice__in">'
-    + '<div class="notice__top">'
-    + '<p class="notice__label">공지 <b>' + n + '</b></p>'
-    + '<button class="notice__x" type="button" data-notice-close aria-label="공지 닫기">'
-    + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>'
-    + '</div>'
     + '<div class="notice__tabs" role="tablist" aria-label="공지 목록">' + tabsHTML + '</div>'
     + '<div class="notice__view"><div class="notice__track">' + POPUP_SLIDES.map(slideHTML).join('') + '</div></div>'
     + '<div class="notice__foot">'
-    + '<div class="notice__dots" aria-hidden="true">' + dotsHTML + '</div>'
-    + '<div class="notice__acts">'
-    + '<button class="notice__mute" type="button" data-notice-mute>오늘 그만 보기</button>'
+    + '<button class="notice__mute" type="button" data-notice-mute>다시 보지 않기</button>'
     + '<button class="notice__close" type="button" data-notice-close>닫기</button>'
-    + '</div></div>'
-    + '</div>';
+    + '</div></div>';
   document.body.appendChild(box);
 
   /* 헤더 '공지 4'의 숫자를 슬라이드 수와 맞춥니다 */
@@ -139,33 +108,25 @@ const POPUP_SLIDES = [
     b.textContent = n;
   });
 
-  var inEl = box.querySelector('.notice__in');
   var tabsBox = box.querySelector('.notice__tabs');
-  var view = box.querySelector('.notice__view');
   var track = box.querySelector('.notice__track');
   var slides = [].slice.call(box.querySelectorAll('.notice__slide'));
   var tabs = [].slice.call(box.querySelectorAll('.notice__tab'));
-  var dots = [].slice.call(box.querySelectorAll('.notice__dots i'));
 
   var index = 0;
   var isOpen = false;
   var lastFocus = null;
 
-  /* ---------- 탭 전환 · 인디케이터 ---------- */
-  function sizeView() {
-    if (!isOpen) return;
-    view.style.height = slides[index].offsetHeight + 'px';
-  }
-
+  /* ---------- 탭 전환 ---------- */
   function keepTabVisible(t) {
     if (!t) return;
     var boxW = tabsBox.clientWidth;
-    var left = t.offsetLeft;
+    var left = t.offsetLeft - tabsBox.offsetLeft;
     var right = left + t.offsetWidth;
     if (left < tabsBox.scrollLeft) {
-      tabsBox.scrollTo({ left: Math.max(0, left - 12), behavior: 'smooth' });
+      tabsBox.scrollTo({ left: Math.max(0, left - 8), behavior: 'smooth' });
     } else if (right > tabsBox.scrollLeft + boxW) {
-      tabsBox.scrollTo({ left: right - boxW + 12, behavior: 'smooth' });
+      tabsBox.scrollTo({ left: right - boxW + 8, behavior: 'smooth' });
     }
   }
 
@@ -180,9 +141,7 @@ const POPUP_SLIDES = [
       t.setAttribute('aria-selected', k === index ? 'true' : 'false');
       t.tabIndex = k === index ? 0 : -1;
     });
-    dots.forEach(function (d, k) { d.classList.toggle('is-on', k === index); });
     keepTabVisible(tabs[index]);
-    sizeView();
   }
 
   /* ---------- 열기 · 닫기 ---------- */
@@ -239,6 +198,7 @@ const POPUP_SLIDES = [
   });
 
   /* ---------- 좌우 스와이프 (모바일 터치) ---------- */
+  var view = box.querySelector('.notice__view');
   var startX = 0, startY = 0, dx = 0, dragging = false, axis = null;
 
   view.addEventListener('touchstart', function (e) {
@@ -297,20 +257,6 @@ const POPUP_SLIDES = [
       write('session', KEY_SEEN, '1');
     }, delay);
   }
-
-  /* ---------- 크기 다시 재기 ---------- */
-  var rt = null;
-  window.addEventListener('resize', function () {
-    clearTimeout(rt);
-    rt = setTimeout(sizeView, 160);
-  });
-  window.addEventListener('load', function () { sizeView(); });
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { sizeView(); });
-  }
-  box.addEventListener('transitionend', function (e) {
-    if (e.target === box && isOpen) sizeView();
-  });
 
   window.jwNotice = { open: openBox, close: closeBox, go: go };
 })();

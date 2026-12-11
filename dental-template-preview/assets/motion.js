@@ -21,19 +21,15 @@
    · popupDelayMs             → 페이지를 연 뒤 팝업이 열리기까지(ms)
    · popupHideHours           → '오늘 그만 보기'로 닫은 뒤 다시 뜨지 않을 시간
 
-   ── 히어로 (흰 화면에 사진 한 장 → 스크롤하면 글이 그 위로 올라옴) ──
-   · hero.scrub               → 핀으로 붙잡아 두는 구간 길이 (화면 높이 배수, 1.8~2.2 권장)
-   · hero.copyStart / copySpan→ 글 블록이 떠오르기 시작하는 진행률 / 다 올라오는 구간
-   · hero.copyRise            → 글 블록 전체가 아래에서 올라오는 거리(px)
-   · hero.textStart           → 첫 항목(영문 워드마크)이 올라오기 시작하는 진행률
-   · hero.textSpan            → 항목 하나가 다 올라오는 데 쓰는 진행률
-   · hero.textStagger         → 항목(영문·제목·설명·버튼·팩트) 사이 간격(진행률)
-   · hero.textRise            → 항목이 아래에서 올라오는 거리(px)
-   · hero.imgScale / imgDrift → 스크롤 끝에서 사진 축소율 / 위로 밀리는 정도(%)
-   · hero.imgFade             → 스크롤 끝에서 사진이 옅어지는 정도 (1 = 그대로)
-   · hero.hintFade            → 스크롤 안내가 사라지는 진행률
-   · hero.lerp                → 진행률을 따라붙는 부드러움
-   · (진행률 0 = 첫 화면 사진만, 1 = 글이 다 올라온 상태)
+   ── 히어로 (화면 꽉 찬 사진 + 초대형 영문 → 스크롤하면 작은 중앙 컷) ──
+   · hero.photoScale / photoRise → 스크롤 끝에서 사진 축소율 / 위로 물러나는 정도(%)
+   · hero.photoFade              → 스크롤 끝 사진 불투명도 (1 = 그대로)
+   · hero.photoSpan              → 사진이 다 물러나는 진행률
+   · hero.veilStart / veilEnd    → 흰 김이 덮기 시작/마치는 진행률
+   · hero.typeSpan               → 초대형 영문이 빠지는 진행률
+   · hero.philStart / philEnd    → 작은 중앙 컷이 떠오르는 구간
+   · hero.lerp                   → 진행률을 따라붙는 부드러움
+   · (진행률 0 = 첫 화면, 1 = 진료 철학 중앙 컷)
    · showcase.panelDuration   → 장비 쇼케이스 한 장면에 머무는 스크롤 길이(화면 높이 배수)
    · showcase.imgSpeed        → 장면 사진이 프레임 안에서 움직이는 거리(px)
    · showcase.copySpeed       → 글 컬럼이 사진과 엇갈리는 거리(px)
@@ -57,20 +53,15 @@ const MOTION_CONFIG = {
 
   hero: {
     enabled: true,
-    scrub: 2,           /* 핀 구간 길이(화면 높이 배수) — 첫 화면 1 + 스크럽 1 */
-    copyStart: 0,       /* 글이 올라오기 시작하는 진행률 */
-    copySpan: 0.16,     /* 글 블록이 다 올라오는 데 쓰는 진행률 */
-    copyRise: 44,       /* 글 블록이 아래에서 올라오는 거리(px) */
-    textStart: 0.08,    /* 첫 항목(영문)이 올라오기 시작하는 진행률 */
-    textSpan: 0.30,     /* 항목 하나가 다 올라오는 데 쓰는 진행률 */
-    textStagger: 0.055, /* 항목(영문·제목·설명·버튼·팩트) 사이 간격(진행률) */
-    textRise: 30,       /* 항목이 아래에서 올라오는 거리(px) */
-    imgScale: 0.955,    /* 스크롤 끝에서 사진이 뒤로 물러나는 정도(축소율) */
-    imgDrift: 3.2,      /* 사진이 위로 밀리는 정도(사진 높이 %) */
-    objScaleMo: 0.93,   /* 900px 이하: 사진 축소율 (글이 사진 아래에서 겹치지 않게) */
-    imgDriftMo: 12,     /* 900px 이하: 사진이 위로 밀리는 정도(%) */
-    imgFade: 0.5,       /* 스크롤 끝에서 사진이 옅어지는 정도(1 → 이 값) */
-    hintFade: 0.08,     /* 스크롤 안내가 사라지는 진행률 */
+    photoScale: 0.74,   /* 스크롤 끝에서 사진 축소율 (1 → 0.74) */
+    photoRise: 9,       /* 사진이 위로 물러나는 정도(사진 높이 %) */
+    photoFade: 0.55,    /* 스크롤 끝 사진 불투명도 (1 → 0.55, 흰 김이 덮습니다) */
+    photoSpan: 0.70,    /* 사진이 다 물러나는 진행률 */
+    veilStart: 0.24,    /* 흰 김이 덮기 시작하는 진행률 */
+    veilEnd: 0.80,      /* 흰 김이 다 덮는 진행률 */
+    typeSpan: 0.36,     /* 초대형 영문이 빠지는 진행률 */
+    philStart: 0.44,    /* 작은 중앙 컷이 떠오르기 시작하는 진행률 */
+    philEnd: 0.86,      /* 작은 중앙 컷이 다 올라오는 진행률 */
     lerp: 0.12          /* 진행률 보간 부드러움 */
   },
 
@@ -109,59 +100,70 @@ const MOTION_CONFIG = {
 
   var desk = window.matchMedia('(min-width: 901px)');
 
-  /* ---------- ① 히어로 핀/스크럽 — 사진 먼저, 스크롤하면 글이 올라옵니다 ----------
-     진행률 p: 0 = 첫 화면(사진만) / 1 = 글 패널이 다 올라온 상태
-     p는 목표값(heroT)을 lerp로 따라가며, 모든 움직임이 이 하나의 값에서 나옵니다. */
+  /* ---------- ① 히어로 핀/스크럽 — 화면 꽉 찬 사진 → 작은 중앙 컷 ----------
+     진행률 p: 0 = 첫 화면(사진 + 초대형 영문) / 1 = 진료 철학 중앙 컷
+     사진은 축소되며 위로 물러나고, 흰 김 뒤로 작은 중앙 컷이 떠오릅니다.
+     p는 목표값(heroT)을 lerp로 따라가며 모든 움직임이 이 하나의 값에서 나옵니다. */
   var HE = C.hero;
   var heroEl = document.querySelector('[data-hero]');
-  var heroPin = heroEl ? heroEl.querySelector('.hero__pin') : null;
-  var heroPhoto = heroEl ? heroEl.querySelector('.hero__photo') : null;
-  var heroPanel = heroEl ? heroEl.querySelector('.hero__copy') : null;
-  var heroHint = heroEl ? heroEl.querySelector('.hero__hint') : null;
-  var heroItems = heroPanel ? [].slice.call(heroPanel.querySelectorAll('[data-hi]')) : [];
-  var heroOn = !!(HE.enabled && heroEl && heroPin && heroPhoto && heroPanel && heroItems.length);
+  var heroPin = heroEl ? heroEl.querySelector('.tu-hero__pin') : null;
+  var heroPhoto = heroEl ? heroEl.querySelector('.tu-hero__media img') : null;
+  var heroVeil = heroEl ? heroEl.querySelector('.tu-hero__veil') : null;
+  var heroType = heroEl ? heroEl.querySelector('.tu-hero__type') : null;
+  var heroPhil = heroEl ? heroEl.querySelector('.tu-hero__phil') : null;
+  var heroReady = !!(heroEl && heroPin && heroPhoto && heroVeil && heroType && heroPhil);
+  var heroOn = false;
   var heroT = 0, heroP = 0, heroPinTop = 0;
 
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   function seg(p, a, b) { return b <= a ? (p >= b ? 1 : 0) : clamp01((p - a) / (b - a)); }
   function easeOut(v) { var k = 1 - clamp01(v); return 1 - k * k * k; }
-
-  if (heroOn) {
-    heroEl.style.setProperty('--hero-scrub', String(HE.scrub));
-    heroPinTop = parseFloat(getComputedStyle(heroPin).top) || 0;
-  }
+  function easeInOut(v) { v = clamp01(v); return v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2; }
 
   function measureHero() {
     if (!heroOn) return;
     var top = heroEl.getBoundingClientRect().top + (window.pageYOffset || 0);
     var span = heroEl.offsetHeight - heroPin.offsetHeight;
-    if (span <= 0) { heroT = 0; return; }
-    heroT = clamp01(((window.pageYOffset || 0) - top + heroPinTop) / span);
+    heroT = span <= 0 ? 0 : clamp01(((window.pageYOffset || 0) - top + heroPinTop) / span);
   }
 
   function drawHero() {
     if (!heroOn) return;
     var p = heroP;
-    /* ① 사진은 뒤로 물러나며 옅어짐 (첫 화면은 사진 한 장) */
-    var back = easeOut(p);
-    var mo = window.innerWidth <= 900;
-    var sc = mo ? HE.objScaleMo : HE.imgScale;
-    var dr = mo ? HE.imgDriftMo : HE.imgDrift;
-    var zoom = 1 + (sc - 1) * back;
-    heroPhoto.style.transform = 'translate3d(0,' + (-dr * back).toFixed(2) + '%,0) scale(' + zoom.toFixed(4) + ')';
-    heroPhoto.style.opacity = (1 - (1 - HE.imgFade) * back).toFixed(3);
-    /* ② 글 블록이 흰 캔버스 위로 떠오름 */
-    var cv = easeOut(seg(p, HE.copyStart, HE.copyStart + HE.copySpan));
-    heroPanel.style.opacity = cv.toFixed(3);
-    heroPanel.style.transform = 'translate3d(0,' + ((1 - cv) * HE.copyRise).toFixed(2) + 'px,0)';
-    /* ③ 문구는 항목마다 조금씩 늦게, 아래에서 위로 */
-    for (var i = 0; i < heroItems.length; i++) {
-      var s0 = HE.textStart + i * HE.textStagger;
-      var v = easeOut(seg(p, s0, Math.min(1, s0 + HE.textSpan)));
-      heroItems[i].style.opacity = v.toFixed(3);
-      heroItems[i].style.transform = 'translate3d(0,' + ((1 - v) * HE.textRise).toFixed(2) + 'px,0)';
+    /* ① 사진 — 뒤로 물러나며 축소 */
+    var back = easeInOut(seg(p, 0, HE.photoSpan));
+    var sc = 1 + (HE.photoScale - 1) * back;
+    heroPhoto.style.transform = 'translate3d(0,' + (-HE.photoRise * back).toFixed(2) + '%,0) scale(' + sc.toFixed(4) + ')';
+    heroPhoto.style.opacity = (1 - (1 - HE.photoFade) * back).toFixed(3);
+    /* ② 흰 김 — 사진이 흰 바탕으로 풀립니다 */
+    heroVeil.style.opacity = seg(p, HE.veilStart, HE.veilEnd).toFixed(3);
+    /* ③ 초대형 영문 — 위로 살짝 빠지며 사라짐 */
+    var t = seg(p, 0, HE.typeSpan);
+    heroType.style.opacity = (1 - t).toFixed(3);
+    heroType.style.transform = 'translate3d(0,' + (-34 * t).toFixed(1) + 'px,0)';
+    /* ④ 작은 중앙 컷 — 아래에서 떠오름 */
+    var ph = easeOut(seg(p, HE.philStart, HE.philEnd));
+    heroPhil.style.opacity = ph.toFixed(3);
+    heroPhil.style.transform = 'translate3d(0,' + ((1 - ph) * 40).toFixed(1) + 'px,0)';
+    heroPhil.style.pointerEvents = ph > .92 ? 'auto' : 'none';
+  }
+
+  /* PC + 모션일 때만 핀 모드를 켭니다 (모바일·모션 끔 = 일반 섹션 흐름) */
+  function setHeroMode() {
+    if (!heroReady) return;
+    var on = !!HE.enabled && desk.matches && window.innerWidth > 900;
+    heroOn = on;
+    root.classList.toggle('hero-pin', on);
+    if (!on) {
+      heroPhoto.style.transform = ''; heroPhoto.style.opacity = '';
+      heroVeil.style.opacity = ''; heroType.style.opacity = ''; heroType.style.transform = '';
+      heroPhil.style.opacity = ''; heroPhil.style.transform = ''; heroPhil.style.pointerEvents = '';
+      return;
     }
-    if (heroHint) heroHint.style.opacity = (1 - seg(p, 0, HE.hintFade)).toFixed(3);
+    heroPinTop = parseFloat(getComputedStyle(heroPin).top) || 0;
+    measureHero();
+    heroP = heroT;
+    drawHero();
   }
 
   /* ---------- ② 순차 장면 리빌 ----------
@@ -324,6 +326,7 @@ const MOTION_CONFIG = {
       if (next !== L.target) busy = true;
     }
     if (heroOn) {
+      measureHero();
       var hp = heroP + (heroT - heroP) * HE.lerp;
       if (Math.abs(heroT - hp) < 0.0015) hp = heroT;
       if (hp !== heroP) { heroP = hp; drawHero(); }
@@ -406,12 +409,12 @@ const MOTION_CONFIG = {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () {
     if (heroOn) heroPinTop = parseFloat(getComputedStyle(heroPin).top) || 0;
-    collect(); kick();
+    setHeroMode(); collect(); kick();
   });
-  if (desk.addEventListener) desk.addEventListener('change', function () { current = -1; collect(); kick(); });
-  else if (desk.addListener) desk.addListener(function () { current = -1; collect(); kick(); });
+  if (desk.addEventListener) desk.addEventListener('change', function () { current = -1; setHeroMode(); collect(); kick(); });
+  else if (desk.addListener) desk.addListener(function () { current = -1; setHeroMode(); collect(); kick(); });
 
   collect();
-  if (heroOn) { measureHero(); heroP = heroT; drawHero(); }
+  setHeroMode();
   onScroll();
 })();
