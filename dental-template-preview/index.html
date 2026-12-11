@@ -72,7 +72,16 @@
 <main id="main">
 
   <section class="hero">
-    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__bg" aria-hidden="true">
+      <img src="assets/img/room.jpg" alt="" width="1400" height="1050" data-parallax="heroBg">
+    </div>
+    <div class="hero__media">
+      <img class="hero__img" src="assets/img/hero-mo.jpg" alt="진료실에서 환자에게 치료 계획을 설명하는 원장" width="1000" height="1499" data-parallax="heroImg">
+    </div>
+    <div class="hero__cap" aria-hidden="true" data-parallax="heroCap">
+      <b>진료실 3실</b>
+      <span>원장 셋이 나눠 씁니다</span>
+    </div>
     <div class="shell hero__in">
       <div class="hero__top">
         <p class="hero__where"><i aria-hidden="true"></i>하남 풍산동 · 2013년부터</p>
@@ -92,8 +101,7 @@
           <li>화·목 저녁 9시까지</li>
           <li>건물 주차 4대</li>
         </ul>
-        <p class="hero__disp" aria-hidden="true">JEONGWON DENTAL CLINIC</p>
-        <p class="hero__disp--mo" aria-hidden="true"><span>JEONGWON</span><em>Dental Clinic · Hanam</em></p>
+        <p class="hero__disp" aria-hidden="true" data-parallax="heroText"><span>JEONGWON</span><em>Dental Clinic · Hanam</em></p>
       </div>
     </div>
   </section>
@@ -175,6 +183,10 @@
           </ol>
         </div>
         <div class="showcase__stage">
+          <div class="showcase__plate" aria-hidden="true">
+            <b data-showcase-name>파노라마 촬영</b>
+            <span data-showcase-note>한 장에 전체</span>
+          </div>
           <figure class="showcase__frame is-on">
             <img src="assets/img/ct.jpg" alt="모니터에 띄운 파노라마 촬영 영상을 가리키는 원장" loading="lazy">
             <figcaption><b>파노라마 촬영</b>촬영 영상은 모니터로 같이 봅니다. 필요하면 캡처해서 드립니다.</figcaption>
@@ -272,8 +284,8 @@
 
   <!-- 사진 밴드 -->
   <section class="band">
-    <img src="assets/img/band.jpg" alt="식탁에 차려진 저녁상과 젓가락을 든 손" loading="lazy">
-    <div class="shell band__in">
+    <img src="assets/img/band.jpg" alt="식탁에 차려진 저녁상과 젓가락을 든 손" loading="lazy" data-parallax="band">
+    <div class="shell band__in" data-parallax="bandText">
       <span class="label">검진</span>
       <h2>아프기 전에 오시면<br>치료가 짧습니다</h2>
       <p>검진은 30분이면 끝납니다. 진료비는 진료 안내 페이지에 적어 두었습니다.</p>
