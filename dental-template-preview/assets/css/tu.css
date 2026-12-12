@@ -66,7 +66,7 @@ body{color:var(--body)}
 .tu-hero__veil{position:absolute;left:0;right:0;bottom:0;height:68%;pointer-events:none;opacity:1;
   background:linear-gradient(to top,#fff 0%,#fff 30%,rgba(255,255,255,.93) 55%,rgba(255,255,255,.6) 78%,rgba(255,255,255,0) 100%)}
 .tu-hero__type{position:absolute;left:0;right:0;bottom:0;z-index:3;text-align:center;
-  padding:0 var(--gutter) calc(var(--ask) + 12px + env(safe-area-inset-bottom,0px));
+  padding:0 var(--gutter) clamp(28px,5.4vh,64px);
   will-change:transform,opacity}
 .tu-hero__line{margin:0;color:var(--accent);font-size:clamp(12.5px,1.02vw,15px);font-weight:500;letter-spacing:.01em}
 .tu-hero__word{
@@ -75,6 +75,9 @@ body{color:var(--body)}
 }
 .tu-hero__meta{margin-top:clamp(8px,1vw,14px);font-size:10px;letter-spacing:.26em;text-indent:.26em;
   text-transform:uppercase;color:#7C878B}
+.tu-hero__cta{margin-top:clamp(16px,2vw,26px);display:flex;justify-content:center}
+.tu-hero__cta .pill{height:46px;padding:0 26px;font-size:12.5px;background:var(--accent);border-color:var(--accent);color:#fff}
+.tu-hero__cta .pill:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
 
 /* 2-b. 진료 철학 — 작은 중앙 컷 (기본=일반 섹션 / 핀 모드=히어로 끝 장면) ------ */
 .tu-hero__phil{position:relative;background:var(--paper);padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,110px)}
@@ -95,12 +98,13 @@ body{color:var(--body)}
 .pill--solid:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
 .pill--sm{height:42px;padding:0 20px;font-size:12.5px}
 
-/* 핀 모드 (PC + 모션 켜짐) — hero-pin 클래스를 JS가 붙입니다 */
-.hero-pin .tu-hero{height:calc((100svh - var(--hd)) * 1.9)}
-.hero-pin .tu-hero__pin{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));overflow:hidden}
+/* 핀 모드 (PC + 모션 켜짐) — hero-pin 클래스를 JS가 붙입니다.
+   붙잡는 길이·놓아 주는 지점은 assets/motion.js 의 ScrollTrigger 가 만듭니다. */
+.hero-pin .tu-hero{position:relative}
+.hero-pin .tu-hero__pin{position:relative;height:calc(100svh - var(--hd));overflow:hidden}
 .hero-pin .tu-hero__media{position:absolute;inset:0;height:100%;background:var(--paper)}
-.hero-pin .tu-hero__phil{position:absolute;inset:0;z-index:4;display:grid;place-items:start center;
-  padding:clamp(20px,5vh,54px) var(--gutter) 0;background:var(--paper);pointer-events:none;
+.hero-pin .tu-hero__phil{position:absolute;inset:0;z-index:4;display:grid;place-items:center center;
+  padding:clamp(20px,4vh,44px) var(--gutter);background:var(--paper);pointer-events:none;
   will-change:transform}
 .hero-pin .tu-phil__in{max-width:600px;width:100%}
 .hero-pin .tu-phil__fig{max-width:min(360px,62%)}
@@ -263,6 +267,25 @@ body{color:var(--body)}
 .float__b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .float__b--kakao svg{fill:currentColor;stroke:none}
 
+/* 10-b. 첫 화면 정리 — 스크롤 전에는 상담 바·플로팅·공지가 화면을 비워 둡니다
+   나타나는 지점은 assets/motion.js 의 MOTION_CONFIG.ui 에서 바꿉니다.
+   (스크립트가 꺼져 있으면 has-ui 클래스가 없어 그대로 보입니다) */
+.has-ui .ask{transform:translate3d(0,102%,0);opacity:0;visibility:hidden;
+  transition:transform .6s var(--ease),opacity .45s var(--ease),visibility .6s}
+.has-ui.is-past-hero .ask{transform:none;opacity:1;visibility:visible}
+.has-ui .float{bottom:calc(14px + env(safe-area-inset-bottom,0px));opacity:0;transform:translate3d(0,10px,0);
+  pointer-events:none;transition:opacity .5s var(--ease),transform .6s var(--ease),bottom .5s var(--ease)}
+.has-ui.is-past-top .float{opacity:1;transform:none;pointer-events:auto}
+.has-ui.is-past-hero .float{bottom:calc(var(--ask) + 18px + env(safe-area-inset-bottom,0px))}
+.has-ui:not(.is-past-hero) .notice{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+
+/* 10-c. Lenis — 부드러운 스크롤이 켜지면 브라우저 기본 스크롤을 끕니다 */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-scrolling iframe{pointer-events:none}
+
 /* 11. 공지 팝업 — 4탭 + 꽉 찬 사진 카드 + 흰 하단 바 ------------------------ */
 .notice{left:clamp(14px,2vw,28px);right:auto;z-index:96;bottom:calc(var(--ask) + 20px + env(safe-area-inset-bottom,0px));
   width:min(400px,calc(100vw - 32px));background:var(--paper);border:0;border-radius:6px;overflow:hidden;
@@ -345,5 +368,6 @@ body{color:var(--body)}
 /* 13. 모션 최소화 -------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce){
   .tu-hero__media img,.tu-hero__type,.tu-hero__phil,.tu-band__img,.svc__fig img,.story__fig img{transform:none !important}
+  .has-ui .ask,.has-ui .float{transition:none !important}
   html{scroll-behavior:auto}
 }

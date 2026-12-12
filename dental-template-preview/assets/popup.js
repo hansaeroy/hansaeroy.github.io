@@ -12,8 +12,10 @@
    슬라이드를 늘리거나 줄이면 탭·스와이프가 자동으로 따라갑니다.
    뜨는 시점과 여부는 assets/motion.js 의 MOTION_CONFIG 에서 바꿉니다.
    · popupEnabled  false → 저절로 열리지 않음 (헤더 '공지' 버튼으로는 열림)
-   · popupDelayMs  페이지를 연 뒤 몇 ms 뒤에 열지
+   · popupDelayMs  저절로 열 때 페이지를 연 뒤 몇 ms 뒤에 열지
    · popupHideHours  '다시 보지 않기'로 닫은 뒤 다시 뜨지 않을 시간
+
+   첫 화면을 가리지 않도록 지금은 저절로 열리지 않습니다(MOTION_CONFIG.popupEnabled).
    ========================================================================== */
 const POPUP_SLIDES = [
   {
@@ -151,6 +153,7 @@ const POPUP_SLIDES = [
     lastFocus = document.activeElement;
     box.classList.add('is-open');
     box.setAttribute('aria-hidden', 'false');
+    if (window.jwScrollLock) window.jwScrollLock(true);   /* 팝업 뒤로 페이지가 밀리지 않게 */
     go(index);
     window.setTimeout(function () {
       box.focus({ preventScroll: true });
@@ -162,6 +165,7 @@ const POPUP_SLIDES = [
     isOpen = false;
     box.classList.remove('is-open');
     box.setAttribute('aria-hidden', 'true');
+    if (window.jwScrollLock) window.jwScrollLock(false);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 

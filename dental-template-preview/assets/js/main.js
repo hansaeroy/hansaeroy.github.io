@@ -1,8 +1,38 @@
 /* 정원치과 템플릿 — 공통 동작 (assets/js/main.js)
-   모션은 assets/motion.js 에서 따로 관리합니다. */
+   모션은 assets/motion.js, 병원 공통 값은 assets/js/clinic-config.js 에서 관리합니다. */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rootEl = document.documentElement;
+
+  /* Lenis(부드러운 스크롤)가 준비됐으면 그 손맛으로, 아니면 브라우저 스크롤로 이동 */
+  var jwScroll = function (y) {
+    if (window.jwScrollTo) window.jwScrollTo(y);
+    else window.scrollTo({ top: y, behavior: 'auto' });
+  };
+
+  /* ---------- 첫 화면 정리 ----------
+     scroll = 0 에서는 사진·메시지·예약 CTA만 보입니다.
+     우측 플로팅 버튼(ui.floatAt) → 하단 빠른 상담 바(ui.askAt) 순서로 나타납니다.
+     숫자는 assets/motion.js 의 MOTION_CONFIG.ui 에서 바꿉니다. */
+  if (rootEl.classList.contains('has-ui')) {
+    var ui = (window.MOTION_CONFIG && window.MOTION_CONFIG.ui) || {};
+    var floatAt = typeof ui.floatAt === 'number' ? ui.floatAt : 0.45;
+    var askAt = typeof ui.askAt === 'number' ? ui.askAt : 1.0;
+    var uiTick = function () {
+      var y = window.pageYOffset || window.scrollY || 0;
+      var h = window.innerHeight || 800;
+      rootEl.classList.toggle('is-past-top', y > h * floatAt);
+      rootEl.classList.toggle('is-past-hero', y > h * askAt);
+    };
+    var uiRaf = null;
+    window.addEventListener('scroll', function () {
+      if (uiRaf) return;
+      uiRaf = requestAnimationFrame(function () { uiRaf = null; uiTick(); });
+    }, { passive: true });
+    window.addEventListener('resize', uiTick);
+    uiTick();
+  }
 
   /* ---------- 헤더 그림자 ---------- */
   var hd = document.querySelector('.hd');
@@ -39,9 +69,12 @@
     });
   }
 
-  /* ---------- 오늘 진료 (요일·시간은 data-hours에서) ---------- */
-  var todayEl = document.getElementById('todayline');
-  if (todayEl && todayEl.dataset.hours) {
+  /* ---------- 오늘 진료 (요일·시간은 data-hours에서) ----------
+     병원 공통 설정(clinic-config.js)이 요일표를 다시 그린 뒤에도 한 번 더 부를 수 있게
+     함수로 두고 window.jwToday 로 열어 둡니다. */
+  function applyToday() {
+    var todayEl = document.getElementById('todayline');
+    if (!todayEl || !todayEl.dataset.hours) return;
     var NAMES = ['일', '월', '화', '수', '목', '금', '토'];
     var table = {};
     todayEl.dataset.hours.split('|').forEach(function (pair) {
@@ -71,10 +104,12 @@
     }
     if (slot) slot.innerHTML = line;
 
-    Array.prototype.forEach.call(document.querySelectorAll('.hours tr[data-day]'), function (tr) {
-      if (tr.getAttribute('data-day') === String(now.getDay())) tr.classList.add('is-today');
+    Array.prototype.forEach.call(document.querySelectorAll('.tu-hours tr[data-day], .hours tr[data-day]'), function (tr) {
+      tr.classList.toggle('is-today', tr.getAttribute('data-day') === String(now.getDay()));
     });
   }
+  applyToday();
+  window.jwToday = applyToday;
 
   /* ---------- 진료 분야 탭 (해시 #check #cavity …) ---------- */
   var tablist = document.querySelector('[role="tablist"]');
@@ -115,7 +150,7 @@
         var panel = document.getElementById(tab.getAttribute('aria-controls'));
         if (panel) {
           var y = panel.getBoundingClientRect().top + window.pageYOffset - 110;
-          window.scrollTo({ top: y, behavior: 'auto' });
+          jwScroll(y);
         }
       }
     };
@@ -127,7 +162,7 @@
       var el = id && document.getElementById(id);
       if (!el) return;
       var y = el.getBoundingClientRect().top + window.pageYOffset - 96;
-      window.scrollTo({ top: y, behavior: 'auto' });
+      jwScroll(y);
     };
     window.addEventListener('hashchange', jump);
   }
