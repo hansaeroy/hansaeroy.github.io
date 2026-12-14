@@ -1134,7 +1134,8 @@ def page_about(doc: Doc, m: dict) -> None:
     doc.sub("촬영과 설명, 다음 계획을 적어 드리는 것까지가 첫 방문입니다. 그 자리에서 치료를 시작하지 않으셔도 됩니다.",
             f"{m['process']}")
     doc.sub("전화가 가장 빠릅니다. 온라인 신청은 다음 진료일 안내까지 문자로 회신드립니다.",
-            f"전화 {m['phone']}로 문의하시면 가장 빠릅니다. 신청서를 남겨 주시면 다음 진료일 안내까지 문자로 회신드립니다.")
+            f'<span style="white-space:nowrap">전화 {m["phone"]}</span>로 문의하시면 가장 빠릅니다. '
+            "신청서를 남겨 주시면 다음 진료일 안내까지 문자로 회신드립니다.")
     doc.resub(r'<a class="btn btn--wide" href="contact.html#booking">.*?</a>',
               lambda _m: f'<a class="btn btn--wide" href="contact.html#booking">{m["cta_long"]} <span class="btn__a" aria-hidden="true">→</span></a>')
     # 연혁 — 확인되지 않은 개원 연도를 쓰지 않는다
@@ -1214,7 +1215,8 @@ def page_contact(doc: Doc, m: dict) -> None:
     lead = f"주소는 {m['address']}입니다."
     if m["parking_note"]:
         lead += f" {m['parking_note']}."
-    lead += f" 급한 통증은 전화({m['phone']})가 더 빠르고, 그 외에는 아래 신청서를 남겨 주시면 다음 진료일 안내까지 문자로 회신드립니다."
+    lead += (f' 급한 통증은 <span style="white-space:nowrap">전화({m["phone"]})</span>가 더 빠르고, '
+             f'그 외에는 아래 신청서를 남겨 주시면 다음 진료일 안내까지 문자로 회신드립니다.')
     doc.sub("하남풍산역 2번 출구에서 도보 6분, 건물 2층입니다. 급한 통증은 전화가 더 빠르고, 그 외에는 아래 신청서를 남겨 주시면 다음 진료일 안내까지 문자로 회신드립니다.",
             lead)
     doc.sub('<div class="rows__a"><b>방문</b>경기 하남시 풍산중앙로 00, 2층 · 하남풍산역 2번 출구 도보 6분</div>',
