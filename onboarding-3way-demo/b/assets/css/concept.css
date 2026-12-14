@@ -1,0 +1,65 @@
+/* ============================================================
+   concept.css — B안 · 딥 트러스트
+   템플릿 원본(style.css · tu.css)은 그대로 두고 이 파일만 덧씌웁니다.
+   1) 색 토큰  2) 공통 보정  3) 딥 트러스트 컨셉의 타이포·밴드 손질
+   ============================================================ */
+
+/* 1. 색 토큰 ------------------------------------------------- */
+:root{
+  --paper:#FFFFFF;          /* 바탕 */
+  --paper-2:#F4F7FA;       /* 섹션 바탕 */
+  --paper-3:#E8EDF3;       /* 카드·표 머리 */
+  --ink:#12283F;              /* 제목 */
+  --ink-2:#1B3A5C;
+  --body:#55606C;            /* 본문 */
+  --muted:#66727E;
+  --faint:#93A0AC;
+  --line:#E2E9F0;
+  --line-2:#CFD9E3;
+  --accent:#1B3A5C;        /* 포인트 1색 */
+  --accent-2:#8FA9C4;     /* 다크 섹션 라벨 */
+  --accent-deep:#12283F;
+  --accent-soft:#E7EDF4;
+}
+
+/* 2. 공통 보정 — 바탕색이 바뀌면 흰색을 전제한 곳을 같이 맞춥니다 */
+body{background:var(--paper)}
+.hd{background:rgba(255,255,255,.95)}
+.hd.is-scrolled{background:rgba(255,255,255,.98)}
+.tu-hero__media,.svc__fig,.story__fig{background:#E8EDF3}
+.tu-hero__veil{background:linear-gradient(to top,#FFFFFF 0%,#FFFFFF 28%,rgba(255,255,255,.92) 54%,rgba(255,255,255,.55) 78%,rgba(255,255,255,0) 100%)}
+.tu-band{background:#0E2036}
+.tu-band__img{opacity:.62;filter:saturate(.72) contrast(1.02);}
+.tu-band::after{background:linear-gradient(to top,rgba(14,32,54,.94) 0%,rgba(18,40,63,.6) 46%,rgba(27,58,92,.52) 100%)}
+.ft{background:var(--paper)}
+::selection{background:var(--accent)}
+
+/* 3. B안 — 딥 트러스트: 굵은 제목, 진한 상단 띠, 네이비 밴드 -------------- */
+h1,h2,h3{font-weight:700;letter-spacing:-.05em}
+h1{font-size:clamp(36px,5vw,76px);line-height:1.2}
+h2{font-size:clamp(27px,3.2vw,46px)}
+.brand__word{font-weight:700;letter-spacing:-.05em}
+.tu-kicker,.tu-band__kicker{font-weight:700;letter-spacing:.3em;text-indent:.3em}
+.tu-hero__line{font-weight:700;font-size:clamp(14px,1.16vw,17px);letter-spacing:-.01em}
+.tu-hero__meta{color:var(--muted);font-weight:600;letter-spacing:.3em}
+.tu-hero__veil{height:72%}
+.tu-phil__h{font-weight:700}
+.tu-big{font-weight:700;letter-spacing:-.025em;font-size:clamp(38px,8vw,152px)}
+.tu-band{height:clamp(500px,90svh,860px)}
+.tu-band__word{font-weight:700;letter-spacing:-.03em}
+.tu-band__sub{color:rgba(255,255,255,.9)}
+.topstrip{background:#12283F;border-bottom:0;color:rgba(255,255,255,.66)}
+.topstrip b,.topstrip__right a{color:#fff}
+.topstrip .dot{background:#9EC3E8;box-shadow:0 0 0 3px rgba(158,195,232,.18)}
+.hd{border-bottom:1px solid rgba(27,58,92,.18)}
+.tu-serv,.tu-stories,.tu-faq,.tu-visit{border-top:1px solid var(--line-2)}
+.pill,.hd__btn,.ask__send,.ask__form input,.ask__form select,.float__b{border-radius:2px}
+.hd__btn{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.hd__btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.tu-hero__cta .pill{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.ask{background:linear-gradient(90deg,#E7EEF5 0%,#F5F8FB 44%,#E3EBF3 100%);
+  border-top:1px solid rgba(27,58,92,.18)}
+.tu-today{background:#E7EDF4;color:#12283F;font-weight:600}
+.svc__name{font-weight:700;color:var(--ink)}
+.story__h{font-weight:700}
+.story__kicker,.story__more{font-weight:600}

@@ -1,0 +1,1863 @@
+#!/usr/bin/env python3
+"""온보딩 v2 제출 JSON → 정원치과 5페이지 시안 생성기.
+
+    python3 generate_from_onboarding.py \
+        [--brief last-brief.json] [--template ../dental-template-preview] \
+        [--out site-out] [--enrich enrich.json] [--report generation-report.json]
+
+설계 원칙
+1) 템플릿 원본(work/dental-template-preview)은 읽기만 한다. 복사본을 out/ 에 만들어 고친다.
+2) 온보딩이 실제로 받은 값만 화면 문구로 쓴다. 받지 않은 항목(의료진 개별 약력·연혁·장비·
+   비급여 금액)은 템플릿 예시를 그대로 두고 푸터 고지에 "확인 전 예시"로 밝힌다.
+3) 폼에 없는 항목(영문 상호·대표자)은 6단계 자유서술(final_note)에서 파싱하고,
+   없으면 enrich.json 으로 보완한다. 둘 다 없으면 빈 값으로 두고 리포트에 남긴다.
+4) 치환은 "이 문자열이 없으면 실패"로 처리해, 템플릿이 바뀌면 조용히 건너뛰지 않게 한다.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+PAGES = ["index.html", "about.html", "treatments.html", "doctors.html", "contact.html"]
+SKIP_DIRS = {"screenshots", "__pycache__", ".git"}
+SKIP_SUFFIX = {".py"}
+SKIP_FILES = {"report-live.json", "report-local6.json", "report-v5-live.json",
+              "report-v6-live.json", "report-v7-live.json", "report-v7-local.json"}
+
+DAY_KO = {0: "일", 1: "월", 2: "화", 3: "수", 4: "목", 5: "금", 6: "토"}
+DAY_LABEL = {0: "일요일", 1: "월요일", 2: "화요일", 3: "수요일", 4: "목요일", 5: "금요일", 6: "토요일"}
+DAY_CHARS = "일월화수목금토"
+
+TEMPLATE_ACCENT = "#0F6B56"
+TEMPLATE_ACCENT_2 = "#8FBFAF"
+TEMPLATE_ACCENT_DEEP = "#0A4C3D"
+TEMPLATE_ACCENT_SOFT = "#EAF3EF"
+
+# ────────────────────────── 3안(컨셉) 정의 ──────────────────────────
+# 같은 온보딩 답변으로 서로 다른 결정을 하는 세 가지 디자인.
+#   · 색   → tokens (concept.css 의 :root 토큰으로 덮어씀)
+#   · 글자 → css 안의 타이포 규칙
+#   · 움직임 → motion (assets/motion.js 의 MOTION_CONFIG 숫자)
+# 템플릿 원본 파일은 건드리지 않고, 복사본 위에 concept.css 한 장만 더 얹는다.
+
+CONCEPT_CSS_TOKENS = """/* ============================================================
+   concept.css — @NAME@
+   템플릿 원본(style.css · tu.css)은 그대로 두고 이 파일만 덧씌웁니다.
+   1) 색 토큰  2) 공통 보정  3) @LABEL@ 컨셉의 타이포·밴드 손질
+   ============================================================ */
+
+/* 1. 색 토큰 ------------------------------------------------- */
+:root{
+  --paper:@PAPER@;          /* 바탕 */
+  --paper-2:@PAPER2@;       /* 섹션 바탕 */
+  --paper-3:@PAPER3@;       /* 카드·표 머리 */
+  --ink:@INK@;              /* 제목 */
+  --ink-2:@INK2@;
+  --body:@BODY@;            /* 본문 */
+  --muted:@MUTED@;
+  --faint:@FAINT@;
+  --line:@LINE@;
+  --line-2:@LINE2@;
+  --accent:@ACCENT@;        /* 포인트 1색 */
+  --accent-2:@ACCENT2@;     /* 다크 섹션 라벨 */
+  --accent-deep:@DEEP@;
+  --accent-soft:@SOFT@;
+}
+
+/* 2. 공통 보정 — 바탕색이 바뀌면 흰색을 전제한 곳을 같이 맞춥니다 */
+body{background:var(--paper)}
+.hd{background:@HEADBG@}
+.hd.is-scrolled{background:@HEADBG2@}
+.tu-hero__media,.svc__fig,.story__fig{background:@MEDIABG@}
+.tu-hero__veil{background:@VEIL@}
+.tu-band{background:@BANDBG@}
+.tu-band__img{opacity:@BANDIMGOP@;@BANDIMGFILTER@}
+.tu-band::after{background:@BANDOVERLAY@}
+.ft{background:var(--paper)}
+::selection{background:var(--accent)}
+"""
+
+CONCEPT_CSS_A = """
+/* 3. A안 — 미니멀 화이트: 여백을 늘리고, 굵기를 낮추고, 선을 얇게 ---- */
+h1,h2,h3{font-weight:400;letter-spacing:-.055em}
+h1{font-size:clamp(32px,4.4vw,62px);line-height:1.28}
+h2{font-size:clamp(25px,2.9vw,38px)}
+h3{font-weight:600}
+.tu-kicker{font-weight:500;letter-spacing:.34em;text-indent:.34em}
+.tu-sec,.tu-serv,.tu-stories,.tu-faq,.tu-visit{padding-top:calc(clamp(72px,9vw,132px) * 1.18)}
+.tu-serv{padding-bottom:calc(clamp(48px,6vw,80px) * 1.2)}
+.tu-phil__in{max-width:540px}
+.tu-sec__lead{max-width:34em}
+.tu-hero__line{font-weight:400;letter-spacing:.02em}
+.tu-hero__meta{letter-spacing:.32em;color:var(--muted)}
+.tu-hero__veil{height:68%}
+.tu-phil__h{font-weight:400}
+.tu-big{font-weight:200;font-size:clamp(26px,4.6vw,92px);letter-spacing:.10em}
+.tu-band{height:auto;min-height:clamp(360px,58svh,540px);display:grid;place-items:center;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(64px,8vw,110px) 0}
+.tu-band__in{color:var(--ink)}
+.tu-band__kicker{color:var(--accent);font-weight:500}
+.tu-band__word{color:var(--ink);font-weight:200;letter-spacing:.03em;font-size:clamp(32px,6.6vw,120px)}
+.tu-band__sub{color:var(--body)}
+.tu-band__meta{color:var(--muted)}
+.tu-serv__head,.tu-stories__head{text-align:left}
+.tu-sec__lead{text-align:left;margin-left:0;margin-right:0}
+.pill,.hd__btn,.ask__send,.ask__form input,.ask__form select{border-radius:0}
+.hd__btn{height:36px;padding:0 18px;border-color:var(--line-2);color:var(--ink)}
+.hd__btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill{height:46px;padding:0 24px;border-color:var(--line-2);color:var(--ink)}
+.pill:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.tu-hero__cta .pill{background:var(--ink);border-color:var(--ink);color:#fff}
+.tu-hero__cta .pill:hover{background:var(--accent);border-color:var(--accent)}
+.float__b{background:var(--paper);color:var(--accent);border:1px solid var(--line-2);box-shadow:none}
+.float__b:hover{background:var(--accent-soft);color:var(--accent-deep)}
+.tu-today{background:transparent;border:1px solid var(--line-2);color:var(--accent)}
+.story{border-top:1px solid var(--line)}
+.tu-serv__bar i{width:20%}
+"""
+
+CONCEPT_CSS_B = """
+/* 3. B안 — 딥 트러스트: 굵은 제목, 진한 상단 띠, 네이비 밴드 -------------- */
+h1,h2,h3{font-weight:700;letter-spacing:-.05em}
+h1{font-size:clamp(36px,5vw,76px);line-height:1.2}
+h2{font-size:clamp(27px,3.2vw,46px)}
+.brand__word{font-weight:700;letter-spacing:-.05em}
+.tu-kicker,.tu-band__kicker{font-weight:700;letter-spacing:.3em;text-indent:.3em}
+.tu-hero__line{font-weight:700;font-size:clamp(14px,1.16vw,17px);letter-spacing:-.01em}
+.tu-hero__meta{color:var(--muted);font-weight:600;letter-spacing:.3em}
+.tu-hero__veil{height:72%}
+.tu-phil__h{font-weight:700}
+.tu-big{font-weight:700;letter-spacing:-.025em;font-size:clamp(38px,8vw,152px)}
+.tu-band{height:clamp(500px,90svh,860px)}
+.tu-band__word{font-weight:700;letter-spacing:-.03em}
+.tu-band__sub{color:rgba(255,255,255,.9)}
+.topstrip{background:#12283F;border-bottom:0;color:rgba(255,255,255,.66)}
+.topstrip b,.topstrip__right a{color:#fff}
+.topstrip .dot{background:#9EC3E8;box-shadow:0 0 0 3px rgba(158,195,232,.18)}
+.hd{border-bottom:1px solid rgba(27,58,92,.18)}
+.tu-serv,.tu-stories,.tu-faq,.tu-visit{border-top:1px solid var(--line-2)}
+.pill,.hd__btn,.ask__send,.ask__form input,.ask__form select,.float__b{border-radius:2px}
+.hd__btn{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.hd__btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.tu-hero__cta .pill{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.ask{background:linear-gradient(90deg,#E7EEF5 0%,#F5F8FB 44%,#E3EBF3 100%);
+  border-top:1px solid rgba(27,58,92,.18)}
+.tu-today{background:#E7EDF4;color:#12283F;font-weight:600}
+.svc__name{font-weight:700;color:var(--ink)}
+.story__h{font-weight:700}
+.story__kicker,.story__more{font-weight:600}
+"""
+
+CONCEPT_CSS_C = """
+/* 3. C안 — 웜 에디토리얼: 세리프 제목, 아이보리 바탕, 부드러운 사진 톤 ---- */
+:root{--f-display:"Noto Serif KR","Nanum Myeongjo",Batang,"바탕",Georgia,serif}
+h1,h2,h3,.tu-big,.tu-band__word,.tu-hero__word,.brand__word{font-family:var(--f-display)}
+h1,h2{font-weight:500;letter-spacing:-.03em}
+h1{font-size:clamp(33px,4.6vw,66px);line-height:1.26}
+h2{font-size:clamp(26px,3.05vw,42px)}
+h3{font-weight:500;letter-spacing:-.02em}
+.tu-kicker,.tu-band__kicker{font-weight:500;letter-spacing:.28em;text-indent:.28em}
+.tu-hero__line{font-weight:500;letter-spacing:0}
+.tu-phil__h{font-weight:500}
+.tu-big{text-transform:none;font-weight:400;letter-spacing:.005em;font-size:clamp(34px,7vw,132px)}
+.tu-band__word{text-transform:none;font-weight:400;letter-spacing:.005em;font-size:clamp(42px,9.4vw,168px)}
+.tu-hero__word{text-transform:none;font-weight:400;letter-spacing:.02em}
+.tu-phil__fig img,.svc__fig,.story__fig{border-radius:2px}
+.svc__name{font-family:var(--f-display);font-weight:500;color:var(--ink)}
+.story__h{font-family:var(--f-display);font-weight:500}
+.story__fig img{filter:sepia(.06) saturate(1.02)}
+.ask{background:linear-gradient(90deg,#F3EAE0 0%,#FAF6F0 44%,#F0E6DA 100%);
+  border-top:1px solid rgba(138,86,56,.16)}
+.tu-today{background:#F4E9DE;color:#6B3F28}
+.tu-hero__meta{color:var(--muted);letter-spacing:.3em}
+.pill{letter-spacing:.02em}
+.hd__btn{font-weight:500}
+"""
+
+
+CONCEPTS: list[dict] = [
+    {
+        "key": "a",
+        "label": "미니멀 화이트",
+        "name": "A안 · 미니멀 화이트",
+        "tagline": "여백과 헤어라인만 남긴 단정한 화이트",
+        "summary": [
+            "화이트 바탕 · 슬레이트 포인트 #2C3E50 한 색",
+            "제목 굵기를 낮추고 자간을 넓힌 조용한 타이포",
+            "사진 밴드를 밝게 눕히고, 구획선·버튼을 각지게",
+            "모션은 짧게, 이동 거리도 작게 (정적·차분)",
+        ],
+        "fit": "과장 없이 조용한 인상을 원하는 병원. 사진보다 여백이 살아야 하는 로고·텍스트 자산이 적은 경우.",
+        "tradeoff": "화이트·무채색 계열이라 색으로 기억되는 힘은 약합니다. 경쟁 병원과 비슷해 보일 위험이 가장 큽니다.",
+        "tokens": {
+            "accent": "#2C3E50", "accent2": "#93A3B1", "deep": "#1B2833", "soft": "#EFF2F5",
+            "paper": "#FFFFFF", "paper2": "#F8F9FA", "paper3": "#EDF0F3",
+            "ink": "#171C21", "ink2": "#232A31", "body": "#5A646C",
+            "muted": "#6C767E", "faint": "#99A2AA", "line": "#E5E9EC", "line2": "#D4DADF",
+            "headbg": "rgba(255,255,255,.94)", "headbg2": "rgba(255,255,255,.97)",
+            "mediabg": "#EEF1F3",
+            "veil": ("linear-gradient(to top,#FFFFFF 0%,#FFFFFF 32%,rgba(255,255,255,.94) 58%,"
+                     "rgba(255,255,255,.62) 80%,rgba(255,255,255,0) 100%)"),
+            "bandbg": "#F8F9FA", "bandimgop": ".16", "bandimgfilter": "filter:grayscale(1) contrast(.92);",
+            "bandoverlay": ("linear-gradient(to top,rgba(248,249,250,.94) 0%,rgba(248,249,250,.82) 46%,"
+                            "rgba(255,255,255,.68) 100%)"),
+        },
+        "hero_word": {"vw": 4.2, "max": 76},
+        "motion": {"staggerMs": 60, "revealDistance": 12, "revealDuration": 1100, "lerp": 0.07,
+                   "pinSpan": 1.12, "scrub": 0.9, "photoRise": 3, "bandBg": 4, "bandText": 5, "figure": 4},
+        "css": CONCEPT_CSS_A,
+    },
+    {
+        "key": "b",
+        "label": "딥 트러스트",
+        "name": "B안 · 딥 트러스트",
+        "tagline": "딥 네이비와 굵은 제목으로 세우는 신뢰",
+        "summary": [
+            "딥 네이비 포인트 #1B3A5C · 진한 상단 띠",
+            "굵은 제목과 큰 대비 — 임플란트·수술처럼 무게 있는 진료에 어울림",
+            "사진 밴드를 네이비로 눌러 흰 영문을 세움",
+            "버튼은 채운 네이비, 모서리는 각지게",
+        ],
+        "fit": "전문성·신뢰를 먼저 보여야 하는 병원. 임플란트·교정처럼 결정에 시간이 걸리는 고가 진료가 주력인 경우.",
+        "tradeoff": "색이 무거워 밝고 가벼운 인상을 원하는 병원에는 부담이 될 수 있습니다. 여성·아동 비중이 높으면 A·C가 낫습니다.",
+        "tokens": {
+            "accent": "#1B3A5C", "accent2": "#8FA9C4", "deep": "#12283F", "soft": "#E7EDF4",
+            "paper": "#FFFFFF", "paper2": "#F4F7FA", "paper3": "#E8EDF3",
+            "ink": "#12283F", "ink2": "#1B3A5C", "body": "#55606C",
+            "muted": "#66727E", "faint": "#93A0AC", "line": "#E2E9F0", "line2": "#CFD9E3",
+            "headbg": "rgba(255,255,255,.95)", "headbg2": "rgba(255,255,255,.98)",
+            "mediabg": "#E8EDF3",
+            "veil": ("linear-gradient(to top,#FFFFFF 0%,#FFFFFF 28%,rgba(255,255,255,.92) 54%,"
+                     "rgba(255,255,255,.55) 78%,rgba(255,255,255,0) 100%)"),
+            "bandbg": "#0E2036", "bandimgop": ".62", "bandimgfilter": "filter:saturate(.72) contrast(1.02);",
+            "bandoverlay": ("linear-gradient(to top,rgba(14,32,54,.94) 0%,rgba(18,40,63,.6) 46%,"
+                            "rgba(27,58,92,.52) 100%)"),
+        },
+        "hero_word": {"vw": 7.2, "max": 150},
+        "motion": {"staggerMs": 80, "revealDistance": 30, "revealDuration": 880, "lerp": 0.085,
+                   "pinSpan": 1.0, "scrub": 0.6, "photoRise": 5, "bandBg": 10, "bandText": 12, "figure": 8},
+        "css": CONCEPT_CSS_B,
+    },
+    {
+        "key": "c",
+        "label": "웜 에디토리얼",
+        "name": "C안 · 웜 에디토리얼",
+        "tagline": "아이보리 바탕과 세리프 제목의 따뜻한 잡지 같은 결",
+        "summary": [
+            "아이보리 바탕 #FAF7F2 · 테라코타 포인트 #8A5638",
+            "제목을 세리프로 — 잡지 지면 같은 결",
+            "사진 밴드를 웜 브라운으로 눕히고 영문은 소문자체로",
+            "패럴렉스·리빌을 길고 부드럽게 (천천히 따라오는 손맛)",
+        ],
+        "fit": "상담·예방·가족 진료처럼 편안한 인상이 중요한 병원. 사진과 글이 많은 사이트에서 강합니다.",
+        "tradeoff": "세리프 제목은 작은 화면에서 획이 가늘어 보일 수 있고, 급성 통증·수술 중심 병원에는 인상이 무를 수 있습니다.",
+        "tokens": {
+            "accent": "#8A5638", "accent2": "#C9A17F", "deep": "#6B3F28", "soft": "#F4E9DE",
+            "paper": "#FAF7F2", "paper2": "#F3ECE2", "paper3": "#EFE5D8",
+            "ink": "#2B211B", "ink2": "#3A2D25", "body": "#5C4F45",
+            "muted": "#77695C", "faint": "#A2968A", "line": "#E8DECD", "line2": "#D9C9B5",
+            "headbg": "rgba(250,247,242,.94)", "headbg2": "rgba(250,247,242,.97)",
+            "mediabg": "#F1E7DC",
+            "veil": ("linear-gradient(to top,#FAF7F2 0%,#FAF7F2 30%,rgba(250,247,242,.93) 56%,"
+                     "rgba(250,247,242,.6) 79%,rgba(250,247,242,0) 100%)"),
+            "bandbg": "#2A1E17", "bandimgop": ".58", "bandimgfilter": "filter:sepia(.2) saturate(.85);",
+            "bandoverlay": ("linear-gradient(to top,rgba(42,30,23,.9) 0%,rgba(42,30,23,.44) 46%,"
+                            "rgba(58,42,30,.5) 100%)"),
+        },
+        "hero_word": {"vw": 5.6, "max": 104},
+        "webfont": ("https://fonts.googleapis.com/css2?"
+                    "family=Noto+Serif+KR:wght@400;500;600;700&display=swap"),
+        "motion": {"staggerMs": 110, "revealDistance": 22, "revealDuration": 1200, "lerp": 0.072,
+                   "pinSpan": 1.1, "scrub": 0.92, "photoRise": 4, "bandBg": 12, "bandText": 14, "figure": 11},
+        "css": CONCEPT_CSS_C,
+    },
+]
+
+
+def concept_css(concept: dict) -> str:
+    """concept.css 한 장 = 색 토큰 + 공통 보정 + 컨셉별 손질."""
+    t = concept["tokens"]
+    body = CONCEPT_CSS_TOKENS
+    for token, key in (
+        ("@NAME@", "name"), ("@LABEL@", "label"),
+        ("@PAPER@", "paper"), ("@PAPER2@", "paper2"), ("@PAPER3@", "paper3"),
+        ("@INK2@", "ink2"), ("@INK@", "ink"), ("@BODY@", "body"),
+        ("@MUTED@", "muted"), ("@FAINT@", "faint"),
+        ("@LINE2@", "line2"), ("@LINE@", "line"),
+        ("@ACCENT2@", "accent2"), ("@ACCENT@", "accent"), ("@DEEP@", "deep"), ("@SOFT@", "soft"),
+        ("@HEADBG2@", "headbg2"), ("@HEADBG@", "headbg"), ("@MEDIABG@", "mediabg"),
+        ("@VEIL@", "veil"), ("@BANDBG@", "bandbg"),
+        ("@BANDIMGOP@", "bandimgop"), ("@BANDIMGFILTER@", "bandimgfilter"),
+        ("@BANDOVERLAY@", "bandoverlay"),
+    ):
+        body = body.replace(token, concept[key] if key in concept else t[key])
+    return body + concept["css"]
+
+CTA_MAP = {
+    "예약": ("예약하기", "예약 신청서 작성"),
+    "전화 문의": ("전화하기", "전화로 예약"),
+    "상담 신청": ("상담 신청", "상담 신청서 작성"),
+    "카카오톡·채팅 문의": ("카톡 상담", "카카오톡으로 문의"),
+    "견적 요청": ("상담 신청", "상담 신청서 작성"),
+    "방문": ("오시는 길", "오시는 길 보기"),
+}
+
+warnings: list[str] = []
+
+
+def warn(msg: str) -> None:
+    warnings.append(msg)
+    print("  ! " + msg, file=sys.stderr)
+
+
+# ────────────────────────── JSON helpers ──────────────────────────
+def dig(data, *path, default=""):
+    cur = data
+    for key in path:
+        if isinstance(cur, dict) and key in cur:
+            cur = cur[key]
+        else:
+            return default
+    return cur if cur is not None else default
+
+
+def clean(text) -> str:
+    return re.sub(r"\s+", " ", str(text or "")).strip()
+
+
+# ────────────────────────── 모델 만들기 ──────────────────────────
+def parse_owner_name(note: str) -> str:
+    m = re.search(r"대표원장(?:은|는)?\s*([가-힣]{2,4})\s*(?:원장|입니다|$)", note or "")
+    return m.group(1) if m else ""
+
+
+def parse_name_en(note: str) -> str:
+    m = re.search(r"영문\s*(?:표기|상호|명칭)(?:는|은)?\s*([A-Za-z][A-Za-z0-9 .&'\-]{2,40}?)\s*(?:로|으로|입니다|\.|,|$)", note or "")
+    return clean(m.group(1)) if m else ""
+
+
+def short_brand(name: str) -> str:
+    for tail in ("의원", "병원", "치과"):
+        if name.endswith(tail) and len(name) > len(tail) + 1:
+            return name[: -len(tail)]
+    return name
+
+
+def dept_of(industry: str, name: str) -> str:
+    first = re.split(r"[—–\-,/·(]", industry)[0].strip()
+    if first and len(first) <= 10:
+        return first
+    if name.endswith("의원"):
+        return "의원"
+    return "치과의원"
+
+
+def parse_hours(text: str) -> dict:
+    """'평일 09:30–19:00 / 토 09:30–13:00 / 점심 13:00–14:00 / 일·공휴일 휴진' → 구조화."""
+    week = {d: {"open": None, "close": None} for d in range(7)}
+    lunch = ""
+    closed_tokens: list[str] = []
+    closed_days: set[int] = set()
+    rng = r"(\d{1,2}:\d{2})\s*[–—\-~]\s*(\d{1,2}:\d{2})"
+    for raw in re.split(r"[/|\n]+", text or ""):
+        seg = clean(raw)
+        if not seg:
+            continue
+        if "점심" in seg:
+            m = re.search(rng, seg)
+            if m:
+                lunch = f"{m.group(1)}–{m.group(2)}"
+            continue
+        if re.search(r"휴진|휴무|쉼", seg):
+            label = re.sub(r"(휴진|휴무|쉼|입니다|\.|$)", "", seg).strip(" ·,")
+            if label:
+                closed_tokens.append(label)
+            for ch in seg:
+                if ch in DAY_CHARS:
+                    closed_days.add(DAY_CHARS.index(ch))
+            continue
+        m = re.search(rng, seg)
+        if not m:
+            continue
+        span = (m.group(1), m.group(2))
+        prefix = seg[: m.start()].strip(" ·,")
+        days: list[int] = []
+        if re.search(r"평일|주중|월\s*[~\-–]\s*금|월-금", prefix):
+            days = [1, 2, 3, 4, 5]
+        else:
+            days = [DAY_CHARS.index(ch) for ch in prefix if ch in DAY_CHARS]
+            if not days:
+                days = [1, 2, 3, 4, 5]
+        for d in days:
+            week[d] = {"open": span[0], "close": span[1]}
+    for d in closed_days:
+        week[d] = {"open": None, "close": None}
+    closed_label = "·".join(dict.fromkeys(closed_tokens)) or ""
+    if closed_days and not closed_label:
+        closed_label = "·".join(DAY_KO[d] for d in sorted(closed_days))
+    missing = [d for d in range(7) if week[d]["open"] is None and d not in closed_days]
+    return {
+        "week": week,
+        "lunch": lunch,
+        "closed": closed_label,
+        "closed_days": sorted(closed_days),
+        "missing_days": missing,
+    }
+
+
+def _range_of(week: dict, days: list[int]) -> str:
+    """같은 시간끼리 묶어 '평일 09:30–19:00' / '화·목 09:30–21:00' 문자열을 만든다.
+    clinic-config.js 의 rangeOf() 와 같은 규칙이다."""
+    first = None
+    keep: list[str] = []
+    for d in days:
+        w = week[d]
+        if not w["open"]:
+            continue
+        if first is None:
+            first = w
+        if w["open"] != first["open"] or w["close"] != first["close"]:
+            continue
+        keep.append(DAY_KO[d])
+    if not keep or first is None:
+        return ""
+    label = "평일" if len(keep) == 5 else "·".join(keep)
+    return f"{label} {first['open']}–{first['close']}"
+
+
+def hours_strings(hours: dict) -> dict:
+    week = hours["week"]
+    wd = [1, 2, 3, 4, 5]
+    night_days = [d for d in wd if week[d]["open"] and int(week[d]["close"].split(":")[0]) >= 20]
+    day_days = [d for d in wd if week[d]["open"] and int(week[d]["close"].split(":")[0]) < 20]
+    night = _range_of(week, night_days)
+    weekday = _range_of(week, day_days) or _range_of(week, wd)
+    sat = _range_of(week, [6])
+    weekday_short = "·".join(DAY_KO[d] for d in day_days)
+    night_short = "·".join(DAY_KO[d] for d in night_days)
+    weekday_night = " · ".join(x for x in (weekday, night) if x)
+    cta = (weekday_night + "<br>" + " · ".join(x for x in (sat, (hours["closed"] + " 휴진") if hours["closed"] else "") if x)) if weekday_night else ""
+    today = "|".join(
+        f"{DAY_KO[d]}:{(week[d]['open'] + '–' + week[d]['close']) if week[d]['open'] else '휴진'}"
+        for d in [0, 1, 2, 3, 4, 5, 6]
+    )
+    return {
+        "weekday": weekday,
+        "night": night,
+        "sat": sat,
+        "weekday_short": weekday_short,
+        "night_short": night_short,
+        "sat_short": "토" if sat else "",
+        "ctaHtml": cta,
+        "shortHtml": "<br>".join(x for x in (weekday, night, sat) if x),
+        "todayAttr": today,
+    }
+
+
+# ────────────────────────── 색 ──────────────────────────
+def hex_to_rgb(value: str) -> tuple[int, int, int]:
+    value = value.lstrip("#")
+    return tuple(int(value[i: i + 2], 16) for i in (0, 2, 4))  # type: ignore[return-value]
+
+
+def rgb_to_hex(rgb) -> str:
+    return "#" + "".join(f"{max(0, min(255, round(c))):02X}" for c in rgb)
+
+
+def mix(rgb, target, amount: float):
+    return tuple(c + (t - c) * amount for c, t in zip(rgb, target))
+
+
+def palette_from(base_hex: str) -> dict:
+    rgb = hex_to_rgb(base_hex)
+    return {
+        "accent": rgb_to_hex(rgb),
+        "accent2": rgb_to_hex(mix(rgb, (255, 255, 255), 0.52)),
+        "deep": rgb_to_hex(mix(rgb, (0, 0, 0), 0.28)),
+        "soft": rgb_to_hex(mix(rgb, (255, 255, 255), 0.90)),
+    }
+
+
+def choose_palette(model_brief: dict, enrich: dict) -> tuple[dict, str]:
+    """5단계 시각 스타일 진단 + 분위기 → 포인트 컬러. 기본은 템플릿 #0F6B56."""
+    scores = {}
+    for answer in dig(model_brief, "design", "style_diagnosis", "answers", default=[]) or []:
+        if isinstance(answer, dict) and answer.get("score"):
+            scores[answer.get("key")] = answer["score"]
+    tones = [t for t in (dig(model_brief, "design", "tone", default=[]) or []) if isinstance(t, str)]
+    explicit = enrich.get("accent") or ""
+    for text in (dig(model_brief, "design", "brand_element_other", default=""),):
+        m = re.search(r"#[0-9A-Fa-f]{6}", text or "")
+        if m and not explicit:
+            explicit = m.group(0)
+
+    if explicit:
+        return palette_from(explicit), f"명시된 브랜드 컬러 {explicit}"
+    calm = scores.get("staticDynamic", 3) <= 2
+    minimal = scores.get("simpleElaborate", 3) <= 2
+    colorful = scores.get("monochromeColorful", 3) >= 4
+    serif = scores.get("fontModernEmotional", 3) >= 4
+    trust = any(t in tones for t in ("신뢰감 있는", "전문적인", "차분한"))
+    if serif or colorful:
+        return palette_from("#8A5638"), "감성·세리프/컬러 지향 → 웜 브라운"
+    if trust or calm or minimal:
+        return palette_from("#1B3A5C"), "신뢰감·정적·미니멀 조합 → 딥 네이비"
+    return palette_from(TEMPLATE_ACCENT), "기본 슬레이트 그린"
+
+
+def split_two_lines(text: str, limit: int = 22) -> str:
+    """긴 문장을 뜻이 끊기는 지점에서 두 줄로 나눈다(<br>)."""
+    text = clean(text)
+    if len(text) <= limit:
+        return text
+    cuts = [i for i, ch in enumerate(text) if ch == " " and 6 <= i <= len(text) - 6]
+    if not cuts:
+        return text
+    best = min(cuts, key=lambda i: abs(i - len(text) * 0.62))
+    left, right = text[:best].rstrip(" ,·"), text[best:].lstrip(" ,·")
+    return f"{left}<br>{right}"
+
+
+def set_meta(doc: "Doc", title: str, desc: str) -> None:
+    doc.resub(r"<title>.*?</title>", lambda _m: f"<title>{title}</title>")
+    doc.resub(r'<meta name="description" content=".*?">', lambda _m: f'<meta name="description" content="{desc}">')
+    doc.resub(r'<meta property="og:title" content=".*?">', lambda _m: f'<meta property="og:title" content="{title}">')
+    doc.resub(r'<meta property="og:description" content=".*?">', lambda _m: f'<meta property="og:description" content="{desc}">')
+
+
+def first_sentence(text: str) -> str:
+    text = clean(text)
+    m = re.match(r"(.+?[.!?。])\s", text + " ")
+    return m.group(1) if m else text
+
+
+def nearly_same(a: str, b: str, prefix: int = 15) -> bool:
+    na = re.sub(r"[\s,.:·\-–—]", "", a or "")
+    nb = re.sub(r"[\s,.:·\-–—]", "", b or "")
+    if not na or not nb:
+        return False
+    if na in nb or nb in na:
+        return True
+    n = 0
+    for x, y in zip(na, nb):
+        if x != y:
+            break
+        n += 1
+    return n >= prefix
+
+
+# ────────────────────────── 치환 도구 ──────────────────────────
+class Doc:
+    def __init__(self, path: Path, text: str):
+        self.path = path
+        self.text = text
+        self.count = 0
+
+    def sub(self, old: str, new: str, required: bool = True, count: int | None = None) -> "Doc":
+        if old not in self.text:
+            if required:
+                raise SystemExit(f"[치환 실패] {self.path.name}: 찾지 못한 문자열 → {old[:70]!r}")
+            return self
+        hits = self.text.count(old)
+        if count is not None and hits != count:
+            warn(f"{self.path.name}: '{old[:30]}…' {hits}회 (예상 {count}회)")
+        self.text = self.text.replace(old, new)
+        self.count += hits
+        return self
+
+    def resub(self, pattern: str, repl, required: bool = True) -> "Doc":
+        new, n = re.subn(pattern, repl, self.text, flags=re.S)
+        if not n:
+            if required:
+                raise SystemExit(f"[정규식 실패] {self.path.name}: {pattern[:60]}")
+            return self
+        self.text = new
+        self.count += n
+        return self
+
+    def save(self) -> None:
+        self.path.write_text(self.text, encoding="utf-8")
+
+
+def faq_html(items: list[tuple[str, str]], cls: str = "faq faq--center", first_open: bool = True) -> str:
+    rows = []
+    for i, (q, a) in enumerate(items):
+        open_attr = " open" if (first_open and i == 0) else ""
+        rows.append(
+            f'        <details{open_attr}>\n'
+            f"          <summary>{q}</summary>\n"
+            f'          <div class="ans"><p>{a}</p></div>\n'
+            f"        </details>"
+        )
+    return "\n".join(rows)
+
+
+def hours_rows(hours: dict) -> str:
+    out = []
+    for d in [1, 2, 3, 4, 5, 6, 0]:
+        w = hours["week"][d]
+        off = not w["open"]
+        if off:
+            out.append(f'            <tr data-day="{d}" class="is-off"><th scope="row">{DAY_LABEL[d]}</th><td>휴진</td><td>—</td></tr>')
+            continue
+        night = " <small>야간진료</small>" if int(w["close"].split(":")[0]) >= 20 else ""
+        hh, mm = map(int, w["close"].split(":"))
+        recv = f"{(hh * 60 + mm - 30) // 60:02d}:{(hh * 60 + mm - 30) % 60:02d}까지"
+        out.append(
+            f'            <tr data-day="{d}"><th scope="row">{DAY_LABEL[d]}</th>'
+            f"<td>{w['open']}–{w['close']}{night}</td><td>{recv}</td></tr>"
+        )
+    return "\n".join(out)
+
+
+def build_model(brief: dict, enrich: dict, concept: dict | None = None) -> dict:
+    brand_raw = clean(dig(brief, "client", "brand")) or clean(enrich.get("brand")) or "치과의원"
+    industry = clean(dig(brief, "client", "industry"))
+    final_note = clean(dig(brief, "content", "final_note"))
+    owner = clean(enrich.get("owner")) or parse_owner_name(final_note)
+    name_en = clean(enrich.get("name_en")) or parse_name_en(final_note)
+    if not owner:
+        warn("대표자 이름을 찾지 못했습니다(6단계 전달내용/enrich.json). 푸터는 '대표자 확인 필요'로 표기합니다.")
+    if not name_en:
+        warn("영문 상호를 찾지 못했습니다. 히어로 영문은 브랜드명 그대로 사용합니다.")
+    address = clean(dig(brief, "business_info", "road_address")) or clean(enrich.get("address"))
+    phone = clean(dig(brief, "business_info", "phone")) or clean(enrich.get("phone"))
+    if not address or not phone:
+        warn("주소 또는 대표 전화번호가 비어 있습니다(네이버 플레이스 등록 분기는 이 폼에서 값을 받지 않습니다).")
+
+    parts = [p.strip() for p in address.split(",")]
+    head = parts[0] if parts else address
+    tail = parts[1] if len(parts) > 1 else ""
+    tokens = head.split()
+    city = tokens[1] if len(tokens) > 1 else (tokens[0] if tokens else "")
+    city_short = city[:-1] if city.endswith("시") else city
+    road = tokens[2] if len(tokens) > 2 else ""
+    area = clean(f"{city_short} {road}") or clean(address)
+    building = clean(tail) or (tokens[3] if len(tokens) > 3 else "")
+
+    hours = parse_hours(clean(dig(brief, "business_info", "opening_hours")))
+    if not any(hours["week"][d]["open"] for d in range(7)):
+        raise SystemExit("영업시간에서 진료시간을 읽지 못했습니다. opening_hours 값을 확인하세요.")
+    hstrings = hours_strings(hours)
+
+    parking = dig(brief, "business_info", "parking", default={}) or {}
+    parking_note = clean(parking.get("note")) if isinstance(parking, dict) else ""
+    parking_label = {"available": "가능", "unavailable": "불가", "unknown": "확인 필요"}.get(
+        (parking or {}).get("status", ""), ""
+    )
+
+    service = clean(dig(brief, "business", "service"))
+    target = clean(dig(brief, "business", "target"))
+    problem = clean(dig(brief, "business", "customer_problem"))
+    change = clean(dig(brief, "business", "desired_change"))
+    diff = clean(dig(brief, "business", "differentiator"))
+    memorable = clean(dig(brief, "business", "memorable_message"))
+    concerns = [clean(x) for x in (dig(brief, "trust", "customer_concerns", default=[]) or []) if clean(x)]
+    pricing = clean(dig(brief, "materials", "partial", "pricing"))
+    policies = clean(dig(brief, "materials", "partial", "policies"))
+    process = clean(dig(brief, "materials", "partial", "process"))
+    scope = clean(dig(brief, "materials", "partial", "scope"))
+    partial_services = clean(dig(brief, "materials", "partial", "services"))
+    must_know = clean(dig(brief, "content", "must_know"))
+    action = clean(dig(brief, "project", "primary_action"))
+    cta_short, cta_long = CTA_MAP.get(action, ("예약하기", "예약 신청서 작성"))
+
+    if concept:
+        t = concept["tokens"]
+        palette = {"accent": t["accent"], "accent2": t["accent2"], "deep": t["deep"], "soft": t["soft"]}
+        palette_reason = f"{concept['name']} — 컨셉 고정 팔레트"
+    else:
+        palette, palette_reason = choose_palette(brief, enrich)
+
+    # FAQ: 온보딩에서 확인된 사실만으로 답한다.
+    faq: list[tuple[str, str]] = []
+    worry_cost = any("비용" in c or "가격" in c or "얼마" in c for c in concerns)
+    worry_sat = any("토요일" in c or "시간" in c for c in concerns)
+    if pricing or must_know:
+        extra = must_know.split(". ")[0] if must_know else ""
+        # 두 문장이 같은 취지를 담고 있을 때가 많아(고객이 다르게 적은 같은 내용) 한쪽만 쓴다.
+        cost_answer = pricing or extra
+        faq.append(("진료비는 얼마인가요?", cost_answer or extra))
+    time_answer = (
+        f"{hstrings['weekday']}" + (f", {hstrings['night']}" if hstrings["night"] else "")
+        + (f", {hstrings['sat']}" if hstrings["sat"] else "")
+        + (f". 점심시간은 {hours['lunch']}이고" if hours["lunch"] else "")
+        + (f" {hours['closed']}은 휴진입니다." if hours["closed"] else ".")
+    )
+    faq.append(("토요일에도 진료하나요? 진료 시간은 어떻게 되나요?", time_answer))
+    if parking_note:
+        faq.append(("주차는 되나요?", parking_note + "."))
+    if diff:
+        faq.append(("상담할 때 어떤 설명을 받을 수 있나요?", diff))
+    if change:
+        faq.append(("치료를 어디까지 하고, 무엇을 지켜보나요?", change))
+    if worry_cost and len(faq) > 1:  # 고객이 가장 많이 망설인 지점을 첫 질문으로
+        faq.insert(0, faq.pop(0))
+    if worry_sat:
+        idx = next((i for i, (q, _) in enumerate(faq) if "토요일" in q), None)
+        if idx and idx > 1:
+            faq.insert(1, faq.pop(idx))
+
+    hero_line = memorable or diff or change or service
+    area_meta = clean(f"{area} · {dept_of(industry, brand_raw)}")
+    visit_parts = []
+    if hstrings["night"]:
+        nd = next(d for d in [1, 2, 3, 4, 5]
+                  if hours["week"][d]["open"] and int(hours["week"][d]["close"].split(":")[0]) >= 20)
+        visit_parts.append(f"{hstrings['night_short']} 저녁 {int(hours['week'][nd]['close'].split(':')[0]) - 12}시까지")
+    elif hstrings["weekday"]:
+        visit_parts.append(hstrings["weekday"])
+    if hstrings["sat"]:
+        visit_parts.append(f"토요일은 {hstrings['sat'].split(' ')[-1].split('–')[-1]}까지")
+    elif hours["closed"]:
+        visit_parts.append(f"{hours['closed']} 휴진")
+    visit_h1 = ",<br>".join(visit_parts)
+
+    return {
+        "raw": brief,
+        "name": brand_raw,
+        "brand": short_brand(brand_raw),
+        "dept": dept_of(industry, brand_raw),
+        "industry": industry,
+        "name_en": name_en or brand_raw,
+        "owner": owner,
+        "address": address,
+        "area": area,
+        "building": building,
+        "phone": phone,
+        "tel": "tel:" + re.sub(r"[^0-9]", "", phone),
+        "hours": hours,
+        "hs": hstrings,
+        "parking_note": parking_note,
+        "parking_label": parking_label,
+        "service": service,
+        "target": target,
+        "problem": problem,
+        "change": change,
+        "diff": diff,
+        "memorable": memorable,
+        "concerns": concerns,
+        "pricing": pricing,
+        "policies": policies,
+        "process": process,
+        "scope": scope,
+        "partial_services": partial_services,
+        "must_know": must_know,
+        "action": action,
+        "cta_short": cta_short,
+        "cta_long": cta_long,
+        "palette": palette,
+        "palette_reason": palette_reason,
+        "concept": concept,
+        "hero_word": (concept or {}).get("hero_word") or {"vw": 7.8, "max": 150},
+        "faq": faq,
+        "hero_line": hero_line,
+        "area_meta": area_meta,
+        "visit_h1": visit_h1,
+        "style_scores": {a.get("key"): a.get("score") for a in (dig(brief, "design", "style_diagnosis", "answers", default=[]) or [])},
+        "tones": [t for t in (dig(brief, "design", "tone", default=[]) or []) if isinstance(t, str)],
+        "avoid": clean(dig(brief, "design", "avoid")),
+    }
+
+
+# ────────────────────────── 생성 ──────────────────────────
+def copy_template(template: Path, out: Path) -> None:
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    def ignore(_dir, names):
+        drop = set()
+        for n in names:
+            if n in SKIP_DIRS or n in SKIP_FILES:
+                drop.add(n)
+            elif Path(n).suffix in SKIP_SUFFIX:
+                drop.add(n)
+        return drop
+
+    for item in template.iterdir():
+        if item.name in SKIP_DIRS or item.name in SKIP_FILES or item.suffix in SKIP_SUFFIX:
+            continue
+        target = out / item.name
+        if item.is_dir():
+            shutil.copytree(item, target, ignore=ignore)
+        else:
+            shutil.copy2(item, target)
+
+
+def write_clinic_config(out: Path, m: dict) -> None:
+    path = out / "assets" / "js" / "clinic-config.js"
+    text = path.read_text(encoding="utf-8")
+    start = text.index("const CLINIC_CONFIG = {")
+    end = text.index("\n};", start)
+    config = {
+        "name": m["name"],
+        "brand": m["brand"],
+        "dept": m["dept"],
+        "nameEn": m["name_en"],
+        "owner": m["owner"] or "확인 필요",
+        "since": "",
+        "phone": m["phone"],
+        "tel": m["tel"],
+        "address": m["address"],
+        "bizNo": "000-00-00000",
+        "licenseNo": "00000000",
+        "hours": {
+            "note": "접수는 진료 종료 30분 전까지",
+            "lunch": m["hours"]["lunch"],
+            "closed": m["hours"]["closed"],
+            "week": [
+                {
+                    "day": d,
+                    "label": DAY_LABEL[d],
+                    "short": DAY_KO[d],
+                    "open": m["hours"]["week"][d]["open"],
+                    "close": m["hours"]["week"][d]["close"],
+                }
+                for d in [1, 2, 3, 4, 5, 6, 0]
+            ],
+        },
+        "links": {"booking": "contact.html#booking", "naver": "", "kakao": ""},
+    }
+    body = json.dumps(config, ensure_ascii=False, indent=2)
+    text = text[:start] + "const CLINIC_CONFIG = " + body + ";" + text[end + 3:]
+
+    # 템플릿의 '묶음 순서' 방식(첫 묶음=평일, 둘째=야간, 셋째=토요일)을
+    # '의미' 기준(평일/야간/토요일)으로 바꿔 단다. 야간진료가 없으면 night 가 비고,
+    # 평일만 있는 경우 weekday 가 '평일 09:30–19:00' 처럼 묶인다.
+    old_block = "  C.hours.weekday = line(groups[0]);\n  C.hours.night = line(groups[1]);\n  C.hours.sat = line(groups[2]);"
+    new_block = """  function rangeOf(days) {
+    var first = null, keep = [];
+    days.forEach(function (d) {
+      var w = byDay(d);
+      if (!w || !w.open) return;
+      if (!first) first = w;
+      if (w.open !== first.open || w.close !== first.close) return;
+      keep.push(w.short);
+    });
+    if (!keep.length) return '';
+    var label = keep.length === 5 ? '\uD3C9\uC77C' : keep.join('\u00B7');
+    return label + ' ' + first.open + '\u2013' + first.close;
+  }
+  var WD = [1, 2, 3, 4, 5];
+  var isNight = function (d) { var w = byDay(d); return !!(w && w.open && parseInt(w.close, 10) >= 20); };
+  C.hours.night = rangeOf(WD.filter(isNight));
+  C.hours.weekday = rangeOf(WD.filter(function (d) { var w = byDay(d); return w && w.open && !isNight(d); })) || rangeOf(WD);
+  C.hours.sat = rangeOf([6]);"""
+    if old_block not in text:
+        raise SystemExit("[clinic-config] 요일 문구 계산 블록을 찾지 못했습니다(템플릿 변경?).")
+    text = text.replace(old_block, new_block)
+
+    path.write_text(text, encoding="utf-8")
+
+
+def patch_colors(out: Path, m: dict) -> list[str]:
+    pal = m["palette"]
+    r, g, b = hex_to_rgb(pal["accent"])
+    rgba = f"rgba({r},{g},{b},.14)"
+    touched = []
+    for path in out.rglob("*"):
+        if not path.is_file() or path.suffix not in {".css", ".html", ".js", ".svg"}:
+            continue
+        text = path.read_text(encoding="utf-8")
+        before = text
+        text = text.replace(TEMPLATE_ACCENT, pal["accent"])
+        text = text.replace(TEMPLATE_ACCENT_2, pal["accent2"])
+        text = text.replace(TEMPLATE_ACCENT_DEEP, pal["deep"])
+        text = text.replace(TEMPLATE_ACCENT_SOFT, pal["soft"])
+        text = text.replace("rgba(15,107,86,.14)", rgba)
+        text = text.replace("#083A2F", pal["deep"])
+        text = text.replace("%230F6B56", "%23" + pal["accent"].lstrip("#").upper())
+        if text != before:
+            path.write_text(text, encoding="utf-8")
+            touched.append(str(path.relative_to(out)))
+    return touched
+
+
+def append_contrast_fix(out: Path, m: dict) -> None:
+    """포인트 컬러를 바꾸면 다크 섹션(.sec--ink) 위의 --accent-deep 글자가 사라진다.
+    다크 섹션 안의 작은 라벨만 밝은 변수로 바꿔 준다."""
+    css = out / "assets" / "css" / "style.css"
+    text = css.read_text(encoding="utf-8")
+    if "생성기 대비 보정" in text:
+        return
+    text += (
+        "\n/* ── 생성기 대비 보정 — 포인트 컬러를 바꾼 뒤 다크 섹션 라벨이 묻히지 않게 ── */\n"
+        ".sec--ink .step__k,.sec--ink .doc__role,.sec--ink .more:hover,\n"
+        ".sec--ink .faq summary:hover,.sec--ink .rail__item:hover h3{color:var(--accent-2)}\n"
+        ".sec--ink .tabs [role=\"tab\"][aria-selected=\"true\"]::after{background:var(--accent-2)}\n"
+    )
+    css.write_text(text, encoding="utf-8")
+
+
+MOTION_REPS = [
+    ("staggerMs", r"(?m)^  staggerMs: [0-9.]+,$", "  staggerMs: {v},"),
+    ("revealDistance", r"(?m)^  revealDistance: [0-9.]+,$", "  revealDistance: {v},"),
+    ("revealDuration", r"(?m)^  revealDuration: [0-9.]+,$", "  revealDuration: {v},"),
+    ("lerp", r"(?m)^    lerp: [0-9.]+,$", "    lerp: {v},"),
+    ("pinSpan", r"(?m)^    pinSpan: [0-9.]+,$", "    pinSpan: {v},"),
+    ("scrub", r"(?m)^    scrub: [0-9.]+,$", "    scrub: {v},"),
+    ("photoRise", r"(?m)^    photoRise: [0-9.]+,$", "    photoRise: {v},"),
+]
+
+MOTION_BAND = (r"(?m)^  band: \{ enabled: true, bgTravel: [0-9.]+, textTravel: [0-9.]+ \},$",
+               "  band: {{ enabled: true, bgTravel: {v}, textTravel: {t} }},")
+MOTION_FIGURE = (r"(?m)^  figure: \{ enabled: true, travel: [0-9.]+ \},$",
+                 "  figure: {{ enabled: true, travel: {v} }},")
+
+
+def patch_motion(out: Path, m: dict) -> list[str]:
+    """assets/motion.js 의 MOTION_CONFIG 숫자를 덮어쓴다.
+
+    컨셉 시안: concept['motion'] 값 그대로(세 안의 움직임이 실제로 달라진다).
+    단일 시안: 온보딩 4단계 '움직임'을 정적(1~2)으로 고른 경우만 조용하게.
+    """
+    target = dict(((m.get("concept") or {}).get("motion") or {}))
+    if not target:
+        score = (m["style_scores"] or {}).get("staticDynamic") or 3
+        if score <= 2:
+            target = {"staggerMs": 70, "revealDistance": 14, "revealDuration": 1050, "lerp": 0.075,
+                      "pinSpan": 1.2, "scrub": 0.85, "photoRise": 3, "bandBg": 5, "bandText": 6, "figure": 5}
+    if not target:
+        return []
+    path = out / "assets" / "motion.js"
+    text = path.read_text(encoding="utf-8")
+    applied: list[str] = []
+    for key, pattern, repl in MOTION_REPS:
+        new = repl.format(v=target[key])
+        text, n = re.subn(pattern, lambda _m, s=new: s, text)
+        if not n:
+            warn(f"motion.js 에서 찾지 못한 설정: {key}")
+            continue
+        applied.append(f"{key} → {target[key]}")
+    new_band = MOTION_BAND[1].format(v=target["bandBg"], t=target["bandText"])
+    text, n = re.subn(MOTION_BAND[0], lambda _m: new_band, text)
+    if n:
+        applied.append(f"band → {target['bandBg']}/{target['bandText']}")
+    else:
+        warn("motion.js 에서 찾지 못한 설정: band")
+    new_fig = MOTION_FIGURE[1].format(v=target["figure"])
+    text, n = re.subn(MOTION_FIGURE[0], lambda _m: new_fig, text)
+    if n:
+        applied.append(f"figure → {target['figure']}")
+    else:
+        warn("motion.js 에서 찾지 못한 설정: figure")
+    path.write_text(text, encoding="utf-8")
+    return applied
+
+
+def write_concept_css(out: Path, m: dict) -> str:
+    """컨셉 색·타이포를 덧씌우는 concept.css 한 장 + 5페이지 링크 추가."""
+    concept = m.get("concept")
+    if not concept:
+        return ""
+    css = out / "assets" / "css" / "concept.css"
+    css.write_text(concept_css(concept), encoding="utf-8")
+    link = ('<link rel="stylesheet" href="assets/css/tu.css?v=11">')
+    added = 0
+    for page in PAGES:
+        p = out / page
+        text = p.read_text(encoding="utf-8")
+        if f'data-concept="{concept["key"]}"' in text:
+            added += 1
+            continue
+        if link not in text:
+            warn(f"{page}: tu.css 링크 줄을 찾지 못해 concept.css 를 넣지 못했습니다")
+            continue
+        extra = ""
+        if concept.get("webfont"):
+            extra = (f'\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+                     f'\n<link rel="stylesheet" href="{concept["webfont"]}">')
+        text = text.replace(
+            link,
+            link + extra + f'\n<link rel="stylesheet" href="assets/css/concept.css?v=1" data-concept="{concept["key"]}">',
+            1,
+        )
+        p.write_text(text, encoding="utf-8")
+        added += 1
+    return str(css.relative_to(out)) + f" ({added}페이지에 링크)"
+
+
+def footer_line(m: dict) -> str:
+    owner = m["owner"] or "확인 필요"
+    return (f"{m['name']} · {m['address']} · 대표자 {owner} · 사업자등록번호 000-00-00000 · "
+            f"요양기관번호 00000000 · 전화 {m['phone']}")
+
+
+def disclaimer(m: dict) -> str:
+    return (f"<b>식스샵 템플릿 시안.</b> {m['name']} 온보딩 답변으로 생성한 초안이며, "
+            "의료진 구성·연혁·검사 장비·비급여 금액은 온보딩에서 확인되지 않아 템플릿 예시로 남아 있습니다. "
+            "사진은 AI로 생성한 예시 이미지입니다.")
+
+
+def common_tokens(doc: Doc, m: dict) -> None:
+    # 페이지별 치환이 먼저 돌기 때문에 이 문자열들이 이미 사라진 페이지도 있다.
+    #  required=False 로 두고, 대신 생성 뒤에 템플릿 잔여 문자열을 검사한다(verify_render.py).
+    doc.sub("정원치과의원", m["name"])
+    doc.sub("정원치과", m["brand"])
+    doc.sub("Jeongwon Dental", m["name_en"])
+    doc.sub("김도현", m["owner"] or "확인 필요")
+    doc.sub("031-000-0000", m["phone"])
+    doc.sub("tel:0310000000", m["tel"])
+    doc.sub("경기 하남시 풍산중앙로 00, 2층", m["address"], required=False)
+    doc.sub("하남 풍산동", m["area"], required=False)
+    doc.resub(r'<p><b>식스샵 템플릿 시안\.</b>.*?</p>', lambda _m: f"<p>{disclaimer(m)}</p>")
+    hs = m["hs"]
+    if hs["weekday"]:
+        doc.sub("월·수·금 09:30–18:30", hs["weekday"], required=False)
+    if hs["night"]:
+        doc.sub("화·목 09:30–21:00", hs["night"], required=False)
+    if hs["sat"]:
+        doc.sub("토 09:30–13:00", hs["sat"], required=False)
+    # 내비게이션 작은 글씨·푸터 소개문 — 확인되지 않은 개원 연도·의료진 수를 지운다
+    doc.sub("<small>2013년 개원</small>", f"<small>{m['dept']}</small>", required=False)
+    doc.sub("<small>3인 전문의</small>", "<small>의료진 안내</small>", required=False)
+    doc.sub("하남 풍산동에서 2013년부터 진료하고 있습니다. 구강악안면외과·교정과·보존과 전문의 세 명이 진료합니다.",
+            f"{m['area']}에서 {m['owner'] or '대표원장'} 대표원장이 진료합니다. {first_sentence(m['service'])}", required=False)
+    doc.sub("하남 미사강변대로에서 2013년부터 진료하고 있습니다. 구강악안면외과·교정과·보존과 전문의 세 명이 진료합니다.",
+            f"{m['area']}에서 {m['owner'] or '대표원장'} 대표원장이 진료합니다. {first_sentence(m['service'])}", required=False)
+
+
+def page_index(doc: Doc, m: dict) -> None:
+    hs = m["hs"]; h = m["hours"]
+    title = f"{m['name']} | {m['area']} 치과 — " + (clean(m["service"]).split(",")[0] or m["dept"])
+    desc = " ".join(x for x in (
+        f"{m['area']} {m['name']}.",
+        m["service"],
+        (f"{hs['weekday']}" + (f", {hs['night']}" if hs["night"] else "") + (f", {hs['sat']}" if hs["sat"] else "") + f". 점심 {h['lunch']}." if h["lunch"] else ""),
+        f"주소 {m['address']}.",
+        m["phone"] + ".",
+    ) if x)
+    doc.resub(r"<title>.*?</title>", lambda _m: f"<title>{title}</title>")
+    doc.resub(r'<meta name="description" content=".*?">', lambda _m: f'<meta name="description" content="{desc}">')
+    doc.resub(r'<meta property="og:title" content=".*?">', lambda _m: f'<meta property="og:title" content="{m["name"]} — {m["area"]} 치과">')
+    doc.resub(r'<meta property="og:description" content=".*?">', lambda _m: f'<meta property="og:description" content="{desc}">')
+
+    # 히어로
+    doc.sub("정밀 진단 후, 필요한 치료만 권합니다", split_two_lines(m["hero_line"], 30))
+    doc.sub('<p class="tu-hero__meta">하남 풍산동 · 2013년부터</p>', f'<p class="tu-hero__meta">{m["area_meta"]}</p>', required=False)
+    doc.resub(r'<p class="tu-hero__meta">.*?</p>', lambda _m: f'<p class="tu-hero__meta">{m["area_meta"]}</p>')
+    doc.sub('href="contact.html#booking">예약하기 <span aria-hidden="true">→</span></a>',
+            f'href="contact.html#booking">{m["cta_short"]} <span aria-hidden="true">→</span></a>')
+    # 초대형 영문 — 상호가 길면 화면 폭에 맞춰 줄인다(넘치면 글자가 잘림).
+    # 컨셉마다 기준 크기가 달라서 concept 의 hero_word 를 쓴다.
+    hw = m.get("hero_word") or {"vw": 7.8, "max": 150}
+    word_vw = min(hw["vw"], 138.0 / max(len(m["name_en"]), 8))
+    doc.sub('<p class="tu-hero__word" aria-hidden="true">',
+            f'<p class="tu-hero__word" aria-hidden="true" style="font-size:clamp(20px,{word_vw:.2f}vw,{hw["max"]}px)">')
+
+    # 진료 철학
+    if m["diff"]:
+        doc.sub("이건 지금<br>안 하셔도 됩니다", split_two_lines(first_sentence(m["diff"]), 18))
+    if m["change"]:
+        doc.sub("진료실에서 자주 드리는 말씀입니다. 아픈 치아부터 보고, 오늘 할 치료와 6개월 뒤에 볼 치아를 나눠 적어 드립니다. 결정은 집에서 하셔도 됩니다.",
+                m["change"])
+
+    # 밴드 = 핵심 강점
+    if m["partial_services"] or m["service"]:
+        doc.sub("촬영한 화면을 함께 보며, 어느 치아의 어느 부분인지 짚어 드립니다. 진단이 서면 오늘 할 치료와 지켜볼 치아를 나눠 적어 드립니다.",
+                first_sentence(m["partial_services"] or m["service"]))
+    band_meta = " · ".join(x for x in (
+        (f"주차 {m['parking_label']}" if m["parking_label"] else ""),
+        (f"토 {m['hs']['sat'].split(' ')[-1] if m['hs']['sat'] else ''}" if m["hs"]["sat"] else ""),
+        m["scope"].split(",")[0] if m["scope"] else "",
+    ) if x)
+    doc.sub("파노라마 촬영 · 구강 스캐너 · 진료실 3", band_meta or m["area_meta"])
+
+    # 진료 안내 리드
+    doc.sub("네 가지 진료를 한 화면에 담았습니다. 옆으로 넘기며 진료 범위와 방문 횟수, 진료비를 확인하세요.",
+            f"{m['service']} 옆으로 넘기며 진료 범위와 방문 횟수, 진료비를 확인하세요.")
+
+    # 기록 섹션 3번째 카드 = 의료진
+    doc.sub("3인 전문의가 분과를 나눕니다", f"{m['owner'] or '대표원장'} 대표원장이 봅니다")
+    doc.sub("구강악안면외과·교정과·보존과 전문의 세 명이 진료합니다. 상담한 원장이 치료와 경과 확인까지 맡습니다.",
+            m["diff"] or m["service"])
+
+    # FAQ
+    lead_faq = f"접수할 때 가장 많이 받는 질문입니다. 여기에 없는 질문은 <span style=\"white-space:nowrap\">{m['phone']}</span>로 물어보세요."
+    doc.sub("접수할 때 가장 많이 받는 질문 네 가지입니다. 여기에 없는 질문은 전화로 물어보세요.", lead_faq)
+    doc.resub(r'(<div class="faq faq--center" data-rv>)(.*?)(\n      </div>\n    </div>\n  </section>)',
+              lambda mm: mm.group(1) + "\n" + faq_html(m["faq"][:4]) + mm.group(3))
+
+    # 오시는 길 · 진료 시간
+    doc.sub('<h2 class="tu-visit__h" data-rv>화·목 저녁 9시까지,<br>토요일은 오후 1시까지</h2>',
+            f'<h2 class="tu-visit__h" data-rv>{m["visit_h1"]}</h2>')
+    doc.resub(r'data-hours="[^"]*"', lambda _m: f'data-hours="{m["hs"]["todayAttr"]}"')
+    visit_p = f"{m['address']}."
+    if m["parking_note"]:
+        visit_p += f" {m['parking_note']}."
+    doc.sub("경기 하남시 풍산중앙로 00, 2층. 하남풍산역 2번 출구에서 도보 6분이고, 건물 뒤편에 4대까지 주차할 수 있습니다. 진료 종료 30분 전까지 접수합니다.",
+            visit_p + " 접수는 진료 종료 30분 전까지입니다.")
+    note = " · ".join(x for x in (f"점심시간 {h['lunch']}" if h["lunch"] else "", f"{h['closed']}은 휴진입니다" if h["closed"] else "") if x)
+    doc.sub('<p class="tu-visit__note">점심시간 13:00–14:00 · 일요일과 공휴일은 휴진입니다.</p>',
+            f'<p class="tu-visit__note">{note}.</p>')
+    doc.resub(r'(<tbody data-hours-table>)(.*?)(\n          </tbody>)',
+              lambda mm: mm.group(1) + "\n" + hours_rows(h) + mm.group(3))
+    doc.sub("하남 풍산동에서 2013년부터 진료하고 있습니다. 구강악안면외과·교정과·보존과 전문의 세 명이 진료합니다.",
+            f"{m['area']}에서 {m['owner'] or '대표원장'} 대표원장이 진료합니다. {first_sentence(m['service'])}")
+
+
+def page_about(doc: Doc, m: dict) -> None:
+    set_meta(doc, f"{m['area']} 치과 | {m['name']} — 병원 소개",
+             f"{m['name']} 소개. {m['target']} {first_sentence(m['service'])} 주소 {m['address']}, 전화 {m['phone']}.")
+    doc.sub("2013년 개원,<br>원장 3인이 진료합니다", f"{m['owner'] or '대표원장'} 대표원장이<br>{m['area']}에서 진료합니다")
+    doc.sub("하남 풍산동에서 2013년에 문을 열었습니다. 구강악안면외과·교정과·보존과 전문의 세 명이 진료하고, 하루 예약은 20명 안쪽으로 받습니다.",
+            f"{m['target']} {m['scope']}".strip())
+    doc.sub("“오늘 안 하셔도 됩니다.”<br>진료실에서 자주 하는 말입니다.", f"“{m['memorable'] or m['diff']}”")
+    doc.sub("<p>치과에 오시는 분들이 가장 많이 물으시는 것은 얼마인지, 몇 번 와야 하는지입니다. 그 이야기를 먼저 하는 편이 낫다고 생각해 개원 때부터 촬영과 설명을 먼저 해 왔습니다.</p>",
+            f"<p>{m['problem']}</p>")
+    doc.sub('<p style="margin-top:16px">촬영한 화면을 함께 보면서 지금 상태를 설명하고, 오늘 할 치료와 지켜볼 치아를 종이에 적어 드립니다. 치료를 미루고 돌아가셔도 그 기록은 남습니다.</p>',
+            f'<p style="margin-top:16px">{m["change"]}</p>')
+    doc.sub('<p style="margin-top:16px">다음에 오셨을 때는 그 기록을 보면서 이어서 이야기합니다. 6개월 전에 무엇을 봤고 무엇을 미뤘는지 그 자리에서 확인하실 수 있습니다.</p>',
+            f'<p style="margin-top:16px">{m["process"]}</p>')
+
+    # 하는 일 — 온보딩에서 확인된 운영 방식만
+    doc.sub("<b>촬영 먼저</b>구강 검사와 파노라마 촬영을 먼저 하고, 화면을 띄워 놓고 설명드립니다.",
+            f"<b>설명 먼저</b>{m['diff']}")
+    doc.sub("<b>급한 것과 미룰 것 구분</b>오늘 할 치료와 6개월 뒤에 볼 치아를 나눠 적어 드립니다. 통증만 줄이고 돌아가시는 날도 있습니다.",
+            f"<b>치료 범위 구분</b>{m['change']}")
+    doc.sub("<b>진료비 먼저 안내</b>치료를 시작하기 전에 횟수와 금액을 적어 드립니다. 중간에 늘어나면 그 자리에서 말씀드립니다.",
+            f"<b>진료비 먼저 안내</b>{m['pricing']}")
+    doc.sub("<b>경과 확인</b>발치·임플란트처럼 손이 들어가는 치료는 다음 날 전화로 붓기와 통증을 확인합니다.",
+            f"<b>진료 순서</b>{m['process']}")
+    doc.sub("<b>“이번 달만” 할인</b>기간을 정해 압박하는 할인은 하지 않습니다. 진료비는 홈페이지와 접수대에 같은 금액으로 적습니다.",
+            f"<b>안내하는 범위</b>{m['policies']}")
+    doc.sub("예약제로<br>진료합니다", "예약한 시간에<br>진료합니다")
+    doc.sub("예약을 시간 단위로 받고, 하루 예약은 20명 안쪽으로 잡습니다. 기다리다 지쳐 돌아가는 일을 줄이려고 진료실 세 개를 원장 셋이 나눠 씁니다.",
+            f"{m['policies']} 예약 없이 오시면 대기 시간이 길어질 수 있습니다.")
+    doc.sub('<h2 style="margin-top:18px" data-rv>검진은 30분,<br>치료 없이 끝나도 됩니다</h2>',
+            f'<h2 style="margin-top:18px" data-rv>{split_two_lines(m["cta_short"] + " 전에 확인하실 것", 16)}</h2>')
+    doc.sub("촬영과 설명, 다음 계획을 적어 드리는 것까지가 첫 방문입니다. 그 자리에서 치료를 시작하지 않으셔도 됩니다.",
+            f"{m['process']}")
+    doc.sub("전화가 가장 빠릅니다. 온라인 신청은 다음 진료일 안내까지 문자로 회신드립니다.",
+            f"전화 {m['phone']}로 문의하시면 가장 빠릅니다. 신청서를 남겨 주시면 다음 진료일 안내까지 문자로 회신드립니다.")
+    doc.resub(r'<a class="btn btn--wide" href="contact.html#booking">.*?</a>',
+              lambda _m: f'<a class="btn btn--wide" href="contact.html#booking">{m["cta_long"]} <span class="btn__a" aria-hidden="true">→</span></a>')
+    # 연혁 — 확인되지 않은 개원 연도를 쓰지 않는다
+    doc.sub("2013년부터<br>지금까지", f"{m['area']}<br>진료 안내")
+    doc.sub("같은 자리에서 13년입니다. 대표원장은 개원 때부터 같은 자리에서 진료하고 있습니다.",
+            f"{m['owner'] or '대표원장'} 대표원장이 {m['area']}에서 진료합니다. 개원 연도와 의료진 합류 시점은 확인 후 반영합니다.")
+    doc.resub(r'(<ul class="mile">)(.*?)(\n        </ul>)',
+              lambda mm: mm.group(1) + "\n" + "\n".join(
+                  f'          <li data-rv><time>{k}</time><p>{v}</p></li>'
+                  for k, v in [
+                      ("진료 시간", f"{m['hs']['weekday']}" + (f", {m['hs']['night']}" if m["hs"]["night"] else "") + (f", {m['hs']['sat']}" if m["hs"]["sat"] else "")),
+                      ("점심", m["hours"]["lunch"] or "확인 필요"),
+                      ("휴진", f"{m['hours']['closed']} 휴진" if m["hours"]["closed"] else "확인 필요"),
+                      ("주차", m["parking_note"] or "확인 필요"),
+                      ("진료 지역", m["scope"] or m["area"]),
+                  ]) + mm.group(3))
+    doc.sub("<h3>예약 문의</h3>", "<h3>진료 문의</h3>")
+
+
+def page_treatments(doc: Doc, m: dict) -> None:
+    set_meta(doc, f"진료 안내 | {m['name']} — {m['area']} 치과",
+             f"{m['name']} 진료 안내. {m['service']} 진료 순서와 비급여 진료비를 미리 확인하실 수 있습니다.")
+    doc.sub("검진·예방, 충치·신경, 임플란트·보철, 교정 네 분야로 나눠 안내합니다. 촬영과 검사로 지금 상태를 확인한 뒤 치료 방법을 정합니다. 가까운 분야부터 보시면 됩니다.",
+            f"{m['service']} 촬영과 검사로 지금 상태를 확인한 뒤 치료 방법을 정합니다. 가까운 분야부터 보시면 됩니다.")
+    doc.sub("첫 방문은 대개 30분입니다. 촬영과 설명에 20분, 결정에 10분을 씁니다.",
+            f"진료는 {m['process']} 순서로 진행됩니다.")
+    doc.sub("건강보험이 적용되지 않는 항목입니다. 재료와 범위에 따라 달라지므로 범위로 적었습니다.",
+            m["pricing"] or "건강보험이 적용되지 않는 항목입니다. 재료와 범위에 따라 달라지므로 범위로 적었습니다.")
+    doc.sub("<h2 style=\"margin-top:18px\" data-rv>어디가 아픈지만<br>알려주셔도 됩니다</h2>",
+            f'<h2 style="margin-top:18px" data-rv>{split_two_lines(m["cta_short"] + " 전에 알려주실 것", 14)}</h2>')
+    doc.sub("접수할 때 증상을 듣고 필요한 검사부터 안내합니다. 진료과를 미리 고르지 않으셔도 됩니다.",
+            f"{m['process']} 순서로 진행되며, 접수할 때 증상을 듣고 필요한 검사부터 안내합니다.")
+    doc.sub("2013년 정원치과의원 개원 · 2026년 현재 대표원장<br>임플란트 식립 및 발치 담당",
+            f"{m['name']} 대표원장", required=False)
+
+
+def page_doctors(doc: Doc, m: dict) -> None:
+    set_meta(doc, f"의료진 | {m['name']} — {m['area']} 치과",
+             f"{m['name']} 의료진. {m['owner'] or '대표원장'} 대표원장이 진료합니다. {m['diff']}")
+    doc.sub("원장 3인의<br>약력과 진료 분야", f"{m['owner'] or '대표원장'} 대표원장의<br>진료 분야")
+    doc.sub("구강악안면외과·교정과·보존과 전문의 세 명이 진료합니다. 임플란트와 교정처럼 오래 걸리는 치료는 담당 원장이 바뀌지 않습니다. 바뀌어야 하는 경우에는 미리 말씀드립니다.",
+            f"{m['owner'] or '대표원장'} 대표원장이 진료합니다. {m['diff']}")
+    doc.sub("구강악안면외과 전문의 · 임플란트·발치", f"{m['dept']} · {m['service'].split(',')[0]}")
+    doc.sub("“수술 전에 뼈 상태와 잇몸부터 확인합니다. 임플란트가 필요 없는 경우에는 브릿지나 틀니를 먼저 안내드립니다.”",
+            f"“{first_sentence(m['diff'])}”" if m["diff"] else "")
+    doc.sub('          <li><span>전문의</span><div>구강악안면외과 전문의 (보건복지부)</div></li>\n', "")
+    doc.sub('          <li><span>학력</span><div>서울대학교 치과대학 졸업 · 동 대학원 구강악안면외과 석사</div></li>\n', "")
+    doc.sub("<li><span>경력</span><div>2013년 정원치과의원 개원 · 2026년 현재 대표원장<br>임플란트 식립 및 발치 담당</div></li>",
+            f"<li><span>경력</span><div>{m['name']} 대표원장 · {m['area']}</div></li>")
+    doc.sub("<li><span>담당</span><div>임플란트, 매복 사랑니 발치, 뼈이식, 잇몸 수술</div></li>",
+            f"<li><span>담당</span><div>{m['service']}</div></li>")
+    # 두 번째·세 번째 원장 카드는 온보딩에 없으므로 삭제
+    doc.resub(r"\n  <!-- 이서현 -->.*?(?=\n  <!-- 역할 분담 -->)", lambda _m: "")
+    doc.sub("검진은 세 명이 돌아가며 보고, 전문 치료는 해당 원장이 맡습니다. 담당이 바뀌는 경우에는 다음 예약 때 미리 말씀드립니다.",
+            f"{m['owner'] or '대표원장'} 대표원장이 진료 항목을 나눠서 봅니다. {m['process']} 순서로 진행합니다.")
+    doc.resub(r'(<caption>).*?(</caption>\s*<thead>.*?</thead>\s*<tbody>)(.*?)(\s*</tbody>)',
+              lambda mm: (
+                  mm.group(1) + "진료 전에 확인한 뒤 대표원장이 진료합니다." + mm.group(2)
+                  + "\n" + "\n".join(
+                      f'            <tr><th scope="row">{k}</th><td>{m["owner"] or "대표원장"}</td><td>{note}</td></tr>'
+                      for k, note in [
+                          ("검진·스케일링", "정기검진에서 상태를 확인합니다."),
+                          ("충치·신경치료", "크라운까지 같은 원장이 봅니다."),
+                          ("임플란트·발치", "수술과 경과 확인을 함께 맡습니다."),
+                          ("교정", "검사·장치·유지까지 맡습니다."),
+                      ])
+                  + mm.group(4)
+              ))
+    doc.sub("<h3>예약 문의</h3>", "<h3>진료 문의</h3>")
+
+
+def page_contact(doc: Doc, m: dict) -> None:
+    set_meta(doc, f"오시는 길·예약 | {m['name']} — {m['address']}",
+             f"{m['name']} 오시는 길과 예약. {m['address']}. "
+             + (f"{m['parking_note']}. " if m['parking_note'] else "")
+             + f"{m['hs']['weekday']}" + (f", {m['hs']['sat']}" if m['hs']['sat'] else "") + ".")
+    lead = f"주소는 {m['address']}입니다."
+    if m["parking_note"]:
+        lead += f" {m['parking_note']}."
+    lead += f" 급한 통증은 전화({m['phone']})가 더 빠르고, 그 외에는 아래 신청서를 남겨 주시면 다음 진료일 안내까지 문자로 회신드립니다."
+    doc.sub("하남풍산역 2번 출구에서 도보 6분, 건물 2층입니다. 급한 통증은 전화가 더 빠르고, 그 외에는 아래 신청서를 남겨 주시면 다음 진료일 안내까지 문자로 회신드립니다.",
+            lead)
+    doc.sub('<div class="rows__a"><b>방문</b>경기 하남시 풍산중앙로 00, 2층 · 하남풍산역 2번 출구 도보 6분</div>',
+            f'<div class="rows__a"><b>방문</b>{m["address"]}' + (f" · {m['parking_note']}" if m["parking_note"] else "") + "</div>")
+    doc.resub(r'(<div class="faq" data-rv>)(.*?)(\n      </div>\n    </div>\n  </section>)',
+              lambda mm: mm.group(1) + "\n" + faq_html(m["faq"][:5]) + mm.group(3))
+    doc.sub("하남풍산역 2번 출구에서<br>도보 6분", f"{m['address'].split(',')[0]}<br>{m['building'] or '오시는 길'}")
+    doc.sub("건물 2층입니다. 1층 약국 옆 계단과 엘리베이터를 이용하세요. 주소는 경기 하남시 풍산중앙로 00, 2층입니다.",
+            f"주소는 {m['address']}입니다." + (f" {m['parking_note']}." if m["parking_note"] else ""))
+    # 약도: 다른 동네 지도를 그려 두지 않는다 → 주소 안내 카드로 교체
+    doc.resub(r'          <div class="map">.*?\n          </div>\n          <div class="map__legend">.*?\n          </div>',
+              lambda _m: (
+                  '          <div class="map" style="display:flex;align-items:center;justify-content:center;'
+                  'background:var(--paper);border:1px solid var(--line-2);min-height:320px;padding:28px;text-align:center">\n'
+                  f'            <p style="margin:0;font-size:15px;line-height:1.8;color:var(--ink)"><b style="font-weight:600">{m["address"]}</b><br>'
+                  f'<span style="color:var(--muted);font-size:13px">약도·지도는 제작 단계에서 주소로 다시 그립니다.</span></p>\n'
+                  '          </div>\n'
+                  '          <div class="map__legend">\n'
+                  f'            <span><i></i>{m["name"]}</span>\n'
+                  '          </div>'
+              ))
+    doc.sub("약도는 위치를 설명하기 위한 그림입니다. 실제 도로와 다를 수 있습니다. 정확한 길은 지도 앱에서 “정원치과의원”으로 검색해 주세요.",
+            f"정확한 길은 지도 앱에서 “{m['name']}”으로 검색해 주세요.")
+    doc.resub(r'<dd><b>경기 하남시 풍산중앙로 00, 2층</b><br>.*?</dd>',
+              lambda _m: f"<dd><b>{m['address']}</b></dd>")
+    doc.sub("<dd>점심 13:00–14:00<br>일·공휴일 휴진</dd>",
+            f"<dd>점심 {m['hours']['lunch'] or '확인 필요'}<br>{m['hours']['closed']} 휴진</dd>")
+    doc.sub("<dd>건물 뒤편 4대<br>진료 시 1시간 무료</dd>", f"<dd>{m['parking_note'] or '확인 필요'}</dd>")
+    doc.resub(r'            <div>\n              <dt>대중교통</dt>\n              <dd>.*?</dd>\n            </div>\n',
+              lambda _m: "")
+    doc.sub("건물 1층 입구. 약국 옆 엘리베이터로 2층에 오시면 됩니다.",
+            f"{m['address']}로 오시면 됩니다.")
+    doc.sub("<h2 style=\"margin-top:18px\" data-rv>어떤 진료로<br>오시나요?</h2>",
+            f'<h2 style="margin-top:18px" data-rv>{split_two_lines(m["cta_short"] + " 전에 알려주실 것", 14)}</h2>')
+    doc.sub("네 가지 중 하나만 고르시면 됩니다. 정확하지 않아도 괜찮습니다. 접수할 때 다시 확인합니다.",
+            f"진료 과목 중 하나만 고르시면 됩니다. 정확하지 않아도 괜찮습니다. 접수할 때 다시 확인합니다.")
+    doc.sub("응급 상황(얼굴이 붓고 열이 나는 경우, 출혈이 멈추지 않는 경우)은 119 또는 가까운 응급실을 먼저 이용해 주세요.",
+            f"응급 상황(얼굴이 붓고 열이 나는 경우, 출혈이 멈추지 않는 경우)은 119 또는 가까운 응급실을 먼저 이용해 주세요. 예약 문의는 {m['phone']}로 받습니다.")
+
+
+def rebuild_popup(out: Path, m: dict) -> None:
+    path = out / "assets" / "popup.js"
+    text = path.read_text(encoding="utf-8")
+    hs = m["hs"]
+    slides = [
+        {
+            "tab": "진료 시간", "chip": "진료 시간 안내", "img": "assets/img/room.jpg",
+            "alt": "진료실 내부",
+            "title": (f"{hs['weekday'].split(' ')[0]} {hs['weekday'].split(' ')[1]}," if hs["weekday"] else "") + (f"<br>토요일 {hs['sat'].split(' ')[-1]}까지" if hs["sat"] else ""),
+            "desc": (f"점심시간은 {m['hours']['lunch']}입니다. " if m["hours"]["lunch"] else "") + (f"{m['hours']['closed']}은 휴진입니다." if m["hours"]["closed"] else ""),
+        },
+        {
+            "tab": "주차", "chip": "주차 안내", "img": "assets/img/exterior.jpg",
+            "alt": "건물 입구",
+            "title": f"주차 {m['parking_label'] or '확인 필요'}",
+            "desc": m["parking_note"] or "주차 안내는 확인 후 반영합니다.",
+        },
+        {
+            "tab": "오시는 길", "chip": m["area"], "img": "assets/img/scene-consult.jpg",
+            "alt": "상담실에서 설명하는 모습",
+            "title": f"{m['area']}<br>{m['building'] or ''}".strip("<br>"),
+            "desc": f"주소는 {m['address']}입니다.",
+        },
+        {
+            "tab": "진료 순서", "chip": "진료 안내", "img": "assets/img/scene-diagnose.jpg",
+            "alt": "검사 화면을 확인하는 모습",
+            "title": "접수부터 정기검진까지<br>순서대로 안내합니다",
+            "desc": m["process"] or m["service"],
+        },
+    ]
+    body = "const POPUP_SLIDES = " + json.dumps(slides, ensure_ascii=False, indent=2) + ";"
+    text, n = re.subn(r"const POPUP_SLIDES = \[.*?\n\];", lambda _m: body, text, flags=re.S)
+    assert n == 1, "POPUP_SLIDES 를 찾지 못했습니다"
+    text = text.replace("'정원치과의원 공지'", f"'{m['name']} 공지'").replace("정원치과 템플릿", f"{m['brand']} 템플릿")
+    path.write_text(text, encoding="utf-8")
+
+
+def generate_site(template: Path, out: Path, m: dict) -> dict:
+    """템플릿 복사 → 설정·색·모션·문구 적용 → 한 벌(5페이지) 완성."""
+    start = len(warnings)
+    concept = m.get("concept") or {}
+    tag = f"[{concept.get('key', '').upper()}안 {concept.get('label', '')}] " if concept else ""
+    print(f"\n{tag}모델: {m['name']} / 대표 {m['owner'] or '-'} / {m['name_en']}")
+    print(f"{tag}시간: {m['hs']['weekday']} | night={m['hs']['night'] or '-'} | {m['hs']['sat'] or '-'} | 점심 {m['hours']['lunch'] or '-'}")
+    print(f"{tag}색  : {m['palette']['accent']} ({m['palette_reason']})")
+
+    copy_template(template, out)
+    write_clinic_config(out, m)
+    colored = patch_colors(out, m)
+    append_contrast_fix(out, m)
+    motion = patch_motion(out, m)
+    rebuild_popup(out, m)
+
+    builders = {
+        "index.html": page_index,
+        "about.html": page_about,
+        "treatments.html": page_treatments,
+        "doctors.html": page_doctors,
+        "contact.html": page_contact,
+    }
+    pages = {}
+    for page in PAGES:
+        path = out / page
+        doc = Doc(path, path.read_text(encoding="utf-8"))
+        builders[page](doc, m)   # 페이지 고유 문구를 먼저(원문 그대로 있을 때) 바꾼다
+        common_tokens(doc, m)    # 그다음 병원명·전화번호 같은 공통 토큰
+        doc.save()
+        pages[page] = doc.count
+        print(f"{tag}{page}: 치환 {doc.count}회")
+
+    concept_css_path = write_concept_css(out, m)
+    if concept_css_path:
+        print(f"{tag}concept.css: {concept_css_path}")
+    print(f"{tag}모션: {motion}")
+
+    return {
+        "concept": {"key": concept.get("key"), "label": concept.get("label")} if concept else None,
+        "out": str(out),
+        "submission_id": dig(m["raw"], "meta", "submission_id"),
+        "model": {k: m.get(k) for k in (
+            "name", "brand", "dept", "name_en", "owner", "address", "area", "building", "phone",
+            "action", "cta_short", "cta_long", "palette", "palette_reason", "hero_line", "area_meta",
+            "visit_h1", "style_scores", "tones", "faq", "hero_word",
+        )},
+        "hours": {"week": m["hours"]["week"], "lunch": m["hours"]["lunch"],
+                  "closed": m["hours"]["closed"],
+                  "strings": {k: v for k, v in m["hs"].items()}},
+        "concept_css": concept_css_path,
+        "color_files": colored,
+        "motion_patch": motion,
+        "pages": pages,
+        "warnings": warnings[start:],
+    }
+
+
+# ────────────────────────── 선택 허브 + 생성기 문서 ──────────────────────────
+REPO_URL = "https://github.com/hansaeroy/hansaeroy.github.io"
+LIVE_BASE = "https://hansaeroy.github.io/onboarding-3way-demo/"
+
+HUB_CSS = """
+:root{--ink:#1B2126;--body:#5C666E;--muted:#7A848B;--line:#E6EAED;--line2:#D5DBE0;
+  --bg:#FFFFFF;--wash:#F7F8F9}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px;line-height:1.75;letter-spacing:-.012em;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(20px,4vw,40px) 72px}
+.top{border-bottom:1px solid var(--line);padding-bottom:clamp(22px,3vw,36px)}
+.eyebrow{margin:0;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+h1{margin:10px 0 0;font-size:clamp(24px,3.2vw,34px);font-weight:600;letter-spacing:-.04em;line-height:1.3;color:var(--ink)}
+.sub{margin:14px 0 0;max-width:52em;font-size:15px;color:var(--body)}
+.sub b{font-weight:600;color:var(--ink)}
+.spec{display:flex;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.spec li{flex:1 1 160px;padding:14px 20px 0 0;font-size:13px;color:var(--ink)}
+.spec b{display:block;margin-bottom:3px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,34px);margin:clamp(26px,3.6vw,44px) 0 0}
+.card{display:flex;flex-direction:column;border-top:2px solid var(--sw,#1B2126);padding-top:14px;min-width:0}
+.shot{display:block;overflow:hidden;border:1px solid var(--line);background:var(--wash);aspect-ratio:16/11}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease}
+.shot:hover img{transform:scale(1.015)}
+.tag{margin:15px 0 0;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--sw,#2C3E50)}
+.card h2{margin:5px 0 0;font-size:19px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.one{margin:5px 0 0;font-size:13.5px;color:var(--muted)}
+.pts{margin:15px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.pts li{position:relative;padding:8px 0 8px 13px;font-size:13px;line-height:1.7;border-bottom:1px solid var(--line)}
+.pts li::before{content:"";position:absolute;left:0;top:16px;width:4px;height:4px;background:var(--sw,#2C3E50)}
+.sw{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px 10px;margin:13px 0 0;
+  font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sw span{display:flex;align-items:center;gap:6px}
+.sw i{width:14px;height:14px;flex:none;border:1px solid rgba(0,0,0,.07)}
+.go{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px;font-size:13px}
+.go b{font-weight:600;color:var(--ink)}
+.go .pages{font-size:11px;color:var(--muted);text-align:right}
+section{margin-top:clamp(40px,5.4vw,64px)}
+h2.sec{margin:0;font-size:clamp(18px,2vw,22px);font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.sec-lead{margin:10px 0 0;max-width:48em;font-size:13.5px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-top:1px solid var(--line)}
+.tbl thead th{padding-top:11px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--ink)}
+.tbl tbody th{width:112px;font-weight:600;color:var(--ink)}
+.tbl td{color:var(--body)}
+.tbl td b{font-weight:600;color:var(--ink)}
+.notes{margin-top:clamp(40px,5.4vw,64px);border-top:1px solid var(--ink);padding-top:22px}
+.notes ol{margin:14px 0 0;padding-left:18px;font-size:13.5px}
+.notes li{margin-top:7px}
+.hint{margin:16px 0 0;font-size:12.5px;color:var(--muted)}
+.hint code{font-size:12px;color:var(--ink)}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(36px,4.6vw,56px);
+  border-top:1px solid var(--line);padding-top:18px;font-size:11.5px;color:var(--muted)}
+.ft a{color:var(--ink)}
+@media (max-width:860px){
+  .cards{grid-template-columns:1fr;gap:30px}
+  .spec li{flex-basis:50%}
+  .tbl tbody th{width:84px}
+  .tbl{font-size:12.5px}
+  .tbl th,.tbl td{padding-right:8px}
+}
+"""
+
+
+def esc(text: str) -> str:
+    return (str(text or "").replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def build_hub(out: Path, m: dict, concepts: list[dict], brief: dict) -> Path:
+    """세 안을 한눈에 비교하고 클릭해 들어가는 허브 페이지."""
+    cards = []
+    for c in concepts:
+        t = c["tokens"]
+        pts = "".join(f"          <li>{esc(x)}</li>\n" for x in c["summary"])
+        cards.append(
+            f'      <article class="card" style="--sw:{t["accent"]}">\n'
+            f'        <a class="shot" href="{c["key"]}/index.html" aria-label="{esc(c["name"])} 첫 화면 열기">'
+            f'<img src="shots/hero-{c["key"]}.png" alt="{esc(c["name"])} 첫 화면" '
+            f'width="1440" height="900" loading="lazy" decoding="async"></a>\n'
+            f'        <p class="tag">{c["key"].upper()}안</p>\n'
+            f'        <h2>{esc(c["label"])}</h2>\n'
+            f'        <p class="one">{esc(c["tagline"])}</p>\n'
+            f'        <ul class="pts">\n{pts}        </ul>\n'
+            f'        <p class="sw"><span><i style="background:{t["accent"]}"></i>{t["accent"]}</span>'
+            f'<span><i style="background:{t["paper"]}"></i>{t["paper"]}</span>'
+            f'<span><i style="background:{t["bandbg"]}"></i>{t["bandbg"]}</span>'
+            f'<span><i style="background:{t["ink"]}"></i>{t["ink"]}</span></p>\n'
+            f'        <p class="go"><a href="{c["key"]}/index.html"><b>사이트 열기 →</b></a>'
+            f'<span class="pages">홈 · 소개 · 진료 · 의료진 · 예약</span></p>\n'
+            f'      </article>'
+        )
+
+    def mot(c):
+        v = c["motion"]
+        return f'리빌 {v["staggerMs"]}ms · 이동 {v["revealDistance"]}px · 스크롤 lerp {v["lerp"]}'
+
+    rows = [
+        ("바탕 · 포인트", *[f'{c["tokens"]["paper"]} · <b>{c["tokens"]["accent"]}</b>' for c in concepts]),
+        ("제목 글자",
+         '고딕 400 · 자간 넓게, 큰 영문은 작고 성기게',
+         '고딕 700 · 자간 좁게 · 대비 크게',
+         '세리프 500 · 잡지 지면처럼'),
+        ("사진 밴드",
+         '사진을 거의 지우고 회색조 · 검은 글자',
+         '네이비로 눌러 흰 영문을 세움',
+         '웜 브라운으로 눕히고 영문은 소문자체'),
+        ("움직임", *[mot(c) for c in concepts]),
+        ("어울리는 병원", *[c["fit"] for c in concepts]),
+        ("주의할 점", *[c["tradeoff"] for c in concepts]),
+    ]
+    body_rows = "".join(
+        "          <tr><th scope=\"row\">" + esc(r[0]) + "</th>" + "".join(f"<td>{r[i + 1]}</td>" for i in range(3)) + "</tr>\n"
+        for r in rows
+    )
+
+    hours = m["hs"]
+    closed = m["hours"]["closed"]
+    hours_txt = " / ".join(x for x in (hours["weekday"], hours["sat"], (closed + " 휴진") if closed else "") if x)
+    spec = [
+        ("업종", m["industry"].split("—")[0].strip() or m["dept"]),
+        ("지역", m["area"]),
+        ("진료시간", (hours["weekday"] or "확인 필요").replace("평일 ", "")),
+        ("토요일", (hours["sat"] or "확인 필요").replace("토 ", "")),
+        ("휴진", closed or "확인 필요"),
+        ("주요 행동", m["action"]),
+    ]
+    spec_html = "".join(f"        <li><b>{esc(k)}</b>{esc(v)}</li>\n" for k, v in spec)
+
+    page = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(m['name'])} — 디자인 시안 3안 비교</title>
+<meta name="description" content="{esc(m['name'])} 온보딩 답변으로 만든 디자인 시안 3안(A·B·C) 비교. 담긴 내용은 같고 색·글자·움직임만 다릅니다.">
+<meta property="og:title" content="{esc(m['name'])} — 디자인 시안 3안 비교">
+<meta property="og:description" content="A 미니멀 화이트 · B 딥 트러스트 · C 웜 에디토리얼">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<style>{HUB_CSS}</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow">온보딩 1건 → 시안 3안</p>
+    <h1>{esc(m['name'])}</h1>
+    <p class="sub">온보딩 답변 하나로 만든 세 가지 디자인입니다.<br>
+    <b>담긴 내용과 페이지는 같고, 색·글자·밴드·움직임만 다릅니다.</b><br>
+    마음에 드는 안을 고르시면 그 안으로 완성합니다.</p>
+    <ul class="spec">
+{spec_html}    </ul>
+  </header>
+
+  <main>
+    <div class="cards">
+{chr(10).join(cards)}
+    </div>
+
+    <section>
+      <h2 class="sec">같은 입력, 다른 결정</h2>
+      <p class="sec-lead">세 안 모두 5페이지(홈 · 병원 소개 · 진료 안내 · 의료진 · 오시는 길·예약)와 온보딩 답변이 같습니다. 아래는 디자인에서 갈리는 지점입니다.</p>
+      <table class="tbl">
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">A안 미니멀 화이트</th><th scope="col">B안 딥 트러스트</th><th scope="col">C안 웜 에디토리얼</th></tr>
+        </thead>
+        <tbody>
+{body_rows}        </tbody>
+      </table>
+    </section>
+
+    <section class="notes">
+      <h2 class="sec">고르시기 전에</h2>
+      <ol>
+        <li>세 안 중 하나를 고르면 나머지 둘은 버리셔도 됩니다. <b>섞고 싶은 부분</b>(예: B의 제목 굵기 + C의 색)은 말씀해 주세요. 같은 생성기에서 값만 바꿔 다시 뽑습니다.</li>
+        <li>사진은 모두 AI 생성 예시입니다. 로고와 실사 사진이 오면 그 자리만 교체합니다.</li>
+        <li>확인되지 않은 값은 지어내지 않았습니다. 의료진 약력·연혁·검사 장비·비급여 금액은 템플릿 예시로 남아 있고, 푸터 고지에 표시했습니다.</li>
+        <li>진료시간·주소·전화·FAQ는 온보딩에 적어 주신 값으로만 만들었습니다. 토요일 진료, 점심시간, 휴진일이 다르면 그 값부터 알려 주세요.</li>
+      </ol>
+      <p class="hint">GPT와 상의하실 때는 <a href="{REPO_URL}/blob/master/onboarding-3way-demo/generator/README.md"><code>onboarding-3way-demo/generator/README.md</code></a> 를 함께 보세요 — 필드 매핑표, 3안 설계, 코드 구조, 검증 결과가 들어 있습니다.</p>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <span>온보딩 v2 → 5페이지 × 3안 · <code>generate_from_onboarding.py</code></span>
+    <span><a href="{REPO_URL}/tree/master/onboarding-3way-demo">GitHub 저장소</a> · <a href="{REPO_URL}/blob/master/onboarding-3way-demo/generator/README.md">README</a></span>
+  </footer>
+</div>
+</body>
+</html>
+"""
+    path = out / "index.html"
+    path.write_text(page, encoding="utf-8")
+    (out / "shots").mkdir(exist_ok=True)
+    return path
+
+
+def generator_readme(m: dict, concepts: list[dict], brief: dict) -> str:
+    """generator/README.md — GPT와 코드·결정을 같이 보기 위한 문서."""
+    token_names = [
+        ("accent", "accent"), ("accent2", "accent-2"), ("deep", "accent-deep"), ("soft", "accent-soft"),
+        ("paper", "paper"), ("paper2", "paper-2"), ("paper3", "paper-3"),
+        ("ink", "ink"), ("body", "body"), ("line", "line"),
+    ]
+    t_rows = [
+        f"| `--{css_name}` | " + " | ".join(f"`{c['tokens'][key]}`" for c in concepts) + " |"
+        for key, css_name in token_names
+    ]
+    token_table = "\n".join(t_rows)
+
+    m_rows = []
+    for key, label in (
+        ("staggerMs", "한 장면 안 항목이 열리는 간격"),
+        ("revealDistance", "항목이 올라오는 거리"),
+        ("revealDuration", "한 항목이 나타나는 시간"),
+        ("lerp", "스크롤이 따라붙는 정도(작을수록 묵직)"),
+        ("pinSpan", "히어로를 붙잡아 두는 길이"),
+        ("scrub", "스크롤과 재생이 따라붙는 정도"),
+        ("photoRise", "스크롤 끝에서 사진이 물러나는 정도"),
+        ("bandBg", "사진 밴드 배경 이동"),
+        ("bandText", "사진 밴드 글자 이동"),
+        ("figure", "본문 사진 패럴렉스"),
+    ):
+        vals = " | ".join(str(c["motion"][key]) for c in concepts)
+        m_rows.append(f"| `{key}` | {vals} | {label} |")
+    motion_table = "\n".join(m_rows)
+
+    faq_lines = "\n".join(f"{i + 1}. **{q}** → {a}" for i, (q, a) in enumerate(m["faq"][:5]))
+    warnings_md = "\n".join(f"- {w}" for w in dict.fromkeys(warnings)) or "- 없음"
+
+    return f"""# 온보딩 1건 → 시안 3안 생성기 (A/B/C)
+
+`{m['name']}` 의 온보딩 제출(`{dig(brief, 'meta', 'submission_id')}`) 하나로
+**5페이지짜리 디자인 시안 3안**을 한 번에 뽑는 생성기와 그 결과물입니다.
+
+- 라이브 비교 허브: {LIVE_BASE}
+- A안(미니멀 화이트): {LIVE_BASE}a/
+- B안(딥 트러스트): {LIVE_BASE}b/
+- C안(웜 에디토리얼): {LIVE_BASE}c/
+- 저장소 폴더: {REPO_URL}/tree/master/onboarding-3way-demo
+
+> 이 문서는 사람과 GPT가 같이 읽고 **"어느 안으로 갈지"를 정하기 위한 문서**입니다.
+> 1~2장은 결정용, 3~5장은 코드 리뷰용, 6~7장은 남은 확인거리입니다.
+
+---
+
+## 1. 지금 정할 것 — A · B · C 중 하나
+
+| 안 | 한 줄 | 어울리는 병원 | 주의할 점 |
+| --- | --- | --- | --- |
+""" + "\n".join(
+        f"| **{c['key'].upper()}** {c['label']} | {c['tagline']} | {c['fit']} | {c['tradeoff']} |" for c in concepts
+    ) + f"""
+
+**섞기도 됩니다.** 예: "B의 제목 굵기 + C의 아이보리 바탕"처럼 말하면 `CONCEPTS[i]['tokens']` 와 `CONCEPTS[i]['css']` 값만 바꿔 다시 뽑습니다. 구조는 그대로라 3안을 다시 만드는 데 1분이면 됩니다.
+
+**결정 뒤에 하는 일:** 고른 안을 기준으로 ① 실사 사진·로고 교체 ② 예약 링크 연결 ③ 원장님 확인이 필요한 문구(진료 과목·장비·비급여) 채우기 ④ 도메인 연결.
+
+---
+
+## 2. 3안 설계
+
+### 2-1. 색 토큰 (`a|b|c/assets/css/concept.css` 의 `:root`)
+
+| 토큰 | A | B | C |
+| --- | --- | --- | --- |
+{token_table}
+
+색은 **`concept.css` 한 장으로만** 바뀝니다. 템플릿 원본 `style.css` · `tu.css` 는 손대지 않았고, 그 위에 이 파일을 한 장 더 링크했습니다.
+
+### 2-2. 타이포 · 레이아웃
+
+- **A 미니멀 화이트** — 제목 굵기 400, 자간 -.055em. 큰 영문은 작게(최대 {concepts[0]['hero_word']['max']}px) 성기게. 섹션 여백 1.18배, 사진 밴드는 사진을 16%만 남기고 회색조 + 검은 글자로 눕힘. 버튼·입력 필드 모서리 각지게.
+- **B 딥 트러스트** — 제목 굵기 700, 자간 -.05em, h1 최대 76px. 상단 띠(topstrip)를 네이비 {concepts[1]['tokens']['accent']} 로. 사진 밴드는 네이비로 88svh까지 키우고 흰 영문 700. CTA는 채운 네이비.
+- **C 웜 에디토리얼** — 제목을 세리프(`"Noto Serif KR", "Nanum Myeongjo", Batang, Georgia`). Google Fonts 의 `Noto Serif KR` 웹폰트를 함께 불러 지역·기기와 관계없이 같은 결과가 나옵니다. 아이보리 바탕 {concepts[2]['tokens']['paper']}, 큰 영문은 대문자 변형을 풀어 소문자체. 사진 밴드는 웜 브라운, 사진은 sepia .06.
+
+### 2-3. 모션 수치 (`assets/motion.js` 의 `MOTION_CONFIG`)
+
+| 값 | A | B | C | 의미 |
+| --- | --- | --- | --- | --- |
+{motion_table}
+
+A는 정적(짧게, 적게), B는 대비가 큰 이동, C는 길고 부드럽게. **숫자만 다르고 모션 코드는 동일**합니다.
+
+---
+
+## 3. 온보딩 필드 → 화면 반영 (매핑표)
+
+| 온보딩 필드 | 화면에서 쓰이는 곳 |
+| --- | --- |
+| `client.brand` | 병원명·브랜드·헤더·푸터·타이틀·OG |
+| `content.final_note` (파싱) | 영문 상호(`{m['name_en']}`), 대표자(`{m['owner'] or '확인 필요'}`) |
+| `business_info.road_address` | 주소(5페이지 전부) |
+| `business_info.phone` | 전화 표기 + `tel:` 링크 |
+| `business_info.opening_hours` | 진료시간·점심·휴진 (`clinic-config.js` + 시간표 + 안내문 + 오늘 진료칩) |
+| `business_info.parking` | 주차 안내·FAQ·오시는 길 |
+| `business.service` / `materials.partial.services` | 히어로·사진 밴드·진료 안내 리드 |
+| `business.target` | 병원 소개 리드 |
+| `business.customer_problem` / `desired_change` | 소개 본문 · 진료 철학 |
+| `business.differentiator` | 진료 철학 제목 · 기록 카드 · FAQ |
+| `business.memorable_message` | 히어로 한 줄 |
+| `project.primary_action` | 모든 CTA 문구 (`{m['cta_short']}` / `{m['cta_long']}`) |
+| `trust.customer_concerns` | FAQ 질문 순서 |
+| `materials.partial.pricing·policies·process` | 소개 · 오시는 길 · FAQ |
+| `content.must_know` | FAQ 비용 답변 |
+| `design.tone` / `style_diagnosis` | 포인트 컬러 후보와 모션 강도 (3안 모드에서는 컨셉이 우선) |
+| `design.avoid` | 리포트에만 남김 (화면 자동 적용 없음) |
+
+생성된 FAQ:
+
+{faq_lines}
+
+---
+
+## 4. 코드 구조 (리뷰 순서)
+
+```
+onboarding-3way-demo/
+  index.html                 비교 허브 (세 안 카드 + 차이 비교표)
+  a/  b/  c/                 시안 — 각각 5페이지(index·about·treatments·doctors·contact) + assets
+  shots/hero-a|b|c.png       허브 카드 썸네일 (PC 1440×900 첫 화면)
+  generator/                 생성기 + 입력 + 이 문서
+    generate_from_onboarding.py
+    last-brief.json
+    README.md
+```
+
+```bash
+python3 generate_from_onboarding.py \\
+  --brief last-brief.json \\
+  --template ../dental-template-preview \\
+  --out ../site-3way
+```
+
+`--mode single` 로 부르면 예전처럼 한 벌만(`site-out/`) 만듭니다.
+
+**실행 흐름**
+
+1. `build_model(brief, enrich, concept)` — 온보딩 JSON을 화면 문구 모델로 변환 (영업시간 파싱, FAQ 생성, 팔레트 선택)
+2. `copy_template()` — 템플릿을 `out/{{a,b,c}}` 로 복사 (원본은 읽기 전용, `.py`·스크린샷은 제외)
+3. `write_clinic_config()` — `assets/js/clinic-config.js` 의 `CLINIC_CONFIG` 교체 + 요일별 시간 계산 함수 교체
+4. `patch_colors()` — 포인트 컬러 계열 hex/`rgba()` 일괄 치환 (원본 파일은 복사본 안에서만)
+5. `append_contrast_fix()` · `patch_motion()` — 다크 섹션 대비 보정, `MOTION_CONFIG` 숫자 교체
+6. `rebuild_popup()` — 공지 슬라이드 팝업 문구를 병원 값으로 재구성
+7. `page_*(doc, m)` → `common_tokens(doc, m)` — 5페이지 문구 치환 (페이지 고유 문구 먼저, 공통 토큰 나중)
+8. `write_concept_css()` — `concept.css` 생성 + 5페이지에 링크 추가 (컨셉은 여기서만 갈립니다)
+9. `build_hub()` · `generator_readme()` — 비교 허브와 이 문서
+
+**설계 원칙 4개**
+
+1. 템플릿 원본(`work/dental-template-preview/`)은 **절대 수정하지 않는다.** 항상 복사본 위에서 고친다.
+2. 온보딩이 실제로 받은 값만 화면 문구로 쓴다. 받지 않은 값(의료진 약력·연혁·장비·비급여 금액)은 템플릿 예시를 두고 푸터 고지에 밝힌다.
+3. 치환은 `Doc.sub(required=True)` — 문자열이 없으면 **조용히 건너뛰지 않고 실패**한다. 템플릿이 바뀌면 바로 드러난다.
+4. 3안의 차이는 `CONCEPTS` 딕셔너리 한 곳에 모은다 — 색은 `tokens`, 글자는 `css`, 움직임은 `motion`.
+
+**어디부터 볼까**
+
+| 보고 싶은 것 | 위치 |
+| --- | --- |
+| 3안 정의(색·모션·카피 요약) | `CONCEPTS` (파일 위쪽) |
+| 컨셉별 CSS | `CONCEPT_CSS_TOKENS` · `CONCEPT_CSS_A/B/C` · `concept_css()` |
+| 색 치환 | `palette_from()` · `patch_colors()` |
+| 모션 수치 | `patch_motion()` |
+| 문구 생성 | `build_model()` · `page_index/about/treatments/doctors/contact()` |
+| FAQ 생성 규칙 | `build_model()` 안 `faq` 블록 |
+| 허브 페이지 | `build_hub()` |
+
+---
+
+## 5. 자동 검증 (`verify_3way.py`)
+
+허브 + 3안 × 5페이지를 PC 1440px · 모바일 390px 로 열어 확인합니다.
+
+| 항목 | 기준 |
+| --- | --- |
+| HTTP 상태 | 전부 200 |
+| 콘솔·페이지 에러 | 0 |
+| 깨진 이미지 | 0 |
+| 가로 스크롤 | 0px (모바일 포함) |
+| 포인트 컬러 | 페이지의 `--accent` 가 그 안의 값과 일치 (A≠B≠C) |
+| 바탕 톤 | `body` 배경색이 그 안의 값과 일치 |
+| 모션 수치 | `window.MOTION_CONFIG` 가 그 안의 값과 일치 |
+| 템플릿 잔여 문구 | "정원치과" · "김도현" · "하남풍산역" 0건 |
+
+<!-- VERIFY:START -->
+(아직 실행 전 — `run_verify.sh` 를 돌리면 이 자리에 결과가 적힙니다.)
+<!-- VERIFY:END -->
+
+---
+
+## 6. 확인되지 않아 예시로 남은 것
+
+- 의료진 약력·경력·전문의 자격, 개원 연도·연혁 — 온보딩에서 받지 않음
+- 검사 장비 목록, 임플란트 방문 횟수 같은 일반 진료 설명 — 템플릿 예시
+- 비급여 진료비 금액표 — 템플릿 예시 금액
+- 사진 전부 — AI 생성 예시 이미지
+- 후기·수치·자격 — 공개 전 증빙 확인 항목(`launch_blockers`)
+
+생성 중 경고:
+
+{warnings_md}
+
+---
+
+## 7. 다음 단계 후보
+
+1. **안 고르기** — A/B/C 중 하나 또는 픽셀 단위 섞기
+2. **다음 온보딩으로 확장** — 같은 명령에 `--brief` 만 받겨 쓰면 다른 병원 3안도 나옵니다(치과 외 업종은 템플릿 문구가 남습니다)
+3. **고객 전달용으로 다듬기** — 환자에게 보여줄 때는 3안 허브를 그대로 써도 되고, 2안으로 좁혀도 됩니다
+
+---
+
+## 8. GPT와 같이 볼 때
+
+이 문서 하나로 판단이 안 되는 부분은 아래 두 파일을 같이 붙여 넣으면 됩니다.
+
+- `generator/generate_from_onboarding.py` — 3안이 어디서 갈리는지(색=`CONCEPTS[].tokens`, 글자=`CONCEPTS[].css`, 움직임=`CONCEPTS[].motion`)
+- `a/index.html` / `b/index.html` / `c/index.html` — 실제 렌더링 결과 (미리보기: 위 라이브 링크)
+
+묻기 좋은 질문 예시: "세 안 중 임플란트 중심 병원에 맞는 건?", "B의 제목 무게 + C의 바탕색 조합이면 어떤 값이 바뀌어야 하나?", "이 생성기 구조에서 업종이 바뀔 때 깨질 부분은?"
+"""
+
+
+def write_generator_bundle(out: Path, m: dict, concepts: list[dict], brief_path: Path, brief: dict) -> None:
+    """generator/ 폴더 — 생성기 코드 + 입력 + 설명(README)."""
+    import shutil as _shutil
+    gdir = out / "generator"
+    gdir.mkdir(parents=True, exist_ok=True)
+    _shutil.copy2(Path(__file__).resolve(), gdir / "generate_from_onboarding.py")
+    _shutil.copy2(brief_path, gdir / "last-brief.json")
+    (gdir / "README.md").write_text(generator_readme(m, concepts, brief), encoding="utf-8")
+
+
+# ────────────────────────── 실행 ──────────────────────────
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    here = Path(__file__).resolve().parent
+    ap.add_argument("--brief", default=str(here / "last-brief.json"))
+    ap.add_argument("--template", default=str(here.parent / "dental-template-preview"))
+    ap.add_argument("--out", default="")
+    ap.add_argument("--enrich", default=str(here / "enrich.json"))
+    ap.add_argument("--report", default="")
+    ap.add_argument("--mode", choices=["three", "single"], default="three")
+    args = ap.parse_args()
+
+    template = Path(args.template)
+    brief_path = Path(args.brief)
+    brief = json.loads(brief_path.read_text(encoding="utf-8"))
+    enrich_path = Path(args.enrich)
+    enrich = json.loads(enrich_path.read_text(encoding="utf-8")) if enrich_path.exists() else {}
+    print(f"· brief   : {brief_path}")
+    print(f"· template: {template}")
+    if not template.is_dir():
+        raise SystemExit(f"템플릿 폴더가 없습니다: {template}")
+
+    if args.mode == "single":
+        out = Path(args.out) if args.out else here / "site-out"
+        report_path = Path(args.report) if args.report else here / "generation-report.json"
+        m = build_model(brief, enrich)
+        print(f"· 색      : {m['palette']['accent']} ({m['palette_reason']})")
+        print(f"· FAQ     : {len(m['faq'])}건")
+        report = generate_site(template, out, m)
+        report["brief"] = str(brief_path)
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"· 리포트 : {report_path}")
+        print(f"· 완료   : {out}")
+        return 0
+
+    out = Path(args.out) if args.out else here / "site-3way"
+    report_path = Path(args.report) if args.report else (out.parent / "generation-3way-report.json")
+    out.mkdir(parents=True, exist_ok=True)
+
+    reports = []
+    models = []
+    for concept in CONCEPTS:
+        m = build_model(brief, enrich, concept)
+        models.append(m)
+        reports.append(generate_site(template, out / concept["key"], m))
+
+    # 허브·생성기 문서는 A안 모델을 대표로 쓴다(세 안의 입력은 같다).
+    hub = build_hub(out, models[0], CONCEPTS, brief)
+    write_generator_bundle(out, models[0], CONCEPTS, brief_path, brief)
+    print(f"\n· 허브    : {hub}")
+    print(f"· generator: {out / 'generator'}")
+
+    combined = {
+        "brief": str(brief_path),
+        "submission_id": dig(brief, "meta", "submission_id"),
+        "submitted_at": dig(brief, "meta", "submitted_at"),
+        "out": str(out),
+        "concepts": [
+            {"key": c["key"], "label": c["label"], "tokens": c["tokens"], "motion": c["motion"]}
+            for c in CONCEPTS
+        ],
+        "sites": reports,
+        "hub": str(hub),
+    }
+    report_path.write_text(json.dumps(combined, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"· 리포트 : {report_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

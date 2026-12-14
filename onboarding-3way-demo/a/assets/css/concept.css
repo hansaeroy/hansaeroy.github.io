@@ -1,0 +1,72 @@
+/* ============================================================
+   concept.css — A안 · 미니멀 화이트
+   템플릿 원본(style.css · tu.css)은 그대로 두고 이 파일만 덧씌웁니다.
+   1) 색 토큰  2) 공통 보정  3) 미니멀 화이트 컨셉의 타이포·밴드 손질
+   ============================================================ */
+
+/* 1. 색 토큰 ------------------------------------------------- */
+:root{
+  --paper:#FFFFFF;          /* 바탕 */
+  --paper-2:#F8F9FA;       /* 섹션 바탕 */
+  --paper-3:#EDF0F3;       /* 카드·표 머리 */
+  --ink:#171C21;              /* 제목 */
+  --ink-2:#232A31;
+  --body:#5A646C;            /* 본문 */
+  --muted:#6C767E;
+  --faint:#99A2AA;
+  --line:#E5E9EC;
+  --line-2:#D4DADF;
+  --accent:#2C3E50;        /* 포인트 1색 */
+  --accent-2:#93A3B1;     /* 다크 섹션 라벨 */
+  --accent-deep:#1B2833;
+  --accent-soft:#EFF2F5;
+}
+
+/* 2. 공통 보정 — 바탕색이 바뀌면 흰색을 전제한 곳을 같이 맞춥니다 */
+body{background:var(--paper)}
+.hd{background:rgba(255,255,255,.94)}
+.hd.is-scrolled{background:rgba(255,255,255,.97)}
+.tu-hero__media,.svc__fig,.story__fig{background:#EEF1F3}
+.tu-hero__veil{background:linear-gradient(to top,#FFFFFF 0%,#FFFFFF 32%,rgba(255,255,255,.94) 58%,rgba(255,255,255,.62) 80%,rgba(255,255,255,0) 100%)}
+.tu-band{background:#F8F9FA}
+.tu-band__img{opacity:.16;filter:grayscale(1) contrast(.92);}
+.tu-band::after{background:linear-gradient(to top,rgba(248,249,250,.94) 0%,rgba(248,249,250,.82) 46%,rgba(255,255,255,.68) 100%)}
+.ft{background:var(--paper)}
+::selection{background:var(--accent)}
+
+/* 3. A안 — 미니멀 화이트: 여백을 늘리고, 굵기를 낮추고, 선을 얇게 ---- */
+h1,h2,h3{font-weight:400;letter-spacing:-.055em}
+h1{font-size:clamp(32px,4.4vw,62px);line-height:1.28}
+h2{font-size:clamp(25px,2.9vw,38px)}
+h3{font-weight:600}
+.tu-kicker{font-weight:500;letter-spacing:.34em;text-indent:.34em}
+.tu-sec,.tu-serv,.tu-stories,.tu-faq,.tu-visit{padding-top:calc(clamp(72px,9vw,132px) * 1.18)}
+.tu-serv{padding-bottom:calc(clamp(48px,6vw,80px) * 1.2)}
+.tu-phil__in{max-width:540px}
+.tu-sec__lead{max-width:34em}
+.tu-hero__line{font-weight:400;letter-spacing:.02em}
+.tu-hero__meta{letter-spacing:.32em;color:var(--muted)}
+.tu-hero__veil{height:68%}
+.tu-phil__h{font-weight:400}
+.tu-big{font-weight:200;font-size:clamp(26px,4.6vw,92px);letter-spacing:.10em}
+.tu-band{height:auto;min-height:clamp(360px,58svh,540px);display:grid;place-items:center;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(64px,8vw,110px) 0}
+.tu-band__in{color:var(--ink)}
+.tu-band__kicker{color:var(--accent);font-weight:500}
+.tu-band__word{color:var(--ink);font-weight:200;letter-spacing:.03em;font-size:clamp(32px,6.6vw,120px)}
+.tu-band__sub{color:var(--body)}
+.tu-band__meta{color:var(--muted)}
+.tu-serv__head,.tu-stories__head{text-align:left}
+.tu-sec__lead{text-align:left;margin-left:0;margin-right:0}
+.pill,.hd__btn,.ask__send,.ask__form input,.ask__form select{border-radius:0}
+.hd__btn{height:36px;padding:0 18px;border-color:var(--line-2);color:var(--ink)}
+.hd__btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill{height:46px;padding:0 24px;border-color:var(--line-2);color:var(--ink)}
+.pill:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.tu-hero__cta .pill{background:var(--ink);border-color:var(--ink);color:#fff}
+.tu-hero__cta .pill:hover{background:var(--accent);border-color:var(--accent)}
+.float__b{background:var(--paper);color:var(--accent);border:1px solid var(--line-2);box-shadow:none}
+.float__b:hover{background:var(--accent-soft);color:var(--accent-deep)}
+.tu-today{background:transparent;border:1px solid var(--line-2);color:var(--accent)}
+.story{border-top:1px solid var(--line)}
+.tu-serv__bar i{width:20%}
