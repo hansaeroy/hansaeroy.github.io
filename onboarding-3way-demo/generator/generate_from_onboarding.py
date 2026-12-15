@@ -82,7 +82,7 @@ body{background:var(--paper)}
 """
 
 CONCEPT_CSS_A = """
-/* 3. A안 — 미니멀 화이트: 여백을 늘리고, 굵기를 낮추고, 선을 얇게 ---- */
+/* 3. A안 — 에디토리얼 풀블리드: 여백을 늘리고, 굵기를 낮추고, 선을 얇게 ---- */
 h1,h2,h3{font-weight:400;letter-spacing:-.055em}
 h1{font-size:clamp(32px,4.4vw,62px);line-height:1.28}
 h2{font-size:clamp(25px,2.9vw,38px)}
@@ -137,7 +137,7 @@ h3{font-weight:600}
 """
 
 CONCEPT_CSS_B = """
-/* 3. B안 — 딥 트러스트: 굵은 제목, 진한 상단 띠, 네이비 밴드 -------------- */
+/* 3. B안 — 모던 클리닉 스플릿: 굵은 제목, 네이비 포인트, 각진 카드 ------------- */
 h1,h2,h3{font-weight:700;letter-spacing:-.05em}
 h1{font-size:clamp(36px,5vw,76px);line-height:1.2}
 h2{font-size:clamp(27px,3.2vw,46px)}
@@ -166,10 +166,181 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 .svc__name{font-weight:700;color:var(--ink)}
 .story__h{font-weight:700}
 .story__kicker,.story__more{font-weight:600}
+
+/* ============================================================
+   B안 전용 뼈대 — '모던 클리닉 · 스플릿 신뢰형'
+   티유치과의 전면 사진 히어로를 쓰지 않습니다.
+   첫 화면: 좌(배지·H1·핵심 진료 3키워드·진료시간·CTA) / 우(모서리를 정돈한 사진 프레임)
+   ============================================================ */
+
+/* 1) 스플릿 히어로 ------------------------------------------- */
+.b-hero{background:var(--paper);border-bottom:1px solid var(--line);
+  padding:clamp(24px,3.2vw,54px) 0 clamp(32px,4.2vw,64px)}
+.b-hero__in{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(24px,4vw,64px);align-items:center;width:100%;max-width:var(--shell);
+  margin:0 auto;padding:0 var(--gutter)}
+.b-hero__copy{display:block;padding:clamp(2px,1.4vw,16px) 0}
+.b-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--accent-soft);background:var(--accent-soft);
+  color:var(--accent-deep);font-size:11px;font-weight:700;letter-spacing:.05em}
+.b-badge::before{content:"";width:5px;height:5px;background:var(--accent);flex:none}
+.b-hero__h1{margin:clamp(13px,1.7vw,21px) 0 0;color:var(--ink);
+  font-size:clamp(29px,3.3vw,50px);line-height:1.24;letter-spacing:-.045em}
+.b-hero__lead{margin:clamp(11px,1.4vw,17px) 0 0;max-width:34em;
+  font-size:clamp(13.5px,1.02vw,15px);line-height:1.85;color:var(--body)}
+.b-keys{margin:clamp(15px,1.9vw,23px) 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.b-keys li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;
+  border-left:3px solid var(--accent);background:var(--paper-2);padding:9px 14px;
+  font-size:13px;line-height:1.5;color:var(--ink);letter-spacing:-.01em}
+.b-keys b{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+.b-hero__hours{margin:clamp(13px,1.7vw,19px) 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;
+  font-size:12.5px;letter-spacing:.01em;color:var(--muted)}
+.b-hero__hours b{color:var(--ink);font-weight:600}
+.b-hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:clamp(17px,2.1vw,25px)}
+.b-hero__cta .pill{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;
+  height:52px;padding:0 26px;font-size:13px}
+.b-hero__cta .pill:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.b-hero__ghost{font-size:12.5px;color:var(--accent);border-bottom:1px solid var(--line-2);padding-bottom:2px}
+.b-hero__ghost:hover{color:var(--accent-deep);border-bottom-color:var(--accent)}
+.b-hero__fig{position:relative;margin:0;border:1px solid var(--line-2);border-radius:6px;
+  overflow:hidden;background:var(--paper-3);box-shadow:0 28px 64px -38px rgba(18,40,63,.55)}
+.b-hero__fig img{display:block;width:100%;height:clamp(300px,42vw,530px);object-fit:cover;
+  object-position:52% 38%}
+.b-hero__cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:16px 18px;
+  background:linear-gradient(to top,rgba(14,32,54,.86),rgba(14,32,54,0));
+  color:rgba(255,255,255,.92);font-size:11.5px;line-height:1.6;letter-spacing:.02em}
+
+/* 2) 수치·시간 신뢰 스트립 (사진 밴드 대신) ------------------- */
+.b-band{height:auto;min-height:0;display:block;padding:clamp(38px,4.8vw,66px) 0}
+.b-band::after{display:none}
+.b-band__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  gap:clamp(20px,3.4vw,52px);align-items:center;width:100%;max-width:var(--shell);
+  margin:0 auto;padding:0 var(--gutter);text-align:left}
+.b-band__kicker{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.28em;color:rgba(255,255,255,.6)}
+.b-band__h{margin:12px 0 0;color:#fff;font-size:clamp(19px,1.95vw,27px);line-height:1.5;letter-spacing:-.02em}
+.b-band__p{margin:10px 0 0;max-width:30em;font-size:13px;line-height:1.85;color:rgba(255,255,255,.78)}
+.b-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18)}
+.b-nums>div{background:var(--accent-deep);padding:clamp(12px,1.4vw,18px) clamp(14px,1.6vw,20px)}
+.b-nums dt{margin:0;font-size:10px;font-weight:600;letter-spacing:.16em;color:rgba(255,255,255,.62)}
+.b-nums dd{margin:6px 0 0;font-size:clamp(12.5px,1.05vw,14.5px);font-weight:600;color:#fff;line-height:1.45}
+
+/* 3) 진료 안내 — 가로 슬라이드 대신 2×2 카드 그리드 ---------- */
+.b-svc{padding:clamp(54px,6.6vw,104px) 0 clamp(44px,5vw,78px);border-top:1px solid var(--line);overflow:visible}
+.b-svc__head{text-align:left;width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
+.b-svc__head .tu-big{font-size:clamp(28px,4vw,60px);color:var(--ink);letter-spacing:-.045em;white-space:normal}
+.b-sec__kicker{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.28em;color:var(--accent);text-transform:uppercase}
+.b-h2{margin:10px 0 0;color:var(--ink);font-size:clamp(24px,2.5vw,36px);line-height:1.35;letter-spacing:-.04em}
+.b-svc__head .tu-sec__lead{margin-left:0;margin-right:0;text-align:left;max-width:42em}
+.b-svc__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(13px,1.7vw,24px);width:100%;max-width:var(--shell);
+  margin:clamp(24px,3vw,40px) auto 0;padding:0 var(--gutter)}
+.b-svc__grid .svc{flex:none;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  grid-template-areas:"fig body" "fig cta";grid-template-rows:minmax(0,1fr) auto;
+  border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper)}
+.b-svc__grid .svc__fig{grid-area:fig;aspect-ratio:auto;height:100%;min-height:200px;background:var(--paper-3)}
+.b-svc__grid .svc__body{grid-area:body;display:block;margin:0;text-align:left;
+  padding:clamp(15px,1.7vw,23px) clamp(15px,1.7vw,23px) 0}
+.b-svc__grid .svc__name{font-size:clamp(17px,1.6vw,21px)}
+.b-svc__grid .svc__desc{margin-top:9px;font-size:13px;line-height:1.8}
+.b-svc__grid .svc__cta{grid-area:cta;margin:0;text-align:left;
+  padding:clamp(11px,1.3vw,17px) clamp(15px,1.7vw,23px) clamp(15px,1.7vw,22px)}
+.b-svc__grid .svc__cta .pill{height:38px;padding:0 16px;font-size:12px}
+
+/* 4) 진단 기록 — 카드 레일 대신 3열 정보 카드 ------------------ */
+.b-stories{padding:clamp(54px,6.6vw,104px) 0;border-top:1px solid var(--line-2);
+  background:var(--paper-2);overflow:visible}
+.b-info__head{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter);text-align:left}
+.b-info__head .tu-sec__lead{margin-left:0;margin-right:0;text-align:left;max-width:42em}
+.b-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(13px,1.7vw,24px);
+  width:100%;max-width:var(--shell);margin:clamp(22px,2.8vw,38px) auto 0;padding:0 var(--gutter);
+  counter-reset:bnum}
+.b-info .story{flex:none;display:flex;flex-direction:column;border:1px solid var(--line);
+  background:var(--paper);padding:clamp(14px,1.6vw,20px);text-align:left}
+.b-info .story::before{counter-increment:bnum;content:"0" counter(bnum);display:block;
+  margin-bottom:12px;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--accent)}
+.b-info .story__fig{aspect-ratio:16/10;border-radius:2px}
+.b-info .story__kicker{margin-top:12px}
+.b-info .story__h{font-size:clamp(16px,1.35vw,19px)}
+.b-info .story__more{margin-top:auto;padding-top:12px}
+
+/* 5) 오시는 길 — 표를 신뢰형 카드로 --------------------------- */
+.b-visit{border-top:1px solid var(--line-2);background:var(--paper)}
+.b-visit .tu-visit__h{color:var(--ink);font-weight:700}
+.b-visit .tu-hours{border-top:2px solid var(--accent);border-bottom:1px solid var(--line)}
+.b-visit .tu-hours caption{font-weight:600;color:var(--ink);letter-spacing:.03em}
+.b-visit .tu-visit__acts .pill{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* 5-2) FAQ — 제목(좌) + 질문(우) 2열 정보 배치 ---------------- */
+.concept-b .tu-faq__in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  grid-template-rows:auto auto 1fr;gap:0 clamp(24px,4vw,64px);max-width:var(--shell);
+  margin:0 auto;padding:0 var(--gutter);text-align:left}
+.concept-b .tu-faq__in>.tu-kicker{grid-column:1;grid-row:1}
+.concept-b .tu-faq__in>.tu-faq__h{grid-column:1;grid-row:2;margin-top:10px}
+.concept-b .tu-faq__in>.tu-sec__lead{grid-column:1;grid-row:3;margin-left:0;margin-right:0;
+  text-align:left;max-width:28em}
+.concept-b .tu-faq__in>.faq{grid-column:2;grid-row:1 / span 3;margin-top:0;text-align:left}
+@media (max-width:900px){
+  .concept-b .tu-faq__in{grid-template-columns:1fr;grid-template-rows:auto}
+  .concept-b .tu-faq__in>.tu-kicker,.concept-b .tu-faq__in>.tu-faq__h,
+  .concept-b .tu-faq__in>.tu-sec__lead,.concept-b .tu-faq__in>.faq{grid-column:1;grid-row:auto}
+  .concept-b .tu-faq__in>.faq{margin-top:24px}
+}
+
+/* 6) 하위 페이지 머리 — 좌 문구 / 우 사진 프레임 --------------- */
+.b-phead{background:var(--paper);border-bottom:1px solid var(--line);
+  padding:clamp(22px,2.8vw,42px) 0 clamp(26px,3.2vw,46px)}
+.b-phead__in{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  gap:clamp(22px,3.4vw,56px);align-items:center;width:100%;max-width:var(--shell);
+  margin:0 auto;padding:0 var(--gutter)}
+.b-phead .crumb{margin-bottom:clamp(13px,1.7vw,19px)}
+.b-phead__h1{margin:clamp(11px,1.5vw,17px) 0 0;color:var(--ink);
+  font-size:clamp(27px,3vw,45px);line-height:1.26;letter-spacing:-.045em}
+.b-phead__lead{margin:clamp(11px,1.4vw,17px) 0 0;max-width:40em;
+  font-size:clamp(13.5px,1.02vw,15px);line-height:1.85;color:var(--body)}
+.b-phead__fig{margin:0;border:1px solid var(--line-2);border-radius:5px;overflow:hidden;
+  background:var(--paper-3);box-shadow:0 22px 52px -40px rgba(18,40,63,.5)}
+.b-phead__fig img{display:block;width:100%;height:clamp(200px,24vw,320px);object-fit:cover}
+
+/* 7) 하위 페이지 공통 — 각진 카드 · 진한 띠 -------------------- */
+.concept-b .band{background:var(--accent-deep)}
+.concept-b .band img{filter:saturate(.7) contrast(1.02)}
+.concept-b .sec--ink{background:var(--accent-deep)}
+.concept-b .tabs button{border-radius:2px}
+.concept-b .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.concept-b .figure,.concept-b .figure--45 img,.concept-b .figure--43 img{border-radius:2px}
+
+/* 8) 반응형 — 390px에서는 히어로가 상하 2단으로 쌓인다 --------- */
+@media (max-width:900px){
+  .b-hero{padding-top:16px}
+  .b-hero__in{grid-template-columns:1fr;gap:clamp(18px,4vw,26px)}
+  .b-badge{font-size:10.5px;padding:6px 11px}
+  .b-hero__h1{font-size:clamp(25px,7vw,33px);line-height:1.26}
+  .b-keys{gap:6px}
+  .b-keys li{padding:8px 12px;font-size:12.5px}
+  .b-hero__fig img{height:clamp(210px,38svh,290px)}
+  .b-band__in{grid-template-columns:1fr;gap:18px}
+  .b-nums>div{padding:11px 13px}
+  .b-svc__grid{grid-template-columns:1fr;gap:12px}
+  .b-svc__grid .svc{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:150px}
+  .b-svc__grid .svc__fig{min-height:150px}
+  .b-info{grid-template-columns:1fr}
+  .b-info .story{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);
+    grid-template-areas:"fig kicker" "fig h" "fig p" "fig more";align-items:start;gap:0 14px}
+  .b-info .story::before{display:none}
+  .b-info .story__fig{grid-area:fig;aspect-ratio:1/1}
+  .b-info .story__kicker{grid-area:kicker;margin-top:0}
+  .b-info .story__h{grid-area:h}
+  .b-info .story__p{grid-area:p}
+  .b-info .story__more{grid-area:more}
+  .b-phead__in{grid-template-columns:1fr;gap:18px}
+  .b-phead__fig img{height:clamp(170px,30svh,240px)}
+  .concept-b .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 """
 
 CONCEPT_CSS_C = """
-/* 3. C안 — 웜 에디토리얼: 세리프 제목, 아이보리 바탕, 부드러운 사진 톤 ---- */
+/* 3. C안 — 웜 내추럴 매거진: 세리프 제목, 크림 바탕, 아치 사진 톤 ---------- */
 :root{--f-display:"Noto Serif KR","Nanum Myeongjo",Batang,"바탕",Georgia,serif}
 h1,h2,h3,.tu-big,.tu-band__word,.tu-hero__word,.brand__word{font-family:var(--f-display)}
 h1,h2{font-weight:500;letter-spacing:-.03em}
@@ -192,20 +363,141 @@ h3{font-weight:500;letter-spacing:-.02em}
 .tu-hero__meta{color:var(--muted);letter-spacing:.3em}
 .pill{letter-spacing:.02em}
 .hd__btn{font-weight:500}
+
+/* ============================================================
+   C안 전용 뼈대 — '웜 내추럴 · 매거진/카드형'
+   전면 사진 히어로 대신 크림 바탕 위 가운데 정렬 헤드라인 → 아치 사진 → 이야기 카드.
+   ============================================================ */
+
+/* 1) 중앙 정렬 에디토리얼 히어로 ----------------------------- */
+.c-hero{background:var(--paper);padding:clamp(34px,4.4vw,72px) 0 clamp(28px,3.4vw,52px);text-align:center}
+.c-hero__in{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
+.c-hero__eyebrow{margin:0;font-size:11px;font-weight:500;letter-spacing:.26em;color:var(--muted)}
+.c-hero__h1{margin:clamp(15px,1.9vw,25px) auto 0;max-width:20em;color:var(--ink);
+  font-size:clamp(29px,3.5vw,54px);line-height:1.32;letter-spacing:-.02em}
+.c-hero__lead{margin:clamp(13px,1.7vw,21px) auto 0;max-width:38em;
+  font-size:clamp(13.5px,1.02vw,15px);line-height:1.9;color:var(--body)}
+.c-hero__cta{display:flex;justify-content:center;margin-top:clamp(17px,2.1vw,25px)}
+.c-hero__cta .pill{background:transparent;border-color:var(--accent);color:var(--accent);
+  height:50px;padding:0 28px;border-radius:999px;font-weight:500;letter-spacing:.04em}
+.c-hero__cta .pill:hover{background:var(--accent);border-color:var(--accent);color:#FAF7F2}
+.c-hero__fig{position:relative;margin:clamp(24px,3vw,42px) auto 0;width:min(100%,860px);
+  border-radius:280px 280px 14px 14px;overflow:hidden;background:var(--paper-3);border:1px solid var(--line);
+  box-shadow:0 30px 70px -46px rgba(107,63,40,.5)}
+.c-hero__fig img{display:block;width:100%;height:clamp(250px,31vw,410px);object-fit:cover;object-position:54% 42%}
+.c-hero__cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:14px 16px;
+  background:linear-gradient(to top,rgba(43,33,27,.66),rgba(43,33,27,0));
+  color:rgba(250,247,242,.94);font-size:11.5px;line-height:1.6;letter-spacing:.02em}
+
+/* 2) 사진 밴드 대신 — 둥근 사진 + 이야기 글 ------------------- */
+.c-band{height:auto;min-height:0;display:block;padding:clamp(40px,5vw,74px) 0}
+.c-band::after{display:none}
+.c-band__in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:clamp(20px,3.2vw,52px);align-items:center;width:100%;max-width:var(--shell);
+  margin:0 auto;padding:0 var(--gutter);text-align:left}
+.c-band__fig{margin:0;border-radius:170px 170px 10px 10px;overflow:hidden;
+  border:1px solid rgba(250,247,242,.16);background:#2A1E17}
+.c-band__fig img{display:block;width:100%;height:clamp(230px,25vw,340px);object-fit:cover}
+.c-band__kicker{margin:0;font-size:10.5px;font-weight:500;letter-spacing:.28em;color:rgba(250,247,242,.62)}
+.c-band__h{margin:13px 0 0;color:#FAF7F2;font-family:var(--f-display);font-weight:400;
+  font-size:clamp(20px,2.1vw,31px);line-height:1.52;letter-spacing:.004em}
+.c-band__p{margin:11px 0 0;max-width:32em;font-size:13px;line-height:1.9;color:rgba(250,247,242,.76)}
+.c-band__meta{margin:13px 0 0;font-size:10.5px;letter-spacing:.18em;color:rgba(250,247,242,.5)}
+
+/* 3) 진료 안내 — 매거진 카드(아치 사진 · 엇갈린 배치) --------- */
+.c-svc{padding:clamp(52px,6.4vw,100px) 0;border-top:1px solid var(--line);text-align:center;overflow:visible}
+.c-svc__head{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
+.c-svc__head .tu-big{font-size:clamp(28px,3.8vw,58px);color:var(--accent);font-weight:400;white-space:normal}
+.c-svc__head .tu-sec__lead{max-width:36em}
+.c-svc__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(22px,3vw,46px) clamp(16px,2.4vw,38px);width:100%;max-width:1000px;
+  margin:clamp(26px,3.2vw,46px) auto 0;padding:0 var(--gutter);text-align:left}
+.c-svc__grid .svc{flex:none;display:flex;flex-direction:column}
+.c-svc__grid .svc:nth-child(2),.c-svc__grid .svc:nth-child(4){margin-top:clamp(0px,3.2vw,52px)}
+.c-svc__grid .svc__fig{aspect-ratio:4/5;border-radius:150px 150px 8px 8px;overflow:hidden;background:var(--paper-3)}
+.c-svc__grid .svc__body{display:block;margin-top:15px}
+.c-svc__grid .svc__name{font-family:var(--f-display);font-size:clamp(19px,1.8vw,24px);color:var(--ink);font-weight:500}
+.c-svc__grid .svc__desc{margin-top:8px;font-size:13px;line-height:1.85}
+.c-svc__grid .svc__cta{margin-top:12px;text-align:left}
+.c-svc__grid .svc__cta .pill{height:38px;padding:0 16px;font-size:12px;border-radius:999px}
+
+/* 4) 진단 기록 — 레일 대신 쌓인 매거진 카드 ------------------- */
+.c-stories{padding:clamp(52px,6.4vw,100px) 0;border-top:1px solid var(--line);
+  background:var(--paper-2);text-align:center;overflow:visible}
+.c-stories__head{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
+.c-story-list{display:grid;gap:clamp(14px,1.9vw,26px);width:100%;max-width:960px;
+  margin:clamp(24px,3vw,42px) auto 0;padding:0 var(--gutter);text-align:left}
+.c-story-list .story{flex:none;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  grid-template-areas:"fig kicker" "fig h" "fig p" "fig more";grid-template-rows:auto auto 1fr auto;
+  gap:0 14px;align-items:start;border:0;border-radius:16px;background:var(--paper);
+  padding:clamp(11px,1.3vw,17px);box-shadow:0 18px 40px -34px rgba(107,63,40,.4)}
+.c-story-list .story__fig{grid-area:fig;aspect-ratio:5/4;border-radius:12px;align-self:stretch;height:100%}
+.c-story-list .story__kicker{grid-area:kicker;margin-top:clamp(4px,1vw,10px)}
+.c-story-list .story__h{grid-area:h;font-family:var(--f-display);font-weight:500}
+.c-story-list .story__p{grid-area:p}
+.c-story-list .story__more{grid-area:more;align-self:end}
+
+/* 5) 오시는 길 — 크림 표 카드 -------------------------------- */
+.c-visit{border-top:1px solid var(--line);background:var(--paper)}
+.c-visit .tu-visit__h{color:var(--ink);font-family:var(--f-display);font-weight:500}
+.c-visit .tu-hours{border:1px solid var(--line);border-radius:12px;background:var(--paper-2);
+  padding:6px 16px 4px}
+.c-visit .tu-hours caption{padding:10px 0 8px;color:var(--muted)}
+
+/* 6) 하위 페이지 머리 — 가운데 정렬 + 아치 사진 -------------- */
+.c-phead{background:var(--paper);border-bottom:1px solid var(--line);text-align:center;
+  padding:clamp(26px,3.4vw,52px) 0 clamp(24px,3vw,44px)}
+.c-phead__in{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
+.c-phead .crumb{justify-content:center;margin-bottom:clamp(14px,1.9vw,22px)}
+.c-phead__eyebrow{margin:0;font-size:11px;font-weight:500;letter-spacing:.26em;color:var(--muted)}
+.c-phead__h1{margin:clamp(11px,1.5vw,19px) auto 0;max-width:22em;color:var(--ink);
+  font-size:clamp(26px,3vw,43px);line-height:1.34}
+.c-phead__lead{margin:clamp(11px,1.5vw,17px) auto 0;max-width:42em;
+  font-size:clamp(13.5px,1.02vw,15px);line-height:1.9;color:var(--body)}
+.c-phead__fig{margin:clamp(18px,2.4vw,30px) auto 0;width:min(100%,760px);
+  border-radius:200px 200px 10px 10px;overflow:hidden;border:1px solid var(--line);background:var(--paper-3)}
+.c-phead__fig img{display:block;width:100%;height:clamp(190px,21vw,290px);object-fit:cover}
+
+/* 7) 하위 페이지 공통 — 둥근 사진 · 웜 톤 -------------------- */
+.concept-c .band{background:var(--accent-deep);margin:0 clamp(14px,3.4vw,56px);border-radius:20px}
+.concept-c .band img{filter:sepia(.14) saturate(.9);border-radius:20px}
+.concept-c .band .band__in{padding-left:clamp(20px,3.4vw,56px);padding-right:clamp(20px,3.4vw,56px)}
+.concept-c .figure,.concept-c .figure img{border-radius:14px}
+.concept-c .tabs button{border-radius:999px}
+.concept-c .sec--ink{background:var(--ink)}
+
+/* 8) 반응형 -------------------------------------------------- */
+@media (max-width:900px){
+  .c-hero{padding-top:clamp(22px,4.4vw,32px)}
+  .c-hero__h1{font-size:clamp(25px,6.8vw,32px);line-height:1.34}
+  .c-hero__fig{border-radius:170px 170px 10px 10px}
+  .c-hero__fig img{height:clamp(210px,34svh,280px)}
+  .c-band__in{grid-template-columns:1fr;gap:16px}
+  .c-band__fig{border-radius:120px 120px 8px 8px}
+  .c-band__fig img{height:clamp(190px,30svh,250px)}
+  .c-svc__grid{grid-template-columns:1fr;gap:22px}
+  .c-svc__grid .svc:nth-child(2),.c-svc__grid .svc:nth-child(4){margin-top:0}
+  .c-svc__grid .svc__fig{aspect-ratio:4/3;border-radius:110px 110px 8px 8px}
+  .c-story-list .story{grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"fig" "kicker" "h" "p" "more";gap:0}
+  .c-story-list .story__fig{aspect-ratio:16/10;margin-bottom:12px}
+  .c-story-list .story__kicker{margin-top:0}
+  .c-phead__fig img{height:clamp(150px,26svh,220px)}
+}
 """
 
 
 CONCEPTS: list[dict] = [
     {
         "key": "a",
-        "label": "미니멀 화이트",
-        "name": "A안 · 미니멀 화이트",
-        "tagline": "여백과 헤어라인만 남긴 단정한 화이트",
+        "label": "에디토리얼 풀블리드",
+        "name": "A안 · 에디토리얼 풀블리드형",
+        "tagline": "전면 사진 위에 문구를 얹고 여백으로 눌러내는 잡지 표지형",
         "summary": [
-            "화이트 바탕 · 슬레이트 포인트 #2C3E50 한 색",
-            "제목 굵기를 낮추고 자간을 넓힌 조용한 타이포",
-            "사진 밴드를 밝게 눕히고, 구획선·버튼을 각지게",
-            "모션은 짧게, 이동 거리도 작게 (정적·차분)",
+            "첫 화면: 화면을 꽉 채운 사진 + 바닥을 가로지르는 큰 영문 + 가운데 문구·CTA",
+            "화이트 바탕 · 슬레이트 포인트 #2C3E50 한 색, 얇은 제목",
+            "진료 안내는 옆으로 넘기는 가로 카드, 구획선·버튼은 각지게",
+            "모션은 짧게 — 사진이 축소되며 물러나는 스크롤 연출",
         ],
         "fit": "과장 없이 조용한 인상을 원하는 병원. 사진보다 여백이 살아야 하는 로고·텍스트 자산이 적은 경우.",
         "tradeoff": "화이트·무채색 계열이라 색으로 기억되는 힘은 약합니다. 경쟁 병원과 비슷해 보일 위험이 가장 큽니다.",
@@ -231,14 +523,14 @@ CONCEPTS: list[dict] = [
     },
     {
         "key": "b",
-        "label": "딥 트러스트",
-        "name": "B안 · 딥 트러스트",
-        "tagline": "딥 네이비와 굵은 제목으로 세우는 신뢰",
+        "label": "스플릿 신뢰형",
+        "name": "B안 · 모던 클리닉 스플릿",
+        "tagline": "좌우로 나눈 상담 카드 — 신뢰를 먼저 세우는 구조",
         "summary": [
-            "딥 네이비 포인트 #1B3A5C · 진한 상단 띠",
-            "굵은 제목과 큰 대비 — 임플란트·수술처럼 무게 있는 진료에 어울림",
-            "사진 밴드를 네이비로 눌러 흰 영문을 세움",
-            "버튼은 채운 네이비, 모서리는 각지게",
+            "첫 화면: 좌측 배지·핵심 문구·진료 3키워드·진료시간·CTA / 우측 모서리 정돈 사진 프레임",
+            "딥 네이비 포인트 #1B3A5C · 굵은 제목 · 각진 버튼",
+            "진료 안내는 2×2 카드 그리드, 사진 밴드 대신 수치·진료시간 스트립",
+            "하위 페이지도 좌 문구·우 사진의 나뉜 머리",
         ],
         "fit": "전문성·신뢰를 먼저 보여야 하는 병원. 임플란트·교정처럼 결정에 시간이 걸리는 고가 진료가 주력인 경우.",
         "tradeoff": "색이 무거워 밝고 가벼운 인상을 원하는 병원에는 부담이 될 수 있습니다. 여성·아동 비중이 높으면 A·C가 낫습니다.",
@@ -262,14 +554,14 @@ CONCEPTS: list[dict] = [
     },
     {
         "key": "c",
-        "label": "웜 에디토리얼",
-        "name": "C안 · 웜 에디토리얼",
-        "tagline": "아이보리 바탕과 세리프 제목의 따뜻한 잡지 같은 결",
+        "label": "웜 매거진",
+        "name": "C안 · 웜 내추럴 매거진",
+        "tagline": "크림 바탕 위 아치 사진과 이야기 카드가 이어지는 동네 치과",
         "summary": [
-            "아이보리 바탕 #FAF7F2 · 테라코타 포인트 #8A5638",
-            "제목을 세리프로 — 잡지 지면 같은 결",
-            "사진 밴드를 웜 브라운으로 눕히고 영문은 소문자체로",
-            "패럴렉스·리빌을 길고 부드럽게 (천천히 따라오는 손맛)",
+            "첫 화면: 가운데 정렬 헤드라인·CTA → 아치형 사진 프레임",
+            "아이보리 바탕 #FAF7F2 · 테라코타 포인트 #8A5638 · 세리프 제목",
+            "진료 안내는 엇갈린 매거진 카드, 진단 기록은 둥근 카드로 쌓기",
+            "하위 페이지도 가운데 머리 + 아치 사진",
         ],
         "fit": "상담·예방·가족 진료처럼 편안한 인상이 중요한 병원. 사진과 글이 많은 사이트에서 강합니다.",
         "tradeoff": "세리프 제목은 작은 화면에서 획이 가늘어 보일 수 있고, 급성 통증·수술 중심 병원에는 인상이 무를 수 있습니다.",
@@ -1191,8 +1483,12 @@ def apply_demo(text: str, m: dict, page: str, concept_key: str = "") -> str:
 
     # ④ 페이지별 안내
     if page == "index.html":
-        text = text.replace('<div class="tu-hero__type">',
-                            f'<div class="tu-hero__type">\n          <p class="demo-badge">{DEMO_BADGE}</p>', 1)
+        # 첫 화면 데모 배지 — A는 티유치과 히어로, B·C는 각자 다른 히어로에 붙인다
+        for anchor in ('<div class="tu-hero__type">', '<div class="b-hero__copy">', '<div class="c-hero__in">'):
+            if anchor in text:
+                text = text.replace(anchor,
+                                    f'{anchor}\n          <p class="demo-badge">{DEMO_BADGE}</p>', 1)
+                break
     if page == "contact.html":
         text = text.replace('<form class="form" id="booking-form" novalidate>',
                             DEMO_BOX + '\n        <form class="form" id="booking-form" novalidate>', 1)
@@ -1607,6 +1903,277 @@ def rebuild_popup(out: Path, m: dict) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+# ─────────────────── 안별 레이아웃 뼈대 (B·C 전용 마크업) ───────────────────
+# A안은 티유치과 원본 뼈대(전면 사진 히어로 + 가로 카드 레일)를 그대로 씁니다.
+# B·C는 같은 온보딩 값으로 **첫 화면 구조부터 다른 마크업**을 씁니다.
+#   B — 스플릿 히어로(좌 문구·우 사진 프레임) · 2×2 진료 카드 · 수치 스트립 · 3열 정보 카드
+#   C — 가운데 정렬 에디토리얼 히어로 · 아치 사진 · 매거진 카드 · 쌓인 이야기 카드
+
+PHEAD_PHOTOS = {
+    "about.html": ("assets/img/scene-consult.jpg", "밝은 상담실에서 환자와 마주 않은 원장", 1400, 933),
+    "treatments.html": ("assets/img/ct.jpg", "파노라마 촬영 화면을 가리키며 설명하는 모습", 1000, 1250),
+    "doctors.html": ("assets/img/consult.jpg", "모니터의 촬영 사진을 함께 보는 원장과 환자", 1400, 1050),
+    "contact.html": ("assets/img/room.jpg", "큰 창과 나무 수납장이 있는 진료실", 1400, 1050),
+    "index.html": ("assets/img/consult.jpg", "상담실에서 촬영 사진을 함께 보는 모습", 1400, 1050),
+}
+
+
+def _service_keywords(m: dict, n: int = 3) -> list[str]:
+    """첫 화면에 세울 진료 키워드 — 온보딩 service 답변에서 앞의 3개만."""
+    raw = re.sub(r"(을|를)\s*진료합니다\.?$", "", clean(m.get("service"))).strip(" .。")
+    parts = [p.strip(" .。") for p in re.split(r"[,/]", raw) if p.strip(" .。")]
+    if len(parts) < n:
+        parts = [p.strip(" .。") for p in re.split(r",|·|/", raw) if p.strip(" .。")]
+    out = []
+    for p in parts:
+        p = re.sub(r"\s*\([^)]*\)", "", p).strip()
+        if not p or len(p) > 18:
+            continue
+        out.append(p)
+        if len(out) == n:
+            break
+    return out or ["정밀 진단", "1:1 상담", "예약제 진료"]
+
+
+def _hours_line(m: dict) -> str:
+    hs = m["hs"]
+    return " · ".join(x for x in (hs["weekday"], hs["night"], hs["sat"]) if x)
+
+
+def _phead_parts(text: str) -> tuple[str, str, str, str] | None:
+    """템플릿 .phead 블록에서 (전체 블록, crumb, h1 안쪽, lead 안쪽)을 꺼닅다."""
+    found = re.search(r'  <div class="phead">.*?\n  </div>\n', text, flags=re.S)
+    if not found:
+        return None
+    block = found.group(0)
+    crumb = re.search(r'<nav class="crumb".*?</nav>', block, flags=re.S)
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", block, flags=re.S)
+    lead = re.search(r'<p class="lead"[^>]*>(.*?)</p>', block, flags=re.S)
+    if not (crumb and h1):
+        return None
+    return block, crumb.group(0), h1.group(1), (lead.group(1) if lead else "")
+
+
+def _b_hero(m: dict) -> str:
+    keys = "\n".join(
+        f'          <li><b>0{i + 1}</b><span>{esc(k)}</span></li>' for i, k in enumerate(_service_keywords(m))
+    )
+    lead = first_sentence(m["change"] or m["diff"] or m["service"])
+    # B안 H1 = 진료 철학 한 줄(후기 인용이 아니라 '무엇을 어떻게 보는지') — 짧게 세워 2줄 안에 들어가게
+    head = (consult_hero_line(m["industry"], m["name"], m["diff"], m["change"],
+                             m["memorable"], m["service"])
+            or first_sentence(m["diff"] or m["change"] or m["service"]))
+    src, alt, w, h = PHEAD_PHOTOS["index.html"]
+    return f'''  <section class="b-hero">
+    <div class="b-hero__in">
+      <div class="b-hero__copy">
+        <p class="b-badge">{esc(m["area_meta"])}</p>
+        <h1 class="b-hero__h1">{split_two_lines(head, 22)}</h1>
+        <p class="b-hero__lead">{esc(lead)}</p>
+        <ul class="b-keys">
+{keys}
+        </ul>
+        <p class="b-hero__hours"><b>진료 시간</b> <span>{esc(_hours_line(m))}</span></p>
+        <div class="b-hero__cta">
+          <a class="pill" href="contact.html#booking">{esc(m["cta_short"])} <span aria-hidden="true">→</span></a>
+          <a class="b-hero__ghost" href="treatments.html">진료 안내 보기</a>
+        </div>
+      </div>
+      <figure class="b-hero__fig">
+        <img src="{src}" alt="{alt}" width="{w}" height="{h}" fetchpriority="high" decoding="async">
+        <figcaption class="b-hero__cap">상담 자리에서 치료 계획과 비용을 함께 확인합니다.</figcaption>
+      </figure>
+    </div>
+  </section>'''
+
+
+def _b_band(m: dict) -> str:
+    hs, hh = m["hs"], m["hours"]
+    nums = [("진료 시간", hs["weekday"] or "확인 필요")]
+    if hs["night"]:
+        nums.append(("야간진료", hs["night"]))
+    else:
+        nums.append(("휴진일", f"{hh['closed']} 휴진" if hh["closed"] else "확인 필요"))
+    nums.append(("토요일", hs["sat"] or "확인 필요"))
+    nums.append(("주차", m["parking_label"] or "확인 필요"))
+    cells = "\n".join(f"        <div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in nums)
+    head = first_sentence(m["partial_services"] or m["service"])
+    body = m["diff"] or m["change"] or m["service"]
+    return f'''  <section class="tu-band b-band" aria-labelledby="tu-band-title">
+    <div class="b-band__in">
+      <div>
+        <p class="b-band__kicker">진료 안내</p>
+        <h2 class="b-band__h" id="tu-band-title">{esc(head)}</h2>
+        <p class="b-band__p">{esc(body)}</p>
+      </div>
+      <dl class="b-nums">
+{cells}
+      </dl>
+    </div>
+  </section>'''
+
+
+def _c_hero(m: dict) -> str:
+    lead = first_sentence(m["change"] or m["diff"] or m["service"])
+    # C안 H1 = 환자 목소리(후기)를 매거진 헤드라인처럼 세운다 — 따옴표로 인용임을 밝힌다
+    head = m["memorable"] or m["hero_line"]
+    head = f"“{head}”" if not head.startswith(("“", '"')) else head
+    src, alt, w, h = "assets/img/scene-consult.jpg", "밝은 상담실에서 환자와 마주 않은 원장", 1400, 933
+    return f'''  <section class="c-hero">
+    <div class="c-hero__in">
+      <p class="c-hero__eyebrow">{esc(m["area_meta"])}</p>
+      <h1 class="c-hero__h1">{split_two_lines(head, 18)}</h1>
+      <p class="c-hero__lead">{esc(lead)}</p>
+      <div class="c-hero__cta">
+        <a class="pill" href="contact.html#booking">{esc(m["cta_short"])} <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="c-hero__fig">
+        <img src="{src}" alt="{alt}" width="{w}" height="{h}" fetchpriority="high" decoding="async">
+        <figcaption class="c-hero__cap">상담 자리에서 촬영 사진과 치료 계획을 함께 봅니다.</figcaption>
+      </figure>
+    </div>
+  </section>'''
+
+
+def _c_band(m: dict) -> str:
+    head = first_sentence(m["partial_services"] or m["service"])
+    body = m["diff"] or m["change"] or m["service"]
+    meta = " · ".join(x for x in (
+        (f"주차 {m['parking_label']}" if m["parking_label"] else ""),
+        (m["scope"].split(",")[0] if m["scope"] else ""),
+        m["area"],
+    ) if x)
+    return f'''  <section class="tu-band c-band" aria-labelledby="tu-band-title">
+    <div class="c-band__in">
+      <figure class="c-band__fig">
+        <img src="assets/img/room.jpg" alt="큰 창과 나무 수납장이 있는 진료실" width="1400" height="1050" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="c-band__kicker">진료 이야기</p>
+        <h2 class="c-band__h" id="tu-band-title">{esc(head)}</h2>
+        <p class="c-band__p">{esc(body)}</p>
+        <p class="c-band__meta">{esc(meta)}</p>
+      </div>
+    </div>
+  </section>'''
+
+
+def _b_phead(parts: tuple[str, str, str, str], m: dict, page: str) -> str:
+    _, crumb, h1, lead = parts
+    src, alt, w, h = PHEAD_PHOTOS.get(page, PHEAD_PHOTOS["about.html"])
+    return f'''  <div class="b-phead">
+    <div class="shell b-phead__in">
+      <div class="b-phead__copy">
+        {crumb}
+        <h1 class="b-phead__h1">{h1}</h1>
+        <p class="b-phead__lead">{lead}</p>
+      </div>
+      <figure class="b-phead__fig">
+        <img src="{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </div>
+'''
+
+
+def _c_phead(parts: tuple[str, str, str, str], m: dict, page: str) -> str:
+    _, crumb, h1, lead = parts
+    src, alt, w, h = PHEAD_PHOTOS.get(page, PHEAD_PHOTOS["about.html"])
+    return f'''  <div class="c-phead">
+    <div class="shell c-phead__in">
+      {crumb}
+      <h1 class="c-phead__h1">{h1}</h1>
+      <p class="c-phead__lead">{lead}</p>
+      <figure class="c-phead__fig">
+        <img src="{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </div>
+'''
+
+
+def _layout_b(doc: Doc, m: dict, page: str) -> None:
+    text = doc.text
+    if page == "index.html":
+        text = re.sub(r'  <section class="tu-hero" data-hero>.*?</section>',
+                      lambda _m: _b_hero(m), text, count=1, flags=re.S)
+        text = re.sub(r'  <section class="tu-band" aria-labelledby="tu-band-title">.*?</section>',
+                      lambda _m: _b_band(m), text, count=1, flags=re.S)
+        text = text.replace('<section class="tu-serv" id="services" data-scene>',
+                            '<section class="tu-serv b-svc" id="services">', 1)
+        text = text.replace('<div class="shell tu-serv__head">',
+                            '<div class="shell b-svc__head">', 1)
+        text = text.replace('<p class="tu-kicker" data-rv>진료 안내</p>',
+                            '<p class="b-sec__kicker" data-rv>TREATMENTS</p>', 1)
+        text = text.replace('<h2 class="tu-big" data-rv>Dental Services</h2>',
+                            '<h2 class="b-h2" data-rv>진료는 이렇게 진행됩니다</h2>', 1)
+        text = text.replace('<div class="tu-serv__rail" id="servrail" tabindex="0"'
+                            ' aria-label="진료 안내 카드 — 좌우로 넘겨 보세요">',
+                            '<div class="b-svc__grid">', 1)
+        text = re.sub(r'    <div class="tu-serv__ctrl">.*?\n    </div>\n', "", text, count=1, flags=re.S)
+        text = text.replace('<section class="tu-stories" data-scene>',
+                            '<section class="tu-stories b-stories">', 1)
+        text = text.replace('<p class="tu-kicker" data-rv>진단 기록</p>',
+                            '<p class="b-sec__kicker" data-rv>RECORDS</p>', 1)
+        text = text.replace('<h2 class="tu-big" data-rv>Clinic Stories</h2>',
+                            '<h2 class="b-h2" data-rv>진단 기록과 진료진</h2>', 1)
+        text = text.replace('<div class="shell tu-stories__head">',
+                            '<div class="shell b-info__head">', 1)
+        text = text.replace('<div class="tu-stories__rail">', '<div class="b-info">', 1)
+        text = text.replace('<section class="tu-visit" id="book" data-scene>',
+                            '<section class="tu-visit b-visit" id="book">', 1)
+    else:
+        parts = _phead_parts(text)
+        if parts:
+            text = text.replace(parts[0], _b_phead(parts, m, page), 1)
+        else:
+            warn(f"B안 {page}: .phead 블록을 찾지 못해 새 머리로 바꾸지 못했습니다")
+    text = text.replace("<body>", '<body class="concept-b">', 1)
+    doc.text = text
+
+
+def _layout_c(doc: Doc, m: dict, page: str) -> None:
+    text = doc.text
+    if page == "index.html":
+        text = re.sub(r'  <section class="tu-hero" data-hero>.*?</section>',
+                      lambda _m: _c_hero(m), text, count=1, flags=re.S)
+        text = re.sub(r'  <section class="tu-band" aria-labelledby="tu-band-title">.*?</section>',
+                      lambda _m: _c_band(m), text, count=1, flags=re.S)
+        text = text.replace('<section class="tu-serv" id="services" data-scene>',
+                            '<section class="tu-serv c-svc" id="services">', 1)
+        text = text.replace('<div class="shell tu-serv__head">',
+                            '<div class="shell c-svc__head">', 1)
+        text = text.replace('<div class="tu-serv__rail" id="servrail" tabindex="0"'
+                            ' aria-label="진료 안내 카드 — 좌우로 넘겨 보세요">',
+                            '<div class="c-svc__grid">', 1)
+        text = re.sub(r'    <div class="tu-serv__ctrl">.*?\n    </div>\n', "", text, count=1, flags=re.S)
+        text = text.replace('<section class="tu-stories" data-scene>',
+                            '<section class="tu-stories c-stories">', 1)
+        text = text.replace('<div class="shell tu-stories__head">',
+                            '<div class="shell c-stories__head">', 1)
+        text = text.replace('<div class="tu-stories__rail">', '<div class="c-story-list">', 1)
+        text = text.replace('<section class="tu-visit" id="book" data-scene>',
+                            '<section class="tu-visit c-visit" id="book">', 1)
+    else:
+        parts = _phead_parts(text)
+        if parts:
+            text = text.replace(parts[0], _c_phead(parts, m, page), 1)
+        else:
+            warn(f"C안 {page}: .phead 블록을 찾지 못해 새 머리로 바꾸지 못했습니다")
+    text = text.replace("<body>", '<body class="concept-c">', 1)
+    doc.text = text
+
+
+def restructure(doc: Doc, m: dict) -> None:
+    """A안은 건드리지 않고, B·C만 페이지별 다른 뼈대로 다시 썼다."""
+    key = (m.get("concept") or {}).get("key")
+    page = doc.path.name
+    if key == "b":
+        _layout_b(doc, m, page)
+    elif key == "c":
+        _layout_c(doc, m, page)
+
+
 def generate_site(template: Path, out: Path, m: dict) -> dict:
     """템플릿 복사 → 설정·색·모션·문구 적용 → 한 벌(5페이지) 완성."""
     start = len(warnings)
@@ -1636,6 +2203,7 @@ def generate_site(template: Path, out: Path, m: dict) -> dict:
         doc = Doc(path, path.read_text(encoding="utf-8"))
         builders[page](doc, m)   # 페이지 고유 문구를 먼저(원문 그대로 있을 때) 바꾼다
         common_tokens(doc, m)    # 그다음 병원명·전화번호 같은 공통 토큰
+        restructure(doc, m)      # B·C는 마크업 뼈대까지 다시 세운다(A는 그대로)
         doc.save()
         pages[page] = doc.count
         print(f"{tag}{page}: 치환 {doc.count}회")
@@ -1773,15 +2341,23 @@ def build_hub(out: Path, m: dict, concepts: list[dict], brief: dict) -> Path:
         return f'리빌 {v["staggerMs"]}ms · 이동 {v["revealDistance"]}px · 스크롤 lerp {v["lerp"]}'
 
     rows = [
+        ("첫 화면 구조",
+         '전면 사진 한 장 + 가운데 문구·CTA (풀블리드)',
+         '좌 문구 칼럼 / 우 사진 프레임 (스플릿)',
+         '가운데 헤드라인 → 아치 사진 (매거진)'),
+        ("진료 섹션",
+         '옆으로 넘기는 가로 카드 레일',
+         '2×2 카드 그리드 + 수치·진료시간 스트립',
+         '엇갈려 쌓인 둥근 매거진 카드'),
+        ("하위 페이지 머리",
+         '왼쪽 정렬 텍스트 머리',
+         '좌 문구 · 우 사진의 나뉜 머리',
+         '가운데 정렬 머리 + 아치 사진'),
         ("바탕 · 포인트", *[f'{c["tokens"]["paper"]} · <b>{c["tokens"]["accent"]}</b>' for c in concepts]),
         ("제목 글자",
          '고딕 400 · 자간 넓게, 큰 영문은 작고 성기게',
          '고딕 700 · 자간 좁게 · 대비 크게',
          '세리프 500 · 잡지 지면처럼'),
-        ("사진 밴드",
-         '사진을 거의 지우고 회색조 · 검은 글자',
-         '네이비로 눌러 흰 영문을 세움',
-         '웜 브라운으로 눕히고 영문은 소문자체'),
         ("움직임", *[mot(c) for c in concepts]),
         ("어울리는 병원", *[c["fit"] for c in concepts]),
         ("주의할 점", *[c["tradeoff"] for c in concepts]),
@@ -1810,9 +2386,9 @@ def build_hub(out: Path, m: dict, concepts: list[dict], brief: dict) -> Path:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(m['name'])} — 디자인 시안 3안 비교</title>
-<meta name="description" content="{esc(m['name'])} 온보딩 답변으로 만든 디자인 시안 3안(A·B·C) 비교. 담긴 내용은 같고 색·글자·움직임만 다릅니다.">
+<meta name="description" content="{esc(m['name'])} 온보딩 답변으로 만든 디자인 시안 3안(A·B·C) 비교. 담긴 내용은 같고 첫 화면 구조·섹션 배치·색·글자·움직임이 다릅니다.">
 <meta property="og:title" content="{esc(m['name'])} — 디자인 시안 3안 비교">
-<meta property="og:description" content="A 미니멀 화이트 · B 딥 트러스트 · C 웜 에디토리얼">
+<meta property="og:description" content="A 에디토리얼 풀블리드 · B 스플릿 신뢰형 · C 웜 매거진">
 <meta property="og:type" content="website">
 {"""<meta name=\"robots\" content=\"noindex, nofollow\">""" if m.get("demo") else ""}
 <link rel="icon" href="data:,">
@@ -1826,7 +2402,7 @@ def build_hub(out: Path, m: dict, concepts: list[dict], brief: dict) -> Path:
     {f'<p class="demo-line"><b>템플릿 데모 · 실제 예약 접수 없음</b> · 세 안의 예약 폼은 시연용이며 실제로 전송되지 않습니다.</p>' if m.get('demo') else ''}
     <h1>{esc(m['name'])}</h1>
     <p class="sub">온보딩 답변 하나로 만든 세 가지 디자인입니다.<br>
-    <b>담긴 내용과 페이지는 같고, 색·글자·밴드·움직임만 다릅니다.</b><br>
+    <b>담긴 내용은 같고, 첫 화면 구조·섬션 배치부터 다릅니다.</b><br>
     마음에 드는 안을 고르시면 그 안으로 완성합니다.</p>
     <ul class="spec">
 {spec_html}    </ul>
@@ -1839,10 +2415,10 @@ def build_hub(out: Path, m: dict, concepts: list[dict], brief: dict) -> Path:
 
     <section>
       <h2 class="sec">같은 입력, 다른 결정</h2>
-      <p class="sec-lead">세 안 모두 5페이지(홈 · 병원 소개 · 진료 안내 · 의료진 · 오시는 길·예약)와 온보딩 답변이 같습니다. 아래는 디자인에서 갈리는 지점입니다.</p>
+      <p class="sec-lead">세 안 모두 5페이지(홈 · 병원 소개 · 진료 안내 · 의료진 · 오시는 길·예약)와 온보딩 답변이 같습니다. 다른 것은 레이아웃 뼈대입니다. 아래는 세 안이 갈리는 지점입니다.</p>
       <table class="tbl">
         <thead>
-          <tr><th scope="col">구분</th><th scope="col">A안 미니멀 화이트</th><th scope="col">B안 딥 트러스트</th><th scope="col">C안 웜 에디토리얼</th></tr>
+          <tr><th scope="col">구분</th>{"".join(f'<th scope="col">{esc(c["name"])}</th>' for c in concepts)}</tr>
         </thead>
         <tbody>
 {body_rows}        </tbody>
@@ -1914,9 +2490,9 @@ def generator_readme(m: dict, concepts: list[dict], brief: dict) -> str:
 **5페이지짜리 디자인 시안 3안**을 한 번에 뽑는 생성기와 그 결과물입니다.
 
 - 라이브 비교 허브: {LIVE_BASE}
-- A안(미니멀 화이트): {LIVE_BASE}a/
-- B안(딥 트러스트): {LIVE_BASE}b/
-- C안(웜 에디토리얼): {LIVE_BASE}c/
+- A안(에디토리얼 풀블리드): {LIVE_BASE}a/
+- B안(모던 클리닉 스플릿): {LIVE_BASE}b/
+- C안(웜 내추럴 매거진): {LIVE_BASE}c/
 - 저장소 폴더: {REPO_URL}/tree/master/onboarding-3way-demo
 
 > 이 문서는 사람과 GPT가 같이 읽고 **"어느 안으로 갈지"를 정하기 위한 문서**입니다.
@@ -1932,7 +2508,7 @@ def generator_readme(m: dict, concepts: list[dict], brief: dict) -> str:
         f"| **{c['key'].upper()}** {c['label']} | {c['tagline']} | {c['fit']} | {c['tradeoff']} |" for c in concepts
     ) + f"""
 
-**섞기도 됩니다.** 예: "B의 제목 굵기 + C의 아이보리 바탕"처럼 말하면 `CONCEPTS[i]['tokens']` 와 `CONCEPTS[i]['css']` 값만 바꿔 다시 뽑습니다. 구조는 그대로라 3안을 다시 만드는 데 1분이면 됩니다.
+**섞기도 됩니다.** 예: "B의 제목 굵기 + C의 아이보리 바탕"처럼 말하면 `CONCEPTS[i]['tokens']` 와 `CONCEPTS[i]['css']` 값만, "B의 스플릿 히어로에 C의 아치 사진"처럼 구조를 섞으면 `restructure()` 를 고쳐 다시 뽑습니다.
 
 **결정 뒤에 하는 일:** 고른 안을 기준으로 ① 실사 사진·로고 교체 ② 예약 링크 연결 ③ 원장님 확인이 필요한 문구(진료 과목·장비·비급여) 채우기 ④ 도메인 연결.
 
@@ -1948,11 +2524,13 @@ def generator_readme(m: dict, concepts: list[dict], brief: dict) -> str:
 
 색은 **`concept.css` 한 장으로만** 바뀝니다. 템플릿 원본 `style.css` · `tu.css` 는 손대지 않았고, 그 위에 이 파일을 한 장 더 링크했습니다.
 
-### 2-2. 타이포 · 레이아웃
+**A는 티유치과 원본 뼈대를 그대로 쓰고, B·C는 `restructure()` 가 마크업 자체를 다시 세웁니다** (첫 화면·섹션 카드·진료 카드 배치). 세 안 모두 PC(1440×900)·모바일(390×844) 첫 화면에 H1과 CTA가 함께 보입니다.
 
-- **A 미니멀 화이트** — 제목 굵기 400, 자간 -.055em. 첫 화면은 **상담 문구가 제목**이 되고 큰 영문 상호는 작게(최대 {concepts[0]['hero_word']['max']}px) 옅게 깔립니다. 섹션 여백 1.18배, 사진 밴드는 사진을 40%까지 올려 공간이 읽히게 하고 회색조 + 검은 글자로 눕힘. 데스크톱 히어로는 고정·사진 패럴렉스 없이 그대로 흘러가고(`hero.enabled:false`), 움직임 줄이기에서는 카피와 CTA가 바로 보입니다. 버튼·입력 필드 모서리 각지게.
-- **B 딥 트러스트** — 제목 굵기 700, 자간 -.05em, h1 최대 76px. 상단 띠(topstrip)를 네이비 {concepts[1]['tokens']['accent']} 로. 사진 밴드는 네이비로 88svh까지 키우고 흰 영문 700. CTA는 채운 네이비.
-- **C 웜 에디토리얼** — 제목을 세리프(`"Noto Serif KR", "Nanum Myeongjo", Batang, Georgia`). Google Fonts 의 `Noto Serif KR` 웹폰트를 함께 불러 지역·기기와 관계없이 같은 결과가 나옵니다. 아이보리 바탕 {concepts[2]['tokens']['paper']}, 큰 영문은 대문자 변형을 풀어 소문자체. 사진 밴드는 웜 브라운, 사진은 sepia .06.
+### 2-2. 레이아웃 뼈대 · 타이포
+
+- **A 에디토리얼 풀블리드형** — 티유치과 원본 뼈대. 첫 화면은 **화면을 꽉 채운 사진 + 가운데 상담 문구·CTA**, 진료 안내는 **가로 카드 레일**, 진단 기록도 가로 레일. 제목 굵기 400, 자간 -.055em. 사진 밴드는 사진을 40%까지 올려 공간이 읽히게 하고 회색조 + 검은 글자로 눕힘. 데스크톱 히어로는 고정·사진 패럴렉스 없이 그대로 흘러가고(`hero.enabled:false`), 움직임 줄이기에서도 카피와 CTA가 바로 보입니다.
+- **B 모던 클리닉 · 스플릿 신뢰형** — 첫 화면부터 다릅니다. **좌우 2단(PC) / 상하 2단(모바일) 스플릿 히어로** — 좌측에 배지·핵심 진료 철학 H1·진료 3키워드·진료시간·CTA, 우측에 모서리를 정돈한 사진 프레임(인물 풀블리드 오버레이 없음). 사진 밴드 대신 **수치·진료시간 신뢰 스트립**, 진료 안내는 **2×2 카드 그리드**, 진단 기록은 **3열 번호 카드**, FAQ는 **제목(좌)+질문(우) 2열**. 하위 페이지 머리도 좌 문구·우 사진으로 나뉩니다. 제목 굵기 700, 포인트 {concepts[1]['tokens']['accent']}.
+- **C 웜 내추럴 · 매거진/카드형** — 첫 화면부터 다릅니다. **가운데 정렬 에디토리얼 헤드라인 + CTA → 아치형 사진 프레임**. 진료 안내는 **엇갈려 쌓인 매거진 카드**, 진단 기록은 **둥근 카드로 쌓기**, 하위 페이지 머리는 가운데 정렬 + 아치 사진. 제목은 세리프(`"Noto Serif KR", "Nanum Myeongjo", Batang, Georgia`), 바탕 {concepts[2]['tokens']['paper']}, 포인트 {concepts[2]['tokens']['accent']}.
 
 ### 2-3. 모션 수치 (`assets/motion.js` 의 `MOTION_CONFIG`)
 
@@ -2029,6 +2607,10 @@ python3 generate_from_onboarding.py \\
 | --- | --- |
 | 데모 안내 문구·CTA·폼 비활성 | `apply_demo()` · `write_demo()` · `DEMO_*` 상수 |
 | 홈 '진료 과정 보기' 목적지 | `page_index()` 의 `story__more` 치환 + `page_treatments()` 의 `id="process"` |
+| B안 첫 화면 구성(배지·키워드·CTA) | `_b_hero()` · `CONCEPT_CSS_B` 의 `b-hero` 블록 |
+| C안 첫 화면 구성(아치 사진·헤드라인) | `_c_hero()` · `CONCEPT_CSS_C` 의 `c-hero` 블록 |
+| B·C 섹션 배치(카드 그리드·정보 카드) | `_layout_b()` · `_layout_c()` + `b-svc`·`b-info`·`c-svc`·`c-story-list` CSS |
+| 하위 페이지 머리 사진 | `PHEAD_PHOTOS` |
 | 모바일 첫 화면(H1·CTA) 위치 | `CONCEPT_CSS_A` 의 `@media (max-width:900px)` 블록 |
 | 움직임 줄이기 밴드 톤 | `CONCEPT_CSS_A` 의 `@media (prefers-reduced-motion: reduce)` |
 | 공유 이미지 | `write_og_image()` |
@@ -2042,7 +2624,8 @@ python3 generate_from_onboarding.py \\
 5. `append_contrast_fix()` · `patch_motion()` — 다크 섹션 대비 보정, `MOTION_CONFIG` 숫자 교체
 6. `rebuild_popup()` — 공지 슬라이드 팝업 문구를 병원 값으로 재구성
 7. `page_*(doc, m)` → `common_tokens(doc, m)` — 5페이지 문구 치환 (페이지 고유 문구 먼저, 공통 토큰 나중)
-8. `write_concept_css()` — `concept.css` 생성 + 5페이지에 링크 추가 (컨셉은 여기서만 갈립니다)
+7-1. `restructure(doc, m)` — B·C만 마크업 뼈대 재구성(`_layout_b`·`_layout_c`: 히어로·밴드·카드 배치·하위 머리). A는 통과
+8. `write_concept_css()` — `concept.css` 생성 + 5페이지에 링크 추가 (색·타이포·레이아웃 CSS가 여기서 갈립니다)
 9. `write_demo()` — 데모 모드에서 `demo.css`·`og-preview.jpg` 생성 + 5페이지에 noindex·OG· 데모 안내·CTA·폼 비활성 (`apply_demo()`)
 10. `build_hub()` · `generator_readme()` — 비교 허브와 이 문서
 
@@ -2051,7 +2634,7 @@ python3 generate_from_onboarding.py \\
 1. 템플릿 원본(`work/dental-template-preview/`)은 **절대 수정하지 않는다.** 항상 복사본 위에서 고친다.
 2. 온보딩이 실제로 받은 값만 화면 문구로 쓴다. 받지 않은 값(의료진 약력·연혁·장비·비급여 금액)은 템플릿 예시를 두고 푸터 고지에 밝힌다.
 3. 치환은 `Doc.sub(required=True)` — 문자열이 없으면 **조용히 건너뛰지 않고 실패**한다. 템플릿이 바뀌면 바로 드러난다.
-4. 3안의 차이는 `CONCEPTS` 딕셔너리 한 곳에 모은다 — 색은 `tokens`, 글자는 `css`, 움직임은 `motion`.
+4. 3안의 차이는 `CONCEPTS` 딕셔너리와 `restructure()` 두 곳에 모은다 — 색은 `tokens`, 글자·레이아웃 CSS는 `css`, 움직임은 `motion`, B·C의 마크업은 `restructure()`.
 
 **어디부터 볼까**
 
@@ -2059,6 +2642,7 @@ python3 generate_from_onboarding.py \\
 | --- | --- |
 | 3안 정의(색·모션·카피 요약) | `CONCEPTS` (파일 위쪽) |
 | 컨셉별 CSS | `CONCEPT_CSS_TOKENS` · `CONCEPT_CSS_A/B/C` · `concept_css()` |
+| B·C 레이아웃 뼈대 | `restructure()` · `_layout_b()` · `_layout_c()` · `_b_hero()` · `_c_hero()` |
 | 색 치환 | `palette_from()` · `patch_colors()` |
 | 모션 수치 | `patch_motion()` |
 | 문구 생성 | `build_model()` · `page_index/about/treatments/doctors/contact()` |
@@ -2079,7 +2663,9 @@ python3 generate_from_onboarding.py \\
 | 가로 스크롤 | 0px (모바일 포함) |
 | 포인트 컬러 | 페이지의 `--accent` 가 그 안의 값과 일치 (A≠B≠C) |
 | 바탕 톤 | `body` 배경색이 그 안의 값과 일치 |
+| 사진 밴드 톤 | `.tu-band` 배경색이 세 안 모두 다름 |
 | 모션 수치 | `window.MOTION_CONFIG` 가 그 안의 값과 일치 |
+| 첫 화면 | A는 모바일 390×844에서 H1·CTA가 스크롤 없이 함께 보임 (B·C는 첫 화면 실측표로 확인) |
 | 템플릿 잔여 문구 | "정원치과" · "김도현" · "하남풍산역" 0건 |
 
 <!-- VERIFY:START -->

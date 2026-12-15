@@ -1,7 +1,7 @@
 /* ============================================================
-   concept.css — B안 · 딥 트러스트
+   concept.css — B안 · 모던 클리닉 스플릿
    템플릿 원본(style.css · tu.css)은 그대로 두고 이 파일만 덧씌웁니다.
-   1) 색 토큰  2) 공통 보정  3) 딥 트러스트 컨셉의 타이포·밴드 손질
+   1) 색 토큰  2) 공통 보정  3) 스플릿 신뢰형 컨셉의 타이포·밴드 손질
    ============================================================ */
 
 /* 1. 색 토큰 ------------------------------------------------- */
@@ -34,7 +34,7 @@ body{background:var(--paper)}
 .ft{background:var(--paper)}
 ::selection{background:var(--accent)}
 
-/* 3. B안 — 딥 트러스트: 굵은 제목, 진한 상단 띠, 네이비 밴드 -------------- */
+/* 3. B안 — 모던 클리닉 스플릿: 굵은 제목, 네이비 포인트, 각진 카드 ------------- */
 h1,h2,h3{font-weight:700;letter-spacing:-.05em}
 h1{font-size:clamp(36px,5vw,76px);line-height:1.2}
 h2{font-size:clamp(27px,3.2vw,46px)}
@@ -63,3 +63,174 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 .svc__name{font-weight:700;color:var(--ink)}
 .story__h{font-weight:700}
 .story__kicker,.story__more{font-weight:600}
+
+/* ============================================================
+   B안 전용 뼈대 — '모던 클리닉 · 스플릿 신뢰형'
+   티유치과의 전면 사진 히어로를 쓰지 않습니다.
+   첫 화면: 좌(배지·H1·핵심 진료 3키워드·진료시간·CTA) / 우(모서리를 정돈한 사진 프레임)
+   ============================================================ */
+
+/* 1) 스플릿 히어로 ------------------------------------------- */
+.b-hero{background:var(--paper);border-bottom:1px solid var(--line);
+  padding:clamp(24px,3.2vw,54px) 0 clamp(32px,4.2vw,64px)}
+.b-hero__in{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(24px,4vw,64px);align-items:center;width:100%;max-width:var(--shell);
+  margin:0 auto;padding:0 var(--gutter)}
+.b-hero__copy{display:block;padding:clamp(2px,1.4vw,16px) 0}
+.b-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--accent-soft);background:var(--accent-soft);
+  color:var(--accent-deep);font-size:11px;font-weight:700;letter-spacing:.05em}
+.b-badge::before{content:"";width:5px;height:5px;background:var(--accent);flex:none}
+.b-hero__h1{margin:clamp(13px,1.7vw,21px) 0 0;color:var(--ink);
+  font-size:clamp(29px,3.3vw,50px);line-height:1.24;letter-spacing:-.045em}
+.b-hero__lead{margin:clamp(11px,1.4vw,17px) 0 0;max-width:34em;
+  font-size:clamp(13.5px,1.02vw,15px);line-height:1.85;color:var(--body)}
+.b-keys{margin:clamp(15px,1.9vw,23px) 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.b-keys li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;
+  border-left:3px solid var(--accent);background:var(--paper-2);padding:9px 14px;
+  font-size:13px;line-height:1.5;color:var(--ink);letter-spacing:-.01em}
+.b-keys b{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+.b-hero__hours{margin:clamp(13px,1.7vw,19px) 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;
+  font-size:12.5px;letter-spacing:.01em;color:var(--muted)}
+.b-hero__hours b{color:var(--ink);font-weight:600}
+.b-hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:clamp(17px,2.1vw,25px)}
+.b-hero__cta .pill{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;
+  height:52px;padding:0 26px;font-size:13px}
+.b-hero__cta .pill:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.b-hero__ghost{font-size:12.5px;color:var(--accent);border-bottom:1px solid var(--line-2);padding-bottom:2px}
+.b-hero__ghost:hover{color:var(--accent-deep);border-bottom-color:var(--accent)}
+.b-hero__fig{position:relative;margin:0;border:1px solid var(--line-2);border-radius:6px;
+  overflow:hidden;background:var(--paper-3);box-shadow:0 28px 64px -38px rgba(18,40,63,.55)}
+.b-hero__fig img{display:block;width:100%;height:clamp(300px,42vw,530px);object-fit:cover;
+  object-position:52% 38%}
+.b-hero__cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:16px 18px;
+  background:linear-gradient(to top,rgba(14,32,54,.86),rgba(14,32,54,0));
+  color:rgba(255,255,255,.92);font-size:11.5px;line-height:1.6;letter-spacing:.02em}
+
+/* 2) 수치·시간 신뢰 스트립 (사진 밴드 대신) ------------------- */
+.b-band{height:auto;min-height:0;display:block;padding:clamp(38px,4.8vw,66px) 0}
+.b-band::after{display:none}
+.b-band__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  gap:clamp(20px,3.4vw,52px);align-items:center;width:100%;max-width:var(--shell);
+  margin:0 auto;padding:0 var(--gutter);text-align:left}
+.b-band__kicker{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.28em;color:rgba(255,255,255,.6)}
+.b-band__h{margin:12px 0 0;color:#fff;font-size:clamp(19px,1.95vw,27px);line-height:1.5;letter-spacing:-.02em}
+.b-band__p{margin:10px 0 0;max-width:30em;font-size:13px;line-height:1.85;color:rgba(255,255,255,.78)}
+.b-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18)}
+.b-nums>div{background:var(--accent-deep);padding:clamp(12px,1.4vw,18px) clamp(14px,1.6vw,20px)}
+.b-nums dt{margin:0;font-size:10px;font-weight:600;letter-spacing:.16em;color:rgba(255,255,255,.62)}
+.b-nums dd{margin:6px 0 0;font-size:clamp(12.5px,1.05vw,14.5px);font-weight:600;color:#fff;line-height:1.45}
+
+/* 3) 진료 안내 — 가로 슬라이드 대신 2×2 카드 그리드 ---------- */
+.b-svc{padding:clamp(54px,6.6vw,104px) 0 clamp(44px,5vw,78px);border-top:1px solid var(--line);overflow:visible}
+.b-svc__head{text-align:left;width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
+.b-svc__head .tu-big{font-size:clamp(28px,4vw,60px);color:var(--ink);letter-spacing:-.045em;white-space:normal}
+.b-sec__kicker{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.28em;color:var(--accent);text-transform:uppercase}
+.b-h2{margin:10px 0 0;color:var(--ink);font-size:clamp(24px,2.5vw,36px);line-height:1.35;letter-spacing:-.04em}
+.b-svc__head .tu-sec__lead{margin-left:0;margin-right:0;text-align:left;max-width:42em}
+.b-svc__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(13px,1.7vw,24px);width:100%;max-width:var(--shell);
+  margin:clamp(24px,3vw,40px) auto 0;padding:0 var(--gutter)}
+.b-svc__grid .svc{flex:none;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  grid-template-areas:"fig body" "fig cta";grid-template-rows:minmax(0,1fr) auto;
+  border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper)}
+.b-svc__grid .svc__fig{grid-area:fig;aspect-ratio:auto;height:100%;min-height:200px;background:var(--paper-3)}
+.b-svc__grid .svc__body{grid-area:body;display:block;margin:0;text-align:left;
+  padding:clamp(15px,1.7vw,23px) clamp(15px,1.7vw,23px) 0}
+.b-svc__grid .svc__name{font-size:clamp(17px,1.6vw,21px)}
+.b-svc__grid .svc__desc{margin-top:9px;font-size:13px;line-height:1.8}
+.b-svc__grid .svc__cta{grid-area:cta;margin:0;text-align:left;
+  padding:clamp(11px,1.3vw,17px) clamp(15px,1.7vw,23px) clamp(15px,1.7vw,22px)}
+.b-svc__grid .svc__cta .pill{height:38px;padding:0 16px;font-size:12px}
+
+/* 4) 진단 기록 — 카드 레일 대신 3열 정보 카드 ------------------ */
+.b-stories{padding:clamp(54px,6.6vw,104px) 0;border-top:1px solid var(--line-2);
+  background:var(--paper-2);overflow:visible}
+.b-info__head{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter);text-align:left}
+.b-info__head .tu-sec__lead{margin-left:0;margin-right:0;text-align:left;max-width:42em}
+.b-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(13px,1.7vw,24px);
+  width:100%;max-width:var(--shell);margin:clamp(22px,2.8vw,38px) auto 0;padding:0 var(--gutter);
+  counter-reset:bnum}
+.b-info .story{flex:none;display:flex;flex-direction:column;border:1px solid var(--line);
+  background:var(--paper);padding:clamp(14px,1.6vw,20px);text-align:left}
+.b-info .story::before{counter-increment:bnum;content:"0" counter(bnum);display:block;
+  margin-bottom:12px;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--accent)}
+.b-info .story__fig{aspect-ratio:16/10;border-radius:2px}
+.b-info .story__kicker{margin-top:12px}
+.b-info .story__h{font-size:clamp(16px,1.35vw,19px)}
+.b-info .story__more{margin-top:auto;padding-top:12px}
+
+/* 5) 오시는 길 — 표를 신뢰형 카드로 --------------------------- */
+.b-visit{border-top:1px solid var(--line-2);background:var(--paper)}
+.b-visit .tu-visit__h{color:var(--ink);font-weight:700}
+.b-visit .tu-hours{border-top:2px solid var(--accent);border-bottom:1px solid var(--line)}
+.b-visit .tu-hours caption{font-weight:600;color:var(--ink);letter-spacing:.03em}
+.b-visit .tu-visit__acts .pill{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* 5-2) FAQ — 제목(좌) + 질문(우) 2열 정보 배치 ---------------- */
+.concept-b .tu-faq__in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  grid-template-rows:auto auto 1fr;gap:0 clamp(24px,4vw,64px);max-width:var(--shell);
+  margin:0 auto;padding:0 var(--gutter);text-align:left}
+.concept-b .tu-faq__in>.tu-kicker{grid-column:1;grid-row:1}
+.concept-b .tu-faq__in>.tu-faq__h{grid-column:1;grid-row:2;margin-top:10px}
+.concept-b .tu-faq__in>.tu-sec__lead{grid-column:1;grid-row:3;margin-left:0;margin-right:0;
+  text-align:left;max-width:28em}
+.concept-b .tu-faq__in>.faq{grid-column:2;grid-row:1 / span 3;margin-top:0;text-align:left}
+@media (max-width:900px){
+  .concept-b .tu-faq__in{grid-template-columns:1fr;grid-template-rows:auto}
+  .concept-b .tu-faq__in>.tu-kicker,.concept-b .tu-faq__in>.tu-faq__h,
+  .concept-b .tu-faq__in>.tu-sec__lead,.concept-b .tu-faq__in>.faq{grid-column:1;grid-row:auto}
+  .concept-b .tu-faq__in>.faq{margin-top:24px}
+}
+
+/* 6) 하위 페이지 머리 — 좌 문구 / 우 사진 프레임 --------------- */
+.b-phead{background:var(--paper);border-bottom:1px solid var(--line);
+  padding:clamp(22px,2.8vw,42px) 0 clamp(26px,3.2vw,46px)}
+.b-phead__in{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  gap:clamp(22px,3.4vw,56px);align-items:center;width:100%;max-width:var(--shell);
+  margin:0 auto;padding:0 var(--gutter)}
+.b-phead .crumb{margin-bottom:clamp(13px,1.7vw,19px)}
+.b-phead__h1{margin:clamp(11px,1.5vw,17px) 0 0;color:var(--ink);
+  font-size:clamp(27px,3vw,45px);line-height:1.26;letter-spacing:-.045em}
+.b-phead__lead{margin:clamp(11px,1.4vw,17px) 0 0;max-width:40em;
+  font-size:clamp(13.5px,1.02vw,15px);line-height:1.85;color:var(--body)}
+.b-phead__fig{margin:0;border:1px solid var(--line-2);border-radius:5px;overflow:hidden;
+  background:var(--paper-3);box-shadow:0 22px 52px -40px rgba(18,40,63,.5)}
+.b-phead__fig img{display:block;width:100%;height:clamp(200px,24vw,320px);object-fit:cover}
+
+/* 7) 하위 페이지 공통 — 각진 카드 · 진한 띠 -------------------- */
+.concept-b .band{background:var(--accent-deep)}
+.concept-b .band img{filter:saturate(.7) contrast(1.02)}
+.concept-b .sec--ink{background:var(--accent-deep)}
+.concept-b .tabs button{border-radius:2px}
+.concept-b .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.concept-b .figure,.concept-b .figure--45 img,.concept-b .figure--43 img{border-radius:2px}
+
+/* 8) 반응형 — 390px에서는 히어로가 상하 2단으로 쌓인다 --------- */
+@media (max-width:900px){
+  .b-hero{padding-top:16px}
+  .b-hero__in{grid-template-columns:1fr;gap:clamp(18px,4vw,26px)}
+  .b-badge{font-size:10.5px;padding:6px 11px}
+  .b-hero__h1{font-size:clamp(25px,7vw,33px);line-height:1.26}
+  .b-keys{gap:6px}
+  .b-keys li{padding:8px 12px;font-size:12.5px}
+  .b-hero__fig img{height:clamp(210px,38svh,290px)}
+  .b-band__in{grid-template-columns:1fr;gap:18px}
+  .b-nums>div{padding:11px 13px}
+  .b-svc__grid{grid-template-columns:1fr;gap:12px}
+  .b-svc__grid .svc{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:150px}
+  .b-svc__grid .svc__fig{min-height:150px}
+  .b-info{grid-template-columns:1fr}
+  .b-info .story{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);
+    grid-template-areas:"fig kicker" "fig h" "fig p" "fig more";align-items:start;gap:0 14px}
+  .b-info .story::before{display:none}
+  .b-info .story__fig{grid-area:fig;aspect-ratio:1/1}
+  .b-info .story__kicker{grid-area:kicker;margin-top:0}
+  .b-info .story__h{grid-area:h}
+  .b-info .story__p{grid-area:p}
+  .b-info .story__more{grid-area:more}
+  .b-phead__in{grid-template-columns:1fr;gap:18px}
+  .b-phead__fig img{height:clamp(170px,30svh,240px)}
+  .concept-b .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

@@ -26,7 +26,7 @@
 <script src="assets/motion.js?v=11" defer></script>
 <script src="assets/popup.js?v=11" defer></script>
 </head>
-<body>
+<body class="concept-b">
 
 <a class="skip" href="#main">본문으로 바로가기</a>
 
@@ -72,54 +72,56 @@
        첫 화면: 여백 없이 화면을 꽉 채운 사진 + 바닥을 가로지르는 초대형 영문.
        스크롤: 사진이 축소되며 위로 물러나고, 작은 중앙 컷(진료 철학)이 이어집니다.
        (핀·스크럽은 PC + 모션 켜짐에서만. 모바일·모션 끔에서는 일반 섹션으로 이어집니다) -->
-  <section class="tu-hero" data-hero>
-    <div class="tu-hero__pin">
-      <figure class="tu-hero__media">
-        <img src="assets/img/tu-hero.jpg" alt="밝은 창가에 앉아 미소 짓는 사람" width="1915" height="821" fetchpriority="high" decoding="async">
-        <div class="tu-hero__veil" aria-hidden="true"></div>
-        <div class="tu-hero__type">
+  <section class="b-hero">
+    <div class="b-hero__in">
+      <div class="b-hero__copy">
           <p class="demo-badge">템플릿 데모 · 실제 예약 접수 없음</p>
-          <h1 class="tu-hero__line">설명이 자세해서 어디를 어떻게 치료하는지<br>알겠다고 했어요</h1>
-          <p class="tu-hero__word" aria-hidden="true" style="font-size:clamp(20px,6.57vw,150px)">Yeonse Malgeun Dental</p>
-          <p class="tu-hero__meta">하남 미사강변대로 · 치과의원</p>
-          <div class="tu-hero__cta">
-            <a class="pill" href="contact.html#booking">예약 화면 미리보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </figure>
-      <div class="tu-hero__phil">
-        <div class="tu-phil__in">
-          <figure class="tu-phil__fig">
-            <img src="assets/img/scene-consult.jpg" alt="상담실에서 촬영 영상을 함께 보며 설명하는 원장과 환자" width="1400" height="933" loading="lazy" decoding="async">
-          </figure>
-          <p class="tu-kicker">진료 철학</p>
-          <h2 class="tu-phil__h">상담할 때 촬영 사진을 함께 보면서 어느 치아가<br>문제인지 짚어 드립니다.</h2>
-          <p class="tu-phil__p">치료 계획과 비용을 먼저 알고, 지금 꼭 해야 하는 치료와 지켜볼 치료를 나눠서 결정하실 수 있게 합니다.</p>
-          <div class="tu-phil__cta"><a class="pill" href="about.html#principle">진료 원칙 보기 <span aria-hidden="true">→</span></a></div>
+        <p class="b-badge">하남 미사강변대로 · 치과의원</p>
+        <h1 class="b-hero__h1">촬영 사진을 함께 보며 치료 계획과<br>비용을 설명합니다</h1>
+        <p class="b-hero__lead">치료 계획과 비용을 먼저 알고, 지금 꼭 해야 하는 치료와 지켜볼 치료를 나눠서 결정하실 수 있게 합니다.</p>
+        <ul class="b-keys">
+          <li><b>01</b><span>임플란트</span></li>
+          <li><b>02</b><span>치아교정</span></li>
+          <li><b>03</b><span>심미보철</span></li>
+        </ul>
+        <p class="b-hero__hours"><b>진료 시간</b> <span>평일 09:30–19:00 · 토 09:30–13:00</span></p>
+        <div class="b-hero__cta">
+          <a class="pill" href="contact.html#booking">예약 화면 미리보기 <span aria-hidden="true">→</span></a>
+          <a class="b-hero__ghost" href="treatments.html">진료 안내 보기</a>
         </div>
       </div>
+      <figure class="b-hero__fig">
+        <img src="assets/img/consult.jpg" alt="상담실에서 촬영 사진을 함께 보는 모습" width="1400" height="1050" fetchpriority="high" decoding="async">
+        <figcaption class="b-hero__cap">상담 자리에서 치료 계획과 비용을 함께 확인합니다.</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- ── 풀블리드 전환 밴드 — 큰 흰 영문 ───────────────────────────────── -->
-  <section class="tu-band" aria-labelledby="tu-band-title">
-    <img class="tu-band__img" src="assets/img/tu-band.jpg" alt="해 질 무렵 불을 켠 진료실" width="1915" height="821" loading="lazy" decoding="async" data-parallax="band">
-    <div class="tu-band__in">
-      <p class="tu-band__kicker">정밀 진단</p>
-      <h2 class="tu-band__word" id="tu-band-title">Precision Care</h2>
-      <p class="tu-band__sub">임플란트는 빠진 치아 자리에 뼈와 잇몸 상태를 먼저 확인한 뒤 식립합니다.</p>
-      <p class="tu-band__meta">주차 가능 · 토 09:30–13:00 · 하남시 미사·덕풍·신장동</p>
+  <section class="tu-band b-band" aria-labelledby="tu-band-title">
+    <div class="b-band__in">
+      <div>
+        <p class="b-band__kicker">진료 안내</p>
+        <h2 class="b-band__h" id="tu-band-title">임플란트는 빠진 치아 자리에 뼈와 잇몸 상태를 먼저 확인한 뒤 식립합니다.</h2>
+        <p class="b-band__p">상담할 때 촬영 사진을 함께 보면서 어느 치아가 문제인지 짚어 드립니다. 설명이 자세하다는 말을 자주 듣습니다.</p>
+      </div>
+      <dl class="b-nums">
+        <div><dt>진료 시간</dt><dd>평일 09:30–19:00</dd></div>
+        <div><dt>휴진일</dt><dd>일·공휴일 휴진</dd></div>
+        <div><dt>토요일</dt><dd>토 09:30–13:00</dd></div>
+        <div><dt>주차</dt><dd>가능</dd></div>
+      </dl>
     </div>
   </section>
 
   <!-- ── ③ 거대 영문 타이틀 + 가로 슬라이드 카드 ────────────────────────── -->
-  <section class="tu-serv" id="services" data-scene>
-    <div class="shell tu-serv__head">
-      <p class="tu-kicker" data-rv>진료 안내</p>
-      <h2 class="tu-big" data-rv>Dental Services</h2>
+  <section class="tu-serv b-svc" id="services">
+    <div class="shell b-svc__head">
+      <p class="b-sec__kicker" data-rv>TREATMENTS</p>
+      <h2 class="b-h2" data-rv>진료는 이렇게 진행됩니다</h2>
       <p class="tu-sec__lead" data-rv>임플란트, 치아교정, 심미보철, 충치·신경치료를 진료합니다. 옆으로 넘기며 진료 범위와 방문 횟수, 진료비를 확인하세요.</p>
     </div>
-    <div class="tu-serv__rail" id="servrail" tabindex="0" aria-label="진료 안내 카드 — 좌우로 넘겨 보세요">
+    <div class="b-svc__grid">
       <article class="svc">
         <figure class="svc__fig">
           <img src="assets/img/ct.jpg" alt="파노라마 촬영 화면을 가리키며 설명하는 원장" width="1000" height="1250" loading="lazy" decoding="async">
@@ -161,23 +163,16 @@
         <div class="svc__cta"><a class="pill pill--sm" href="treatments.html#check">검진 안내 <span aria-hidden="true">→</span></a></div>
       </article>
     </div>
-    <div class="tu-serv__ctrl">
-      <div class="tu-serv__bar" aria-hidden="true"><i></i></div>
-      <div class="tu-serv__arrows">
-        <button type="button" data-rail="prev" aria-label="이전 진료">←</button>
-        <button type="button" data-rail="next" aria-label="다음 진료">→</button>
-      </div>
-    </div>
   </section>
 
   <!-- ── ④ 가로 카드 레일 — 진단 기록 · 장비 · 의료진 ──────────────────── -->
-  <section class="tu-stories" data-scene>
-    <div class="shell tu-stories__head">
-      <p class="tu-kicker" data-rv>진단 기록</p>
-      <h2 class="tu-big" data-rv>Clinic Stories</h2>
+  <section class="tu-stories b-stories">
+    <div class="shell b-info__head">
+      <p class="b-sec__kicker" data-rv>RECORDS</p>
+      <h2 class="b-h2" data-rv>진단 기록과 진료진</h2>
       <p class="tu-sec__lead" data-rv>진료실에서 남기는 기록 세 가지입니다. 촬영한 화면, 적어 드린 기록표, 그리고 그 기록을 이어 보는 원장이 있습니다.</p>
     </div>
-    <div class="tu-stories__rail">
+    <div class="b-info">
       <article class="story" data-rv>
         <figure class="story__fig">
           <img src="assets/img/consult.jpg" alt="모니터의 파노라마 촬영 사진을 가리키며 환자에게 설명하는 원장" width="1400" height="1050" loading="lazy" decoding="async">
@@ -236,7 +231,7 @@
   </section>
 
   <!-- ── 오시는 길 · 진료 시간 ─────────────────────────────────────────── -->
-  <section class="tu-visit" id="book" data-scene>
+  <section class="tu-visit b-visit" id="book">
     <div class="shell tu-visit__in">
       <div>
         <p class="tu-kicker" data-rv>오시는 길</p>

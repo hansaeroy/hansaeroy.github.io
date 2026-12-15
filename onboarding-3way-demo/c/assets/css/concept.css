@@ -1,7 +1,7 @@
 /* ============================================================
-   concept.css — C안 · 웜 에디토리얼
+   concept.css — C안 · 웜 내추럴 매거진
    템플릿 원본(style.css · tu.css)은 그대로 두고 이 파일만 덧씌웁니다.
-   1) 색 토큰  2) 공통 보정  3) 웜 에디토리얼 컨셉의 타이포·밴드 손질
+   1) 색 토큰  2) 공통 보정  3) 웜 매거진 컨셉의 타이포·밴드 손질
    ============================================================ */
 
 /* 1. 색 토큰 ------------------------------------------------- */
@@ -34,7 +34,7 @@ body{background:var(--paper)}
 .ft{background:var(--paper)}
 ::selection{background:var(--accent)}
 
-/* 3. C안 — 웜 에디토리얼: 세리프 제목, 아이보리 바탕, 부드러운 사진 톤 ---- */
+/* 3. C안 — 웜 내추럴 매거진: 세리프 제목, 크림 바탕, 아치 사진 톤 ---------- */
 :root{--f-display:"Noto Serif KR","Nanum Myeongjo",Batang,"바탕",Georgia,serif}
 h1,h2,h3,.tu-big,.tu-band__word,.tu-hero__word,.brand__word{font-family:var(--f-display)}
 h1,h2{font-weight:500;letter-spacing:-.03em}
@@ -57,3 +57,124 @@ h3{font-weight:500;letter-spacing:-.02em}
 .tu-hero__meta{color:var(--muted);letter-spacing:.3em}
 .pill{letter-spacing:.02em}
 .hd__btn{font-weight:500}
+
+/* ============================================================
+   C안 전용 뼈대 — '웜 내추럴 · 매거진/카드형'
+   전면 사진 히어로 대신 크림 바탕 위 가운데 정렬 헤드라인 → 아치 사진 → 이야기 카드.
+   ============================================================ */
+
+/* 1) 중앙 정렬 에디토리얼 히어로 ----------------------------- */
+.c-hero{background:var(--paper);padding:clamp(34px,4.4vw,72px) 0 clamp(28px,3.4vw,52px);text-align:center}
+.c-hero__in{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
+.c-hero__eyebrow{margin:0;font-size:11px;font-weight:500;letter-spacing:.26em;color:var(--muted)}
+.c-hero__h1{margin:clamp(15px,1.9vw,25px) auto 0;max-width:20em;color:var(--ink);
+  font-size:clamp(29px,3.5vw,54px);line-height:1.32;letter-spacing:-.02em}
+.c-hero__lead{margin:clamp(13px,1.7vw,21px) auto 0;max-width:38em;
+  font-size:clamp(13.5px,1.02vw,15px);line-height:1.9;color:var(--body)}
+.c-hero__cta{display:flex;justify-content:center;margin-top:clamp(17px,2.1vw,25px)}
+.c-hero__cta .pill{background:transparent;border-color:var(--accent);color:var(--accent);
+  height:50px;padding:0 28px;border-radius:999px;font-weight:500;letter-spacing:.04em}
+.c-hero__cta .pill:hover{background:var(--accent);border-color:var(--accent);color:#FAF7F2}
+.c-hero__fig{position:relative;margin:clamp(24px,3vw,42px) auto 0;width:min(100%,860px);
+  border-radius:280px 280px 14px 14px;overflow:hidden;background:var(--paper-3);border:1px solid var(--line);
+  box-shadow:0 30px 70px -46px rgba(107,63,40,.5)}
+.c-hero__fig img{display:block;width:100%;height:clamp(250px,31vw,410px);object-fit:cover;object-position:54% 42%}
+.c-hero__cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:14px 16px;
+  background:linear-gradient(to top,rgba(43,33,27,.66),rgba(43,33,27,0));
+  color:rgba(250,247,242,.94);font-size:11.5px;line-height:1.6;letter-spacing:.02em}
+
+/* 2) 사진 밴드 대신 — 둥근 사진 + 이야기 글 ------------------- */
+.c-band{height:auto;min-height:0;display:block;padding:clamp(40px,5vw,74px) 0}
+.c-band::after{display:none}
+.c-band__in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:clamp(20px,3.2vw,52px);align-items:center;width:100%;max-width:var(--shell);
+  margin:0 auto;padding:0 var(--gutter);text-align:left}
+.c-band__fig{margin:0;border-radius:170px 170px 10px 10px;overflow:hidden;
+  border:1px solid rgba(250,247,242,.16);background:#2A1E17}
+.c-band__fig img{display:block;width:100%;height:clamp(230px,25vw,340px);object-fit:cover}
+.c-band__kicker{margin:0;font-size:10.5px;font-weight:500;letter-spacing:.28em;color:rgba(250,247,242,.62)}
+.c-band__h{margin:13px 0 0;color:#FAF7F2;font-family:var(--f-display);font-weight:400;
+  font-size:clamp(20px,2.1vw,31px);line-height:1.52;letter-spacing:.004em}
+.c-band__p{margin:11px 0 0;max-width:32em;font-size:13px;line-height:1.9;color:rgba(250,247,242,.76)}
+.c-band__meta{margin:13px 0 0;font-size:10.5px;letter-spacing:.18em;color:rgba(250,247,242,.5)}
+
+/* 3) 진료 안내 — 매거진 카드(아치 사진 · 엇갈린 배치) --------- */
+.c-svc{padding:clamp(52px,6.4vw,100px) 0;border-top:1px solid var(--line);text-align:center;overflow:visible}
+.c-svc__head{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
+.c-svc__head .tu-big{font-size:clamp(28px,3.8vw,58px);color:var(--accent);font-weight:400;white-space:normal}
+.c-svc__head .tu-sec__lead{max-width:36em}
+.c-svc__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(22px,3vw,46px) clamp(16px,2.4vw,38px);width:100%;max-width:1000px;
+  margin:clamp(26px,3.2vw,46px) auto 0;padding:0 var(--gutter);text-align:left}
+.c-svc__grid .svc{flex:none;display:flex;flex-direction:column}
+.c-svc__grid .svc:nth-child(2),.c-svc__grid .svc:nth-child(4){margin-top:clamp(0px,3.2vw,52px)}
+.c-svc__grid .svc__fig{aspect-ratio:4/5;border-radius:150px 150px 8px 8px;overflow:hidden;background:var(--paper-3)}
+.c-svc__grid .svc__body{display:block;margin-top:15px}
+.c-svc__grid .svc__name{font-family:var(--f-display);font-size:clamp(19px,1.8vw,24px);color:var(--ink);font-weight:500}
+.c-svc__grid .svc__desc{margin-top:8px;font-size:13px;line-height:1.85}
+.c-svc__grid .svc__cta{margin-top:12px;text-align:left}
+.c-svc__grid .svc__cta .pill{height:38px;padding:0 16px;font-size:12px;border-radius:999px}
+
+/* 4) 진단 기록 — 레일 대신 쌓인 매거진 카드 ------------------- */
+.c-stories{padding:clamp(52px,6.4vw,100px) 0;border-top:1px solid var(--line);
+  background:var(--paper-2);text-align:center;overflow:visible}
+.c-stories__head{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
+.c-story-list{display:grid;gap:clamp(14px,1.9vw,26px);width:100%;max-width:960px;
+  margin:clamp(24px,3vw,42px) auto 0;padding:0 var(--gutter);text-align:left}
+.c-story-list .story{flex:none;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  grid-template-areas:"fig kicker" "fig h" "fig p" "fig more";grid-template-rows:auto auto 1fr auto;
+  gap:0 14px;align-items:start;border:0;border-radius:16px;background:var(--paper);
+  padding:clamp(11px,1.3vw,17px);box-shadow:0 18px 40px -34px rgba(107,63,40,.4)}
+.c-story-list .story__fig{grid-area:fig;aspect-ratio:5/4;border-radius:12px;align-self:stretch;height:100%}
+.c-story-list .story__kicker{grid-area:kicker;margin-top:clamp(4px,1vw,10px)}
+.c-story-list .story__h{grid-area:h;font-family:var(--f-display);font-weight:500}
+.c-story-list .story__p{grid-area:p}
+.c-story-list .story__more{grid-area:more;align-self:end}
+
+/* 5) 오시는 길 — 크림 표 카드 -------------------------------- */
+.c-visit{border-top:1px solid var(--line);background:var(--paper)}
+.c-visit .tu-visit__h{color:var(--ink);font-family:var(--f-display);font-weight:500}
+.c-visit .tu-hours{border:1px solid var(--line);border-radius:12px;background:var(--paper-2);
+  padding:6px 16px 4px}
+.c-visit .tu-hours caption{padding:10px 0 8px;color:var(--muted)}
+
+/* 6) 하위 페이지 머리 — 가운데 정렬 + 아치 사진 -------------- */
+.c-phead{background:var(--paper);border-bottom:1px solid var(--line);text-align:center;
+  padding:clamp(26px,3.4vw,52px) 0 clamp(24px,3vw,44px)}
+.c-phead__in{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
+.c-phead .crumb{justify-content:center;margin-bottom:clamp(14px,1.9vw,22px)}
+.c-phead__eyebrow{margin:0;font-size:11px;font-weight:500;letter-spacing:.26em;color:var(--muted)}
+.c-phead__h1{margin:clamp(11px,1.5vw,19px) auto 0;max-width:22em;color:var(--ink);
+  font-size:clamp(26px,3vw,43px);line-height:1.34}
+.c-phead__lead{margin:clamp(11px,1.5vw,17px) auto 0;max-width:42em;
+  font-size:clamp(13.5px,1.02vw,15px);line-height:1.9;color:var(--body)}
+.c-phead__fig{margin:clamp(18px,2.4vw,30px) auto 0;width:min(100%,760px);
+  border-radius:200px 200px 10px 10px;overflow:hidden;border:1px solid var(--line);background:var(--paper-3)}
+.c-phead__fig img{display:block;width:100%;height:clamp(190px,21vw,290px);object-fit:cover}
+
+/* 7) 하위 페이지 공통 — 둥근 사진 · 웜 톤 -------------------- */
+.concept-c .band{background:var(--accent-deep);margin:0 clamp(14px,3.4vw,56px);border-radius:20px}
+.concept-c .band img{filter:sepia(.14) saturate(.9);border-radius:20px}
+.concept-c .band .band__in{padding-left:clamp(20px,3.4vw,56px);padding-right:clamp(20px,3.4vw,56px)}
+.concept-c .figure,.concept-c .figure img{border-radius:14px}
+.concept-c .tabs button{border-radius:999px}
+.concept-c .sec--ink{background:var(--ink)}
+
+/* 8) 반응형 -------------------------------------------------- */
+@media (max-width:900px){
+  .c-hero{padding-top:clamp(22px,4.4vw,32px)}
+  .c-hero__h1{font-size:clamp(25px,6.8vw,32px);line-height:1.34}
+  .c-hero__fig{border-radius:170px 170px 10px 10px}
+  .c-hero__fig img{height:clamp(210px,34svh,280px)}
+  .c-band__in{grid-template-columns:1fr;gap:16px}
+  .c-band__fig{border-radius:120px 120px 8px 8px}
+  .c-band__fig img{height:clamp(190px,30svh,250px)}
+  .c-svc__grid{grid-template-columns:1fr;gap:22px}
+  .c-svc__grid .svc:nth-child(2),.c-svc__grid .svc:nth-child(4){margin-top:0}
+  .c-svc__grid .svc__fig{aspect-ratio:4/3;border-radius:110px 110px 8px 8px}
+  .c-story-list .story{grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"fig" "kicker" "h" "p" "more";gap:0}
+  .c-story-list .story__fig{aspect-ratio:16/10;margin-bottom:12px}
+  .c-story-list .story__kicker{margin-top:0}
+  .c-phead__fig img{height:clamp(150px,26svh,220px)}
+}

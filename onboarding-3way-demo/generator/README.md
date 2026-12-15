@@ -4,9 +4,9 @@
 **5페이지짜리 디자인 시안 3안**을 한 번에 뽑는 생성기와 그 결과물입니다.
 
 - 라이브 비교 허브: https://hansaeroy.github.io/onboarding-3way-demo/
-- A안(미니멀 화이트): https://hansaeroy.github.io/onboarding-3way-demo/a/
-- B안(딥 트러스트): https://hansaeroy.github.io/onboarding-3way-demo/b/
-- C안(웜 에디토리얼): https://hansaeroy.github.io/onboarding-3way-demo/c/
+- A안(에디토리얼 풀블리드): https://hansaeroy.github.io/onboarding-3way-demo/a/
+- B안(모던 클리닉 스플릿): https://hansaeroy.github.io/onboarding-3way-demo/b/
+- C안(웜 내추럴 매거진): https://hansaeroy.github.io/onboarding-3way-demo/c/
 - 저장소 폴더: https://github.com/hansaeroy/hansaeroy.github.io/tree/master/onboarding-3way-demo
 
 > 이 문서는 사람과 GPT가 같이 읽고 **"어느 안으로 갈지"를 정하기 위한 문서**입니다.
@@ -18,11 +18,11 @@
 
 | 안 | 한 줄 | 어울리는 병원 | 주의할 점 |
 | --- | --- | --- | --- |
-| **A** 미니멀 화이트 | 여백과 헤어라인만 남긴 단정한 화이트 | 과장 없이 조용한 인상을 원하는 병원. 사진보다 여백이 살아야 하는 로고·텍스트 자산이 적은 경우. | 화이트·무채색 계열이라 색으로 기억되는 힘은 약합니다. 경쟁 병원과 비슷해 보일 위험이 가장 큽니다. |
-| **B** 딥 트러스트 | 딥 네이비와 굵은 제목으로 세우는 신뢰 | 전문성·신뢰를 먼저 보여야 하는 병원. 임플란트·교정처럼 결정에 시간이 걸리는 고가 진료가 주력인 경우. | 색이 무거워 밝고 가벼운 인상을 원하는 병원에는 부담이 될 수 있습니다. 여성·아동 비중이 높으면 A·C가 낫습니다. |
-| **C** 웜 에디토리얼 | 아이보리 바탕과 세리프 제목의 따뜻한 잡지 같은 결 | 상담·예방·가족 진료처럼 편안한 인상이 중요한 병원. 사진과 글이 많은 사이트에서 강합니다. | 세리프 제목은 작은 화면에서 획이 가늘어 보일 수 있고, 급성 통증·수술 중심 병원에는 인상이 무를 수 있습니다. |
+| **A** 에디토리얼 풀블리드 | 전면 사진 위에 문구를 얹고 여백으로 눌러내는 잡지 표지형 | 과장 없이 조용한 인상을 원하는 병원. 사진보다 여백이 살아야 하는 로고·텍스트 자산이 적은 경우. | 화이트·무채색 계열이라 색으로 기억되는 힘은 약합니다. 경쟁 병원과 비슷해 보일 위험이 가장 큽니다. |
+| **B** 스플릿 신뢰형 | 좌우로 나눈 상담 카드 — 신뢰를 먼저 세우는 구조 | 전문성·신뢰를 먼저 보여야 하는 병원. 임플란트·교정처럼 결정에 시간이 걸리는 고가 진료가 주력인 경우. | 색이 무거워 밝고 가벼운 인상을 원하는 병원에는 부담이 될 수 있습니다. 여성·아동 비중이 높으면 A·C가 낫습니다. |
+| **C** 웜 매거진 | 크림 바탕 위 아치 사진과 이야기 카드가 이어지는 동네 치과 | 상담·예방·가족 진료처럼 편안한 인상이 중요한 병원. 사진과 글이 많은 사이트에서 강합니다. | 세리프 제목은 작은 화면에서 획이 가늘어 보일 수 있고, 급성 통증·수술 중심 병원에는 인상이 무를 수 있습니다. |
 
-**섞기도 됩니다.** 예: "B의 제목 굵기 + C의 아이보리 바탕"처럼 말하면 `CONCEPTS[i]['tokens']` 와 `CONCEPTS[i]['css']` 값만 바꿔 다시 뽑습니다. 구조는 그대로라 3안을 다시 만드는 데 1분이면 됩니다.
+**섞기도 됩니다.** 예: "B의 제목 굵기 + C의 아이보리 바탕"처럼 말하면 `CONCEPTS[i]['tokens']` 와 `CONCEPTS[i]['css']` 값만, "B의 스플릿 히어로에 C의 아치 사진"처럼 구조를 섞으면 `restructure()` 를 고쳐 다시 뽑습니다.
 
 **결정 뒤에 하는 일:** 고른 안을 기준으로 ① 실사 사진·로고 교체 ② 예약 링크 연결 ③ 원장님 확인이 필요한 문구(진료 과목·장비·비급여) 채우기 ④ 도메인 연결.
 
@@ -47,11 +47,13 @@
 
 색은 **`concept.css` 한 장으로만** 바뀝니다. 템플릿 원본 `style.css` · `tu.css` 는 손대지 않았고, 그 위에 이 파일을 한 장 더 링크했습니다.
 
-### 2-2. 타이포 · 레이아웃
+**A는 티유치과 원본 뼈대를 그대로 쓰고, B·C는 `restructure()` 가 마크업 자체를 다시 세웁니다** (첫 화면·섹션 카드·진료 카드 배치). 세 안 모두 PC(1440×900)·모바일(390×844) 첫 화면에 H1과 CTA가 함께 보입니다.
 
-- **A 미니멀 화이트** — 제목 굵기 400, 자간 -.055em. 첫 화면은 **상담 문구가 제목**이 되고 큰 영문 상호는 작게(최대 36px) 옅게 깔립니다. 섹션 여백 1.18배, 사진 밴드는 사진을 40%까지 올려 공간이 읽히게 하고 회색조 + 검은 글자로 눕힘. 데스크톱 히어로는 고정·사진 패럴렉스 없이 그대로 흘러가고(`hero.enabled:false`), 움직임 줄이기에서는 카피와 CTA가 바로 보입니다. 버튼·입력 필드 모서리 각지게.
-- **B 딥 트러스트** — 제목 굵기 700, 자간 -.05em, h1 최대 76px. 상단 띠(topstrip)를 네이비 #1B3A5C 로. 사진 밴드는 네이비로 88svh까지 키우고 흰 영문 700. CTA는 채운 네이비.
-- **C 웜 에디토리얼** — 제목을 세리프(`"Noto Serif KR", "Nanum Myeongjo", Batang, Georgia`). Google Fonts 의 `Noto Serif KR` 웹폰트를 함께 불러 지역·기기와 관계없이 같은 결과가 나옵니다. 아이보리 바탕 #FAF7F2, 큰 영문은 대문자 변형을 풀어 소문자체. 사진 밴드는 웜 브라운, 사진은 sepia .06.
+### 2-2. 레이아웃 뼈대 · 타이포
+
+- **A 에디토리얼 풀블리드형** — 티유치과 원본 뼈대. 첫 화면은 **화면을 꽉 채운 사진 + 가운데 상담 문구·CTA**, 진료 안내는 **가로 카드 레일**, 진단 기록도 가로 레일. 제목 굵기 400, 자간 -.055em. 사진 밴드는 사진을 40%까지 올려 공간이 읽히게 하고 회색조 + 검은 글자로 눕힘. 데스크톱 히어로는 고정·사진 패럴렉스 없이 그대로 흘러가고(`hero.enabled:false`), 움직임 줄이기에서도 카피와 CTA가 바로 보입니다.
+- **B 모던 클리닉 · 스플릿 신뢰형** — 첫 화면부터 다릅니다. **좌우 2단(PC) / 상하 2단(모바일) 스플릿 히어로** — 좌측에 배지·핵심 진료 철학 H1·진료 3키워드·진료시간·CTA, 우측에 모서리를 정돈한 사진 프레임(인물 풀블리드 오버레이 없음). 사진 밴드 대신 **수치·진료시간 신뢰 스트립**, 진료 안내는 **2×2 카드 그리드**, 진단 기록은 **3열 번호 카드**, FAQ는 **제목(좌)+질문(우) 2열**. 하위 페이지 머리도 좌 문구·우 사진으로 나뉩니다. 제목 굵기 700, 포인트 #1B3A5C.
+- **C 웜 내추럴 · 매거진/카드형** — 첫 화면부터 다릅니다. **가운데 정렬 에디토리얼 헤드라인 + CTA → 아치형 사진 프레임**. 진료 안내는 **엇갈려 쌓인 매거진 카드**, 진단 기록은 **둥근 카드로 쌓기**, 하위 페이지 머리는 가운데 정렬 + 아치 사진. 제목은 세리프(`"Noto Serif KR", "Nanum Myeongjo", Batang, Georgia`), 바탕 #FAF7F2, 포인트 #8A5638.
 
 ### 2-3. 모션 수치 (`assets/motion.js` 의 `MOTION_CONFIG`)
 
@@ -141,6 +143,10 @@ python3 generate_from_onboarding.py \
 | --- | --- |
 | 데모 안내 문구·CTA·폼 비활성 | `apply_demo()` · `write_demo()` · `DEMO_*` 상수 |
 | 홈 '진료 과정 보기' 목적지 | `page_index()` 의 `story__more` 치환 + `page_treatments()` 의 `id="process"` |
+| B안 첫 화면 구성(배지·키워드·CTA) | `_b_hero()` · `CONCEPT_CSS_B` 의 `b-hero` 블록 |
+| C안 첫 화면 구성(아치 사진·헤드라인) | `_c_hero()` · `CONCEPT_CSS_C` 의 `c-hero` 블록 |
+| B·C 섹션 배치(카드 그리드·정보 카드) | `_layout_b()` · `_layout_c()` + `b-svc`·`b-info`·`c-svc`·`c-story-list` CSS |
+| 하위 페이지 머리 사진 | `PHEAD_PHOTOS` |
 | 모바일 첫 화면(H1·CTA) 위치 | `CONCEPT_CSS_A` 의 `@media (max-width:900px)` 블록 |
 | 움직임 줄이기 밴드 톤 | `CONCEPT_CSS_A` 의 `@media (prefers-reduced-motion: reduce)` |
 | 공유 이미지 | `write_og_image()` |
@@ -154,7 +160,8 @@ python3 generate_from_onboarding.py \
 5. `append_contrast_fix()` · `patch_motion()` — 다크 섹션 대비 보정, `MOTION_CONFIG` 숫자 교체
 6. `rebuild_popup()` — 공지 슬라이드 팝업 문구를 병원 값으로 재구성
 7. `page_*(doc, m)` → `common_tokens(doc, m)` — 5페이지 문구 치환 (페이지 고유 문구 먼저, 공통 토큰 나중)
-8. `write_concept_css()` — `concept.css` 생성 + 5페이지에 링크 추가 (컨셉은 여기서만 갈립니다)
+7-1. `restructure(doc, m)` — B·C만 마크업 뼈대 재구성(`_layout_b`·`_layout_c`: 히어로·밴드·카드 배치·하위 머리). A는 통과
+8. `write_concept_css()` — `concept.css` 생성 + 5페이지에 링크 추가 (색·타이포·레이아웃 CSS가 여기서 갈립니다)
 9. `write_demo()` — 데모 모드에서 `demo.css`·`og-preview.jpg` 생성 + 5페이지에 noindex·OG· 데모 안내·CTA·폼 비활성 (`apply_demo()`)
 10. `build_hub()` · `generator_readme()` — 비교 허브와 이 문서
 
@@ -163,7 +170,7 @@ python3 generate_from_onboarding.py \
 1. 템플릿 원본(`work/dental-template-preview/`)은 **절대 수정하지 않는다.** 항상 복사본 위에서 고친다.
 2. 온보딩이 실제로 받은 값만 화면 문구로 쓴다. 받지 않은 값(의료진 약력·연혁·장비·비급여 금액)은 템플릿 예시를 두고 푸터 고지에 밝힌다.
 3. 치환은 `Doc.sub(required=True)` — 문자열이 없으면 **조용히 건너뛰지 않고 실패**한다. 템플릿이 바뀌면 바로 드러난다.
-4. 3안의 차이는 `CONCEPTS` 딕셔너리 한 곳에 모은다 — 색은 `tokens`, 글자는 `css`, 움직임은 `motion`.
+4. 3안의 차이는 `CONCEPTS` 딕셔너리와 `restructure()` 두 곳에 모은다 — 색은 `tokens`, 글자·레이아웃 CSS는 `css`, 움직임은 `motion`, B·C의 마크업은 `restructure()`.
 
 **어디부터 볼까**
 
@@ -171,6 +178,7 @@ python3 generate_from_onboarding.py \
 | --- | --- |
 | 3안 정의(색·모션·카피 요약) | `CONCEPTS` (파일 위쪽) |
 | 컨셉별 CSS | `CONCEPT_CSS_TOKENS` · `CONCEPT_CSS_A/B/C` · `concept_css()` |
+| B·C 레이아웃 뼈대 | `restructure()` · `_layout_b()` · `_layout_c()` · `_b_hero()` · `_c_hero()` |
 | 색 치환 | `palette_from()` · `patch_colors()` |
 | 모션 수치 | `patch_motion()` |
 | 문구 생성 | `build_model()` · `page_index/about/treatments/doctors/contact()` |
@@ -191,7 +199,9 @@ python3 generate_from_onboarding.py \
 | 가로 스크롤 | 0px (모바일 포함) |
 | 포인트 컬러 | 페이지의 `--accent` 가 그 안의 값과 일치 (A≠B≠C) |
 | 바탕 톤 | `body` 배경색이 그 안의 값과 일치 |
+| 사진 밴드 톤 | `.tu-band` 배경색이 세 안 모두 다름 |
 | 모션 수치 | `window.MOTION_CONFIG` 가 그 안의 값과 일치 |
+| 첫 화면 | A는 모바일 390×844에서 H1·CTA가 스크롤 없이 함께 보임 (B·C는 첫 화면 실측표로 확인) |
 | 템플릿 잔여 문구 | "정원치과" · "김도현" · "하남풍산역" 0건 |
 
 <!-- VERIFY:START -->
@@ -208,10 +218,22 @@ python3 generate_from_onboarding.py \
 - 온보딩 값(병원명·대표자·전화·진료시간·주소·CTA)이 화면에 있는지, 템플릿 원본 문구가 남지 않았는지 확인
 - 원본 리포트: `verify-3way-report.json` (작업 폴더)
 
+**첫 화면 H1·CTA 동시 노출 (A·B·C × PC 1440×900 · 모바일 390×844)**
+
+| 화면 | H1 하단 | CTA 하단 | 뷰포트 |
+| --- | --- | --- | --- |
+| A · pc | 718px | 852px | 900px |
+| B · pc | 315px | 657px | 900px |
+| C · pc | 354px | 506px | 900px |
+| A · mo | 596px | 702px | 844px |
+| B · mo | 212px | 508px | 844px |
+| C · mo | 272px | 403px | 844px |
+
+- 세 안 모두 스크롤 없이 H1과 첫 CTA가 첫 화면에 들어오는 것을 확인
+
 **공개 데모 표시(GPT 검토 3-1)**
 
 - 3안 × 5페이지 모두 `noindex`·`og:image`(1200×630) 있음
-- A안 390×844 첫 화면: H1 하단 596px · CTA 하단 702px (뷰포트 844px) — 스크롤 없이 함께 보임
 - 예약 폼 입력 14개 중 활성 0개 (시연용·전송 없음)
 - 움직임 줄이기에서 사진 밴드 불투명도 0.4 (그레이스케일 유지)
 <!-- VERIFY:END -->
