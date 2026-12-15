@@ -128,6 +128,23 @@ python3 generate_from_onboarding.py \
 
 `--mode single` 로 부르면 예전처럼 한 벌만(`site-out/`) 만듭니다.
 
+`--demo on|off` 는 공개 데모 표시를 켜고 끕니다(기본 `auto` = three:on / single:off).
+켜면 모든 페이지에 `noindex`·`og:image`(`assets/img/og-preview.jpg`)가 들어가고,
+첫 화면·예약 폼·진료비 표에 `템플릿 데모 · 실제 예약 접수 없음` 안내,
+예약 CTA `예약 화면 미리보기`, 예약 폼 입력 **비활성**(전송·저장 없음),
+네이버 예약·카카오톡 `준비 중` 표시가 붙습니다.
+실제 예약 채널을 연결한 사이트는 `--demo off` 로 원래 CTA(예: `예약하기`)와 입력 폼을 되돌립니다.
+
+**인라인 수정 대신 생성기를 고치는 자리**
+
+| 바꾸고 싶은 것 | 고칠 곳 |
+| --- | --- |
+| 데모 안내 문구·CTA·폼 비활성 | `apply_demo()` · `write_demo()` · `DEMO_*` 상수 |
+| 홈 '진료 과정 보기' 목적지 | `page_index()` 의 `story__more` 치환 + `page_treatments()` 의 `id="process"` |
+| 모바일 첫 화면(H1·CTA) 위치 | `CONCEPT_CSS_A` 의 `@media (max-width:900px)` 블록 |
+| 움직임 줄이기 밴드 톤 | `CONCEPT_CSS_A` 의 `@media (prefers-reduced-motion: reduce)` |
+| 공유 이미지 | `write_og_image()` |
+
 **실행 흐름**
 
 1. `build_model(brief, enrich, concept)` — 온보딩 JSON을 화면 문구 모델로 변환 (영업시간 파싱, FAQ 생성, 팔레트 선택)
@@ -138,7 +155,8 @@ python3 generate_from_onboarding.py \
 6. `rebuild_popup()` — 공지 슬라이드 팝업 문구를 병원 값으로 재구성
 7. `page_*(doc, m)` → `common_tokens(doc, m)` — 5페이지 문구 치환 (페이지 고유 문구 먼저, 공통 토큰 나중)
 8. `write_concept_css()` — `concept.css` 생성 + 5페이지에 링크 추가 (컨셉은 여기서만 갈립니다)
-9. `build_hub()` · `generator_readme()` — 비교 허브와 이 문서
+9. `write_demo()` — 데모 모드에서 `demo.css`·`og-preview.jpg` 생성 + 5페이지에 noindex·OG· 데모 안내·CTA·폼 비활성 (`apply_demo()`)
+10. `build_hub()` · `generator_readme()` — 비교 허브와 이 문서
 
 **설계 원칙 4개**
 
@@ -189,6 +207,13 @@ python3 generate_from_onboarding.py \
 - 세 안의 포인트 컬러·사진 밴드 색·제목 굵기·모션 수치가 실제로 다르게 적용된 것을 확인
 - 온보딩 값(병원명·대표자·전화·진료시간·주소·CTA)이 화면에 있는지, 템플릿 원본 문구가 남지 않았는지 확인
 - 원본 리포트: `verify-3way-report.json` (작업 폴더)
+
+**공개 데모 표시(GPT 검토 3-1)**
+
+- 3안 × 5페이지 모두 `noindex`·`og:image`(1200×630) 있음
+- A안 390×844 첫 화면: H1 하단 596px · CTA 하단 702px (뷰포트 844px) — 스크롤 없이 함께 보임
+- 예약 폼 입력 14개 중 활성 0개 (시연용·전송 없음)
+- 움직임 줄이기에서 사진 밴드 불투명도 0.4 (그레이스케일 유지)
 <!-- VERIFY:END -->
 
 ---

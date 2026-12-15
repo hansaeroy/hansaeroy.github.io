@@ -72,7 +72,17 @@ h3{font-weight:600}
 .tu-today{background:transparent;border:1px solid var(--line-2);color:var(--accent)}
 .story{border-top:1px solid var(--line)}
 .tu-serv__bar i{width:20%}
-/* 움직임 줄이기 — 히어로 사진·문구·CTA는 처음부터 제자리에 보입니다 */
+/* 움직임 줄이기 — 히어로 사진·문구·CTA는 처음부터 제자리에 보이고,
+   사진 밴드는 밝기(40%)·색(그레이스케일)을 그대로 둔 채 이동만 멈춥니다.
+   (예전에는 opacity:1!important 가 밴드 사진까지 밝혀 버렸습니다) */
 @media (prefers-reduced-motion: reduce){
-  .tu-hero__media img,.tu-hero__type,.tu-hero__phil,.tu-band__img,.tu-band__word{transform:none!important;opacity:1!important}
+  .tu-hero__media img,.tu-hero__type,.tu-hero__phil,.tu-band__word{transform:none!important;opacity:1!important}
+  .tu-band__img{transform:none!important;opacity:.4!important;filter:grayscale(.86) contrast(.96)!important}
+}
+/* 모바일 첫 화면 — 390×844에서 H1(상담 문구)과 첫 CTA가 스크롤 없이 함께 보이도록
+   문구 블록을 위로 올립니다. 사진 높이는 그대로 두고 아래 여백만 씨서 올립니다. */
+@media (max-width:900px){
+  .tu-hero__type{padding-bottom:clamp(92px,17svh,150px)}
+  .tu-hero__line{font-size:clamp(20px,5.4vw,25px);line-height:1.36}
+  .tu-hero__cta .pill{height:48px;padding:0 26px;font-size:13px}
 }

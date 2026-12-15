@@ -1,0 +1,25 @@
+/* ============================================================
+   demo.css — 공개 데모 표시 (생성기 --demo)
+   1) 첫 화면·예약 폼·진료비 표의 데모 안내  2) 시연용 입력 비활성 표시
+   ============================================================ */
+.demo-badge{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;
+  padding:5px 11px;border:1px solid var(--line-2);background:rgba(255,255,255,.92);
+  color:var(--ink);font-size:10.5px;font-weight:600;letter-spacing:.04em}
+.demo-badge::before{content:"";width:5px;height:5px;background:var(--accent);flex:none}
+.demo-box{margin:0 0 clamp(18px,2vw,26px);padding:16px 18px;
+  border-left:2px solid var(--accent);background:var(--accent-soft);color:var(--ink)}
+.demo-box b{display:block;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.demo-box p{margin:6px 0 0;font-size:12.5px;line-height:1.75;color:var(--body)}
+.demo-note{display:inline-flex;align-items:center;gap:7px;
+  margin:clamp(22px,2.6vw,32px) 0 0;padding:4px 10px;border:1px solid var(--line-2);
+  background:var(--paper-2);font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--ink)}
+.demo-note::before{content:"";width:5px;height:5px;background:var(--accent);flex:none}
+.form.is-demo .field input,.form.is-demo .field select,.form.is-demo .field textarea{
+  color:var(--muted);border-bottom-color:var(--line);cursor:not-allowed}
+.form.is-demo .chips label{cursor:not-allowed;opacity:.72}
+.form.is-demo .form__foot .btn{background:var(--paper-3);border-color:var(--line-2);
+  color:var(--muted);cursor:not-allowed}
+.form.is-demo .form__foot .btn:hover{background:var(--paper-3);border-color:var(--line-2);color:var(--muted)}
+.float__b.is-coming{opacity:.42}
+.float__b.is-coming:hover{opacity:.42;background:var(--paper);color:var(--faint)}
+@media (max-width:480px){.demo-box{padding:14px 15px}.demo-badge{font-size:10px}}

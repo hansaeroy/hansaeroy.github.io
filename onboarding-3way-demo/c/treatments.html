@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
 <title>진료 안내 | [테스트] 연세맑은치과의원 — 하남 미사강변대로 치과</title>
 <meta name="description" content="[테스트] 연세맑은치과의원 진료 안내. 임플란트, 치아교정, 심미보철, 충치·신경치료를 진료합니다. 진료 순서와 비급여 진료비를 미리 확인하실 수 있습니다.">
 <meta property="og:title" content="진료 안내 | [테스트] 연세맑은치과의원 — 하남 미사강변대로 치과">
 <meta property="og:description" content="[테스트] 연세맑은치과의원 진료 안내. 임플란트, 치아교정, 심미보철, 충치·신경치료를 진료합니다. 진료 순서와 비급여 진료비를 미리 확인하실 수 있습니다.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://hansaeroy.github.io/onboarding-3way-demo/c/assets/img/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="치과 홈페이지 템플릿 미리보기 — [테스트] 연세맑은치과의원">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css?v=11">
@@ -15,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/concept.css?v=1" data-concept="c">
+<link rel="stylesheet" href="assets/css/demo.css?v=1">
 <script>window.__errs=[];addEventListener('error',function(e){window.__errs.push((e.target&&e.target.tagName?e.target.tagName+' '+(e.target.src||e.target.href||''):e.message))},true);</script>
 <script>document.documentElement.classList.add('motion-on','has-ui');setTimeout(function(){if(!window.MOTION_CONFIG)document.documentElement.classList.remove('motion-on')},1500);</script>
 <script src="assets/motion.js?v=11" defer></script>
@@ -38,7 +46,7 @@
     </nav>
     <div class="hd__act">
       <button class="notice-btn" type="button" data-notice-open aria-haspopup="dialog" aria-controls="notice">공지 <b>4</b></button>
-      <a class="hd__btn" href="contact.html">예약하기</a>
+      <a class="hd__btn" href="contact.html#booking">예약 화면 미리보기</a>
       <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">
         <span></span><span></span><span></span>
       </button>
@@ -179,7 +187,7 @@
   </section>
 
   <!-- 진료 과정 -->
-  <section class="sec sec--ink sec--line">
+  <section class="sec sec--ink sec--line" id="process">
     <div class="shell" data-scene data-stagger="70">
       <div class="head">
         <div>
@@ -224,7 +232,8 @@
         <p class="lead" data-rv>비급여 진료비는 홈페이지에 항목별로 공개하고, 상담 때 총액을 적어 드립니다.</p>
       </div>
 
-      <div class="tablewrap" style="margin-top:clamp(26px,3.2vw,42px)" data-rv>
+      <p class="demo-note demo-note--fee">샘플 금액 (병원 확인 후 확정)</p>
+      <div class="tablewrap" style="margin-top:clamp(18px,2.2vw,26px)" data-rv>
         <table class="data">
           <caption>2026년 12월 기준 예시 금액입니다. 실제 게시 금액은 접수대와 이 표에 같은 값으로 적습니다. 치료 전에 다시 안내드립니다.</caption>
           <thead>
@@ -278,13 +287,13 @@
     <div class="shell hours-cta" data-scene>
       <div>
         <span class="label" data-rv>예약</span>
-        <h2 style="margin-top:18px" data-rv>예약하기 전에 알려주실 것</h2>
+        <h2 style="margin-top:18px" data-rv>예약 전에 알려주실 것</h2>
         <p class="lead" style="margin-top:20px;max-width:34em" data-rv>접수 → 구강 검사·촬영 → 상담(치료 계획과 비용 설명) → 치료 → 정기검진 순서로 진행되며, 접수할 때 증상을 듣고 필요한 검사부터 안내합니다.</p>
       </div>
       <div class="cta-card" data-rv>
         <h3>진료 시간</h3>
         <p data-clinic-html="hours.ctaHtml">평일 09:30–19:00 · 화·목 09:30–21:00<br>토 09:30–13:00 · 일요일·공휴일 휴진</p>
-        <a class="btn btn--wide" href="contact.html#booking">예약 신청서 작성 <span class="btn__a" aria-hidden="true">→</span></a>
+        <a class="btn btn--wide" href="contact.html#booking">예약 화면 미리보기 <span class="btn__a" aria-hidden="true">→</span></a>
         <a class="cta-tel" href="tel:0310000000" data-clinic-href="tel" data-clinic="phone">031-000-0000</a>
       </div>
     </div>
@@ -368,10 +377,10 @@
   <a class="float__b" href="tel:0310000000" data-clinic-href="tel" data-clinic-aria="전화 {phone}" aria-label="전화 031-000-0000">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.6-2.3 1.4a11.6 11.6 0 0 0 5.7 5.7l1.4-2.3 4.6 1.9v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg>
   </a>
-  <a class="float__b" href="#" data-clinic-href="links.naver" data-link-slot="" data-link-msg="네이버 예약 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요." aria-label="네이버 예약">
+  <a class="float__b is-coming" href="#" aria-disabled="true" title="준비 중 — 예약 채널 연결 전" data-clinic-href="links.naver" data-link-slot="" data-link-msg="네이버 예약은 준비 중입니다. 병원 예약 채널이 연결되면 바로 이동합니다." aria-label="네이버 예약 (준비 중)">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
   </a>
-  <a class="float__b float__b--kakao" href="#" data-clinic-href="links.kakao" data-link-slot="" data-link-msg="카카오톡 채널 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요." aria-label="카카오톡 상담">
+  <a class="float__b float__b--kakao is-coming" href="#" data-clinic-href="links.kakao" data-link-slot="" data-link-msg="카카오톡 상담은 준비 중입니다. 병원 채널이 연결되면 바로 이동합니다." aria-label="카카오톡 상담 (준비 중)">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.3c0 4-4 7.2-9 7.2a10 10 0 0 1-2.8-.4L4.5 20l1.2-3.4A6.8 6.8 0 0 1 3 11.3c0-4 4-7.2 9-7.2s9 3.2 9 7.2z"/></svg>
   </a>
 </div>

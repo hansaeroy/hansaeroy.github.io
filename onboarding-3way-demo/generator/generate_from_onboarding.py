@@ -120,9 +120,19 @@ h3{font-weight:600}
 .tu-today{background:transparent;border:1px solid var(--line-2);color:var(--accent)}
 .story{border-top:1px solid var(--line)}
 .tu-serv__bar i{width:20%}
-/* 움직임 줄이기 — 히어로 사진·문구·CTA는 처음부터 제자리에 보입니다 */
+/* 움직임 줄이기 — 히어로 사진·문구·CTA는 처음부터 제자리에 보이고,
+   사진 밴드는 밝기(40%)·색(그레이스케일)을 그대로 둔 채 이동만 멈춥니다.
+   (예전에는 opacity:1!important 가 밴드 사진까지 밝혀 버렸습니다) */
 @media (prefers-reduced-motion: reduce){
-  .tu-hero__media img,.tu-hero__type,.tu-hero__phil,.tu-band__img,.tu-band__word{transform:none!important;opacity:1!important}
+  .tu-hero__media img,.tu-hero__type,.tu-hero__phil,.tu-band__word{transform:none!important;opacity:1!important}
+  .tu-band__img{transform:none!important;opacity:.4!important;filter:grayscale(.86) contrast(.96)!important}
+}
+/* 모바일 첫 화면 — 390×844에서 H1(상담 문구)과 첫 CTA가 스크롤 없이 함께 보이도록
+   문구 블록을 위로 올립니다. 사진 높이는 그대로 두고 아래 여백만 씨서 올립니다. */
+@media (max-width:900px){
+  .tu-hero__type{padding-bottom:clamp(92px,17svh,150px)}
+  .tu-hero__line{font-size:clamp(20px,5.4vw,25px);line-height:1.36}
+  .tu-hero__cta .pill{height:48px;padding:0 26px;font-size:13px}
 }
 """
 
@@ -304,6 +314,48 @@ def concept_css(concept: dict) -> str:
     ):
         body = body.replace(token, concept[key] if key in concept else t[key])
     return body + concept["css"]
+
+# ────────────────────────── 공개 데모 표시 (--demo) ──────────────────────────
+# 데모 생성물은 '실제 병원 사이트'로 오해되지 않아야 한다(ChatGPT 검토 3-1).
+#   · 모든 페이지 noindex + og:image
+#   · 첫 화면·예약 폼·진료비 표에 데모 안내
+#   · 예약 CTA는 '예약 화면 미리보기', 시연 폼은 비활성
+# 실제 예약 채널이 연결된 사이트에서는 --demo off 로 원래 CTA 문구를 되돌린다.
+DEMO_CTA = "예약 화면 미리보기"
+DEMO_BADGE = "템플릿 데모 · 실제 예약 접수 없음"
+DEMO_BOX = (
+    f'<div class="demo-box"><b>{DEMO_BADGE}</b>'
+    "<p>이 화면은 시연용입니다. 입력한 내용은 전송·저장되지 않습니다. "
+    "실제 예약은 병원의 예약 채널(전화·네이버 예약·카카오톡)이 연결된 뒤에 접수됩니다.</p></div>"
+)
+DEMO_FEE_NOTE = '<p class="demo-note demo-note--fee">샘플 금액 (병원 확인 후 확정)</p>'
+
+DEMO_CSS = """/* ============================================================
+   demo.css — 공개 데모 표시 (생성기 --demo)
+   1) 첫 화면·예약 폼·진료비 표의 데모 안내  2) 시연용 입력 비활성 표시
+   ============================================================ */
+.demo-badge{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;
+  padding:5px 11px;border:1px solid var(--line-2);background:rgba(255,255,255,.92);
+  color:var(--ink);font-size:10.5px;font-weight:600;letter-spacing:.04em}
+.demo-badge::before{content:"";width:5px;height:5px;background:var(--accent);flex:none}
+.demo-box{margin:0 0 clamp(18px,2vw,26px);padding:16px 18px;
+  border-left:2px solid var(--accent);background:var(--accent-soft);color:var(--ink)}
+.demo-box b{display:block;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.demo-box p{margin:6px 0 0;font-size:12.5px;line-height:1.75;color:var(--body)}
+.demo-note{display:inline-flex;align-items:center;gap:7px;
+  margin:clamp(22px,2.6vw,32px) 0 0;padding:4px 10px;border:1px solid var(--line-2);
+  background:var(--paper-2);font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--ink)}
+.demo-note::before{content:"";width:5px;height:5px;background:var(--accent);flex:none}
+.form.is-demo .field input,.form.is-demo .field select,.form.is-demo .field textarea{
+  color:var(--muted);border-bottom-color:var(--line);cursor:not-allowed}
+.form.is-demo .chips label{cursor:not-allowed;opacity:.72}
+.form.is-demo .form__foot .btn{background:var(--paper-3);border-color:var(--line-2);
+  color:var(--muted);cursor:not-allowed}
+.form.is-demo .form__foot .btn:hover{background:var(--paper-3);border-color:var(--line-2);color:var(--muted)}
+.float__b.is-coming{opacity:.42}
+.float__b.is-coming:hover{opacity:.42;background:var(--paper);color:var(--faint)}
+@media (max-width:480px){.demo-box{padding:14px 15px}.demo-badge{font-size:10px}}
+"""
 
 CTA_MAP = {
     "예약": ("예약하기", "예약 신청서 작성"),
@@ -655,7 +707,7 @@ def hours_rows(hours: dict) -> str:
     return "\n".join(out)
 
 
-def build_model(brief: dict, enrich: dict, concept: dict | None = None) -> dict:
+def build_model(brief: dict, enrich: dict, concept: dict | None = None, demo: bool = False) -> dict:
     brand_raw = clean(dig(brief, "client", "brand")) or clean(enrich.get("brand")) or "치과의원"
     industry = clean(dig(brief, "client", "industry"))
     final_note = clean(dig(brief, "content", "final_note"))
@@ -801,6 +853,7 @@ def build_model(brief: dict, enrich: dict, concept: dict | None = None) -> dict:
         "palette": palette,
         "palette_reason": palette_reason,
         "concept": concept,
+        "demo": bool(demo),
         "hero_word": (concept or {}).get("hero_word") or {"vw": 7.8, "max": 150},
         "faq": faq,
         "hero_line": hero_line,
@@ -1065,6 +1118,169 @@ def write_concept_css(out: Path, m: dict) -> str:
     return str(css.relative_to(out)) + f" ({added}페이지에 링크)"
 
 
+def _demo_disable_form(html: str) -> str:
+    """시연용 예약 폼 — 입력·전송 컨트롤을 실제로 비활성화한다(개인정보를 받지 않는다)."""
+    start = html.find('<form class="form" id="booking-form"')
+    if start < 0:
+        return html
+    end = html.find("</form>", start)
+    if end < 0:
+        return html
+    end += len("</form>")
+    block = html[start:end]
+    block = block.replace('<form class="form" id="booking-form" novalidate>',
+                          '<form class="form is-demo" id="booking-form" novalidate data-demo="true">', 1)
+
+    def add_disabled(mo):
+        if " disabled" in mo.group(2):
+            return mo.group(0)
+        return f"<{mo.group(1)}{mo.group(2)} disabled>"
+
+    block = re.sub(r"<(input|select|textarea|button)([^>]*[^/>])>", add_disabled, block)
+    return html[:start] + block + html[end:]
+
+
+def apply_demo(text: str, m: dict, page: str, concept_key: str = "") -> str:
+    """페이지 하나에 공개 데모 표시를 넣는다(문자열만 다룸 — 생성기 재실행으로 유지)."""
+    # ① 검색 색인 제외 + 공유 이미지 + 데모 스타일
+    robots = '<meta name="robots" content="noindex, nofollow">\n<meta name="googlebot" content="noindex, nofollow">'
+    if 'name="robots"' not in text:
+        text = text.replace('<meta name="viewport" content="width=device-width, initial-scale=1">',
+                            '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + robots, 1)
+    if "og:image" not in text:
+        base = f"{LIVE_BASE}{concept_key}/assets/img/og-preview.jpg" if concept_key else "assets/img/og-preview.jpg"
+        og = (f'<meta property="og:image" content="{base}">\n'
+              '<meta property="og:image:width" content="1200">\n'
+              '<meta property="og:image:height" content="630">\n'
+              f'<meta property="og:image:alt" content="치과 홈페이지 템플릿 미리보기 — {esc(m["name"])}">\n'
+              '<meta name="twitter:card" content="summary_large_image">')
+        anchor = '<meta property="og:type" content="website">'
+        if anchor in text:
+            text = text.replace(anchor, anchor + "\n" + og, 1)
+        else:
+            text = text.replace("</head>", og + "\n</head>", 1)
+    if "assets/css/demo.css" not in text:
+        text = re.sub(r'(<link rel="stylesheet" href="assets/css/concept\.css[^>]*>)',
+                      lambda mo: mo.group(1) + '\n<link rel="stylesheet" href="assets/css/demo.css?v=1">',
+                      text, count=1)
+
+    # ② 예약 CTA 문구 — 실제 예약이 연결되기 전에는 '예약 화면 미리보기'
+    text = text.replace('<a class="hd__btn" href="contact.html">예약하기</a>',
+                        f'<a class="hd__btn" href="contact.html#booking">{DEMO_CTA}</a>')
+    for cta in {m["cta_short"], m["cta_long"], "예약 신청서 작성", "예약하기"}:
+        text = text.replace(f'>{cta} <span aria-hidden="true">→</span></a>',
+                            f'>{DEMO_CTA} <span aria-hidden="true">→</span></a>')
+        text = text.replace(f'>{cta} <span class="btn__a" aria-hidden="true">→</span></a>',
+                            f'>{DEMO_CTA} <span class="btn__a" aria-hidden="true">→</span></a>')
+    # 제목 안의 CTA 낱말도 데모에 맞춘다 ('예약하기 전에 알려주실 것' → '예약 전에 알려주실 것')
+    for cta in {m["cta_short"], "예약하기"}:
+        text = text.replace(f'>{cta} 전에', '>예약 전에')
+
+    # ③ 네이버 예약·카카오톡 — 주소가 없으므로 '준비 중'으로 표시하고 이동만 막는다
+    for key in ("naver", "kakao"):
+        text = text.replace(f'<a class="float__b" href="#" data-clinic-href="links.{key}"',
+                            f'<a class="float__b is-coming" href="#" aria-disabled="true" '
+                            f'title="준비 중 — 예약 채널 연결 전" data-clinic-href="links.{key}"', 1)
+    text = text.replace('data-link-msg="네이버 예약 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요."',
+                        'data-link-msg="네이버 예약은 준비 중입니다. 병원 예약 채널이 연결되면 바로 이동합니다."', 1)
+    text = text.replace('data-link-msg="카카오톡 채널 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요."',
+                        'data-link-msg="카카오톡 상담은 준비 중입니다. 병원 채널이 연결되면 바로 이동합니다."', 1)
+    text = text.replace('<a class="float__b float__b--kakao"', '<a class="float__b float__b--kakao is-coming"', 1)
+    text = text.replace('aria-label="네이버 예약">', 'aria-label="네이버 예약 (준비 중)">')
+    text = text.replace('aria-label="카카오톡 상담">', 'aria-label="카카오톡 상담 (준비 중)">')
+
+    # ④ 페이지별 안내
+    if page == "index.html":
+        text = text.replace('<div class="tu-hero__type">',
+                            f'<div class="tu-hero__type">\n          <p class="demo-badge">{DEMO_BADGE}</p>', 1)
+    if page == "contact.html":
+        text = text.replace('<form class="form" id="booking-form" novalidate>',
+                            DEMO_BOX + '\n        <form class="form" id="booking-form" novalidate>', 1)
+        text = _demo_disable_form(text)
+    if page == "treatments.html":
+        text = text.replace('<div class="tablewrap" style="margin-top:clamp(26px,3.2vw,42px)" data-rv>',
+                            DEMO_FEE_NOTE + '\n      <div class="tablewrap" style="margin-top:clamp(18px,2.2vw,26px)" data-rv>', 1)
+    return text
+
+
+def write_og_image(out: Path) -> str:
+    """공유 이미지(1200×630) — 첫 화면 사진을 왼쪽으로 눕히고 템플릿 미리보기 문구를 얹는다."""
+    dst = out / "assets" / "img" / "og-preview.jpg"
+    src = out / "assets" / "img" / "tu-hero.jpg"
+    if not src.exists():
+        warn("공유 이미지를 만들 원본 사진(tu-hero.jpg)이 없습니다.")
+        return ""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except Exception:  # Pillow 가 없으면 사진만 쓴다
+        shutil.copy2(src, dst)
+        return str(dst.relative_to(out))
+    W, H = 1200, 630
+    im = Image.open(src).convert("RGB")
+    w, h = im.size
+    if w / h > W / H:
+        nw = int(h * W / H)
+        im = im.crop(((w - nw) // 2, 0, (w + nw) // 2, h))
+    else:
+        nh = int(w * H / W)
+        top = max(0, (h - nh) // 3)
+        im = im.crop((0, top, w, top + nh))
+    im = im.resize((W, H), Image.LANCZOS)
+    # 왼쪽을 흰색으로 눕히는 가로 그라데이션(사이트 히어로 vecil 과 같은 결)
+    veil = Image.new("L", (W, 1))
+    for x in range(W):
+        t = x / (W - 1)
+        if t < 0.42:
+            a = 244
+        elif t < 0.78:
+            a = int(244 - (t - 0.42) / 0.36 * 214)
+        else:
+            a = max(0, int(30 - (t - 0.78) / 0.22 * 30))
+        veil.putpixel((x, 0), a)
+    white = Image.new("RGB", (W, H), (255, 255, 255))
+    im = Image.composite(white, im, veil.resize((W, H)))
+    d = ImageDraw.Draw(im)
+
+    def font(size: int):
+        for cand in (Path("/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"),
+                     Path("/usr/share/fonts/truetype/nanum/NanumGothic.ttf")):
+            try:
+                return ImageFont.truetype(str(cand), size)
+            except Exception:
+                continue
+        return ImageFont.load_default()
+
+    ink = (23, 28, 33)
+    muted = (108, 118, 126)
+    d.text((84, 152), "D E N T A L   T E M P L A T E", font=font(19), fill=muted)
+    d.text((84, 196), "치과 홈페이지", font=font(64), fill=ink)
+    d.text((84, 280), "템플릿 미리보기", font=font(64), fill=ink)
+    d.text((84, 392), "상담·예약 흈름까지 담은 5페이지 시안", font=font(25), fill=muted)
+    d.line([(84, 462), (408, 462)], fill=(214, 220, 225), width=1)
+    d.text((84, 484), "실제 예약·진로비·의료진 정보는 병원 확인 후 반영됩니다",
+           font=font(19), fill=muted)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dst, quality=88, optimize=True)
+    return str(dst.relative_to(out))
+
+
+def write_demo(out: Path, m: dict) -> str:
+    """데모 표시 일괄 적용 — 스타일 파일·공유 이미지·5페이지 문자열."""
+    (out / "assets" / "css" / "demo.css").write_text(DEMO_CSS, encoding="utf-8")
+    og = write_og_image(out)
+    concept = m.get("concept") or {}
+    key = concept.get("key") or ""
+    touched = 0
+    for page in PAGES:
+        p = out / page
+        text = p.read_text(encoding="utf-8")
+        new = apply_demo(text, m, page, key)
+        if new != text:
+            p.write_text(new, encoding="utf-8")
+            touched += 1
+    return f"demo.css + {og} ({touched}페이지에 데모 표시)"
+
+
 def footer_line(m: dict) -> str:
     owner = m["owner"] or "확인 필요"
     return (f"{m['name']} · {m['address']} · 대표자 {owner} · 사업자등록번호 000-00-00000 · "
@@ -1154,6 +1370,9 @@ def page_index(doc: Doc, m: dict) -> None:
     # 진료 안내 리드
     doc.sub("네 가지 진료를 한 화면에 담았습니다. 옆으로 넘기며 진료 범위와 방문 횟수, 진료비를 확인하세요.",
             f"{m['service']} 옆으로 넘기며 진료 범위와 방문 횟수, 진료비를 확인하세요.")
+    # 기록 카드의 '진료 과정 보기' — 진료비 표(#fee)가 아니라 진료 페이지의 진료 과정 섹션으로 보낸다
+    doc.sub('<a class="story__more" href="treatments.html#fee">진료 과정 보기</a>',
+            '<a class="story__more" href="treatments.html#process">진료 과정 보기</a>')
 
     # 기록 섹션 3번째 카드 = 의료진
     doc.sub("3인 전문의가 분과를 나눕니다", f"{m['owner'] or '대표원장'} 대표원장이 봅니다")
@@ -1241,6 +1460,9 @@ def page_about(doc: Doc, m: dict) -> None:
 def page_treatments(doc: Doc, m: dict) -> None:
     set_meta(doc, f"진료 안내 | {m['name']} — {m['area']} 치과",
              f"{m['name']} 진료 안내. {m['service']} 진료 순서와 비급여 진료비를 미리 확인하실 수 있습니다.")
+    # '진료 과정 보기'가 걸리는 자리 — 섹션에 id 를 붙인다(예전에는 진료비 표와 묶여 있었다)
+    doc.sub('<section class="sec sec--ink sec--line">\n    <div class="shell" data-scene data-stagger="70">',
+            '<section class="sec sec--ink sec--line" id="process">\n    <div class="shell" data-scene data-stagger="70">')
     doc.sub("검진·예방, 충치·신경, 임플란트·보철, 교정 네 분야로 나눠 안내합니다. 촬영과 검사로 지금 상태를 확인한 뒤 치료 방법을 정합니다. 가까운 분야부터 보시면 됩니다.",
             f"{m['service']} 촬영과 검사로 지금 상태를 확인한 뒤 치료 방법을 정합니다. 가까운 분야부터 보시면 됩니다.")
     doc.sub("첫 방문은 대개 30분입니다. 촬영과 설명에 20분, 결정에 10분을 씁니다.",
@@ -1304,6 +1526,14 @@ def page_contact(doc: Doc, m: dict) -> None:
             lead)
     doc.sub('<div class="rows__a"><b>방문</b>경기 하남시 풍산중앙로 00, 2층 · 하남풍산역 2번 출구 도보 6분</div>',
             f'<div class="rows__a"><b>방문</b>{m["address"]}' + (f" · {m['parking_note']}" if m["parking_note"] else "") + "</div>")
+    # 전화 줄 — 야간진료가 없으면 쉼표만 남지 않게 시간 묶음을 통째로 다시 쓴다
+    phone_hours = m["hs"]["weekday"]
+    if m["hs"]["night"]:
+        phone_hours += f", {m['hs']['night']}"
+    if m["hs"]["sat"]:
+        phone_hours += f", {m['hs']['sat']}"
+    doc.sub('<span data-clinic="hours.weekday">월·수·금 09:30–18:30</span>, <span data-clinic="hours.night">화·목 09:30–21:00</span>',
+            f'<span>{phone_hours}</span>', required=False)
     doc.resub(r'(<div class="faq" data-rv>)(.*?)(\n      </div>\n    </div>\n  </section>)',
               lambda mm: mm.group(1) + "\n" + faq_html(m["faq"][:5]) + mm.group(3))
     doc.sub("하남풍산역 2번 출구에서<br>도보 6분", f"{m['address'].split(',')[0]}<br>{m['building'] or '오시는 길'}")
@@ -1413,10 +1643,13 @@ def generate_site(template: Path, out: Path, m: dict) -> dict:
     concept_css_path = write_concept_css(out, m)
     if concept_css_path:
         print(f"{tag}concept.css: {concept_css_path}")
+    if m.get("demo"):
+        print(f"{tag}데모 표시: {write_demo(out, m)}")
     print(f"{tag}모션: {motion}")
 
     return {
         "concept": {"key": concept.get("key"), "label": concept.get("label")} if concept else None,
+        "demo": bool(m.get("demo")),
         "out": str(out),
         "submission_id": dig(m["raw"], "meta", "submission_id"),
         "model": {k: m.get(k) for k in (
@@ -1456,6 +1689,8 @@ img{display:block;max-width:100%}
 h1{margin:10px 0 0;font-size:clamp(24px,3.2vw,34px);font-weight:600;letter-spacing:-.04em;line-height:1.3;color:var(--ink)}
 .sub{margin:14px 0 0;max-width:52em;font-size:15px;color:var(--body)}
 .sub b{font-weight:600;color:var(--ink)}
+.demo-line{margin:14px 0 0;padding:8px 12px;border-left:2px solid #2C3E50;background:var(--wash);font-size:12.5px;color:var(--body)}
+.demo-line b{font-weight:600;color:var(--ink)}
 .spec{display:flex;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .spec li{flex:1 1 160px;padding:14px 20px 0 0;font-size:13px;color:var(--ink)}
 .spec b{display:block;margin-bottom:3px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -1579,6 +1814,7 @@ def build_hub(out: Path, m: dict, concepts: list[dict], brief: dict) -> Path:
 <meta property="og:title" content="{esc(m['name'])} — 디자인 시안 3안 비교">
 <meta property="og:description" content="A 미니멀 화이트 · B 딥 트러스트 · C 웜 에디토리얼">
 <meta property="og:type" content="website">
+{"""<meta name=\"robots\" content=\"noindex, nofollow\">""" if m.get("demo") else ""}
 <link rel="icon" href="data:,">
 <style>{HUB_CSS}</style>
 </head>
@@ -1587,6 +1823,7 @@ def build_hub(out: Path, m: dict, concepts: list[dict], brief: dict) -> Path:
 
   <header class="top">
     <p class="eyebrow">온보딩 1건 → 시안 3안</p>
+    {f'<p class="demo-line"><b>템플릿 데모 · 실제 예약 접수 없음</b> · 세 안의 예약 폼은 시연용이며 실제로 전송되지 않습니다.</p>' if m.get('demo') else ''}
     <h1>{esc(m['name'])}</h1>
     <p class="sub">온보딩 답변 하나로 만든 세 가지 디자인입니다.<br>
     <b>담긴 내용과 페이지는 같고, 색·글자·밴드·움직임만 다릅니다.</b><br>
@@ -1779,6 +2016,23 @@ python3 generate_from_onboarding.py \\
 
 `--mode single` 로 부르면 예전처럼 한 벌만(`site-out/`) 만듭니다.
 
+`--demo on|off` 는 공개 데모 표시를 켜고 끕니다(기본 `auto` = three:on / single:off).
+켜면 모든 페이지에 `noindex`·`og:image`(`assets/img/og-preview.jpg`)가 들어가고,
+첫 화면·예약 폼·진료비 표에 `템플릿 데모 · 실제 예약 접수 없음` 안내,
+예약 CTA `예약 화면 미리보기`, 예약 폼 입력 **비활성**(전송·저장 없음),
+네이버 예약·카카오톡 `준비 중` 표시가 붙습니다.
+실제 예약 채널을 연결한 사이트는 `--demo off` 로 원래 CTA(예: `예약하기`)와 입력 폼을 되돌립니다.
+
+**인라인 수정 대신 생성기를 고치는 자리**
+
+| 바꾸고 싶은 것 | 고칠 곳 |
+| --- | --- |
+| 데모 안내 문구·CTA·폼 비활성 | `apply_demo()` · `write_demo()` · `DEMO_*` 상수 |
+| 홈 '진료 과정 보기' 목적지 | `page_index()` 의 `story__more` 치환 + `page_treatments()` 의 `id="process"` |
+| 모바일 첫 화면(H1·CTA) 위치 | `CONCEPT_CSS_A` 의 `@media (max-width:900px)` 블록 |
+| 움직임 줄이기 밴드 톤 | `CONCEPT_CSS_A` 의 `@media (prefers-reduced-motion: reduce)` |
+| 공유 이미지 | `write_og_image()` |
+
 **실행 흐름**
 
 1. `build_model(brief, enrich, concept)` — 온보딩 JSON을 화면 문구 모델로 변환 (영업시간 파싱, FAQ 생성, 팔레트 선택)
@@ -1789,7 +2043,8 @@ python3 generate_from_onboarding.py \\
 6. `rebuild_popup()` — 공지 슬라이드 팝업 문구를 병원 값으로 재구성
 7. `page_*(doc, m)` → `common_tokens(doc, m)` — 5페이지 문구 치환 (페이지 고유 문구 먼저, 공통 토큰 나중)
 8. `write_concept_css()` — `concept.css` 생성 + 5페이지에 링크 추가 (컨셉은 여기서만 갈립니다)
-9. `build_hub()` · `generator_readme()` — 비교 허브와 이 문서
+9. `write_demo()` — 데모 모드에서 `demo.css`·`og-preview.jpg` 생성 + 5페이지에 noindex·OG· 데모 안내·CTA·폼 비활성 (`apply_demo()`)
+10. `build_hub()` · `generator_readme()` — 비교 허브와 이 문서
 
 **설계 원칙 4개**
 
@@ -1889,7 +2144,10 @@ def main() -> int:
     ap.add_argument("--enrich", default=str(here / "enrich.json"))
     ap.add_argument("--report", default="")
     ap.add_argument("--mode", choices=["three", "single"], default="three")
+    ap.add_argument("--demo", choices=["auto", "on", "off"], default="auto",
+                    help="공개 데모 표시(noindex·데모 안내·예약 CTA 문구). auto = three:on / single:off")
     args = ap.parse_args()
+    demo = {"auto": args.mode == "three", "on": True, "off": False}[args.demo]
 
     template = Path(args.template)
     brief_path = Path(args.brief)
@@ -1898,13 +2156,14 @@ def main() -> int:
     enrich = json.loads(enrich_path.read_text(encoding="utf-8")) if enrich_path.exists() else {}
     print(f"· brief   : {brief_path}")
     print(f"· template: {template}")
+    print(f"· demo    : {'on' if demo else 'off'}")
     if not template.is_dir():
         raise SystemExit(f"템플릿 폴더가 없습니다: {template}")
 
     if args.mode == "single":
         out = Path(args.out) if args.out else here / "site-out"
         report_path = Path(args.report) if args.report else here / "generation-report.json"
-        m = build_model(brief, enrich)
+        m = build_model(brief, enrich, demo=demo)
         print(f"· 색      : {m['palette']['accent']} ({m['palette_reason']})")
         print(f"· FAQ     : {len(m['faq'])}건")
         report = generate_site(template, out, m)
@@ -1921,7 +2180,7 @@ def main() -> int:
     reports = []
     models = []
     for concept in CONCEPTS:
-        m = build_model(brief, enrich, concept)
+        m = build_model(brief, enrich, concept, demo=demo)
         models.append(m)
         reports.append(generate_site(template, out / concept["key"], m))
 
