@@ -1871,8 +1871,11 @@ def write_generator_bundle(out: Path, m: dict, concepts: list[dict], brief_path:
     import shutil as _shutil
     gdir = out / "generator"
     gdir.mkdir(parents=True, exist_ok=True)
-    _shutil.copy2(Path(__file__).resolve(), gdir / "generate_from_onboarding.py")
-    _shutil.copy2(brief_path, gdir / "last-brief.json")
+    # 결과물 폴더 안에서 바로 돌리는 경우(원본 = 목적지)에는 복사하지 않는다.
+    if Path(__file__).resolve() != (gdir / "generate_from_onboarding.py").resolve():
+        _shutil.copy2(Path(__file__).resolve(), gdir / "generate_from_onboarding.py")
+    if brief_path.resolve() != (gdir / "last-brief.json").resolve():
+        _shutil.copy2(brief_path, gdir / "last-brief.json")
     (gdir / "README.md").write_text(generator_readme(m, concepts, brief), encoding="utf-8")
 
 
