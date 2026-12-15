@@ -87,12 +87,14 @@ h1,h2,h3{font-weight:400;letter-spacing:-.055em}
 h1{font-size:clamp(32px,4.4vw,62px);line-height:1.28}
 h2{font-size:clamp(25px,2.9vw,38px)}
 h3{font-weight:600}
+/* 첫 화면 — 상담 문구가 제목 역할을 하고, 영문 상호는 작고 옅게 (feedback.md 1번 항목) */
+.tu-hero__line{font-size:clamp(20px,2.6vw,42px);font-weight:400;line-height:1.38;letter-spacing:-.014em;color:var(--ink)}
+.tu-hero__word{font-weight:300;color:var(--muted);letter-spacing:.04em;text-transform:none}
 .tu-kicker{font-weight:500;letter-spacing:.34em;text-indent:.34em}
 .tu-sec,.tu-serv,.tu-stories,.tu-faq,.tu-visit{padding-top:calc(clamp(72px,9vw,132px) * 1.18)}
 .tu-serv{padding-bottom:calc(clamp(48px,6vw,80px) * 1.2)}
 .tu-phil__in{max-width:540px}
 .tu-sec__lead{max-width:34em}
-.tu-hero__line{font-weight:400;letter-spacing:.02em}
 .tu-hero__meta{letter-spacing:.32em;color:var(--muted)}
 .tu-hero__veil{height:68%}
 .tu-phil__h{font-weight:400}
@@ -118,6 +120,10 @@ h3{font-weight:600}
 .tu-today{background:transparent;border:1px solid var(--line-2);color:var(--accent)}
 .story{border-top:1px solid var(--line)}
 .tu-serv__bar i{width:20%}
+/* 움직임 줄이기 — 히어로 사진·문구·CTA는 처음부터 제자리에 보입니다 */
+@media (prefers-reduced-motion: reduce){
+  .tu-hero__media img,.tu-hero__type,.tu-hero__phil,.tu-band__img,.tu-band__word{transform:none!important;opacity:1!important}
+}
 """
 
 CONCEPT_CSS_B = """
@@ -202,13 +208,15 @@ CONCEPTS: list[dict] = [
             "mediabg": "#EEF1F3",
             "veil": ("linear-gradient(to top,#FFFFFF 0%,#FFFFFF 32%,rgba(255,255,255,.94) 58%,"
                      "rgba(255,255,255,.62) 80%,rgba(255,255,255,0) 100%)"),
-            "bandbg": "#F8F9FA", "bandimgop": ".16", "bandimgfilter": "filter:grayscale(1) contrast(.92);",
-            "bandoverlay": ("linear-gradient(to top,rgba(248,249,250,.94) 0%,rgba(248,249,250,.82) 46%,"
-                            "rgba(255,255,255,.68) 100%)"),
+            "bandbg": "#F8F9FA", "bandimgop": ".40", "bandimgfilter": "filter:grayscale(.86) contrast(.96);",
+            "bandoverlay": ("linear-gradient(to top,rgba(248,249,250,.92) 0%,rgba(248,249,250,.78) 46%,"
+                            "rgba(255,255,255,.62) 100%)"),
         },
-        "hero_word": {"vw": 4.2, "max": 76},
+        "hero_word": {"vw": 2.0, "max": 36, "min": 15},
         "motion": {"staggerMs": 60, "revealDistance": 12, "revealDuration": 1100, "lerp": 0.07,
-                   "pinSpan": 1.12, "scrub": 0.9, "photoRise": 3, "bandBg": 4, "bandText": 5, "figure": 4},
+                   "pinSpan": 1.0, "scrub": 0.9, "photoRise": 0, "bandBg": 4, "bandText": 5, "figure": 4},
+        "hero_enabled": False,
+        "hero_from_consult": True,
         "css": CONCEPT_CSS_A,
     },
     {
@@ -434,11 +442,14 @@ def hours_strings(hours: dict) -> dict:
     wd = [1, 2, 3, 4, 5]
     night_days = [d for d in wd if week[d]["open"] and int(week[d]["close"].split(":")[0]) >= 20]
     day_days = [d for d in wd if week[d]["open"] and int(week[d]["close"].split(":")[0]) < 20]
-    night = _range_of(week, night_days)
+    # 낮과 야간이 실제로 갈릴 때만 '야간' 줄을 따로 쓴다. 모든 평일이 20시 마감이면
+    # day_days 가 비어 weekday 폴백과 같은 시간이 두 번 찍히던 문제를 막는다.
+    split = bool(night_days and day_days)
+    night = _range_of(week, night_days) if split else ""
     weekday = _range_of(week, day_days) or _range_of(week, wd)
     sat = _range_of(week, [6])
-    weekday_short = "·".join(DAY_KO[d] for d in day_days)
-    night_short = "·".join(DAY_KO[d] for d in night_days)
+    weekday_short = "·".join(DAY_KO[d] for d in (day_days or wd))
+    night_short = "·".join(DAY_KO[d] for d in night_days) if split else ""
     weekday_night = " · ".join(x for x in (weekday, night) if x)
     cta = (weekday_night + "<br>" + " · ".join(x for x in (sat, (hours["closed"] + " 휴진") if hours["closed"] else "") if x)) if weekday_night else ""
     today = "|".join(
@@ -583,6 +594,36 @@ class Doc:
         self.path.write_text(self.text, encoding="utf-8")
 
 
+def first_sentence(text: str) -> str:
+    """긴 답변에서 첫 문장만 꺼낸다 (첫 화면 문구용)."""
+    text = clean(text)
+    if not text:
+        return ""
+    return re.split(r"(?<=[.!?])\s+", text)[0].strip()
+
+
+CLINIC_HINTS = ("치과", "병원", "의원", "한의원", "피부", "성형", "안과", "정형", "요양", "메디컬")
+
+
+def consult_hero_line(industry: str, name: str, diff: str, change: str, memorable: str, service: str) -> str:
+    """A안 첫 화면 — 후기 인용(memorable) 대신 '상담에서 무엇을 함께 보는지'를 먼저 말한다.
+
+    온보딩의 differentiator/desired_change 에 사진·비용 이야기가 있으면 그 둘을 묶어
+    한 문장으로 세우고, 없으면 그 답의 첫 문장을 쓴다 (feedback.md 1번 항목).
+    """
+    blob = f"{diff} {change}"
+    clinic = any(k in f"{industry} {name}" for k in CLINIC_HINTS)
+    sees_photo = clinic and any(k in blob for k in ("사진", "촬영", "영상", "스캔"))
+    sees_cost = any(k in blob for k in ("비용", "가격", "금액", "견적", "진료비", "치료비"))
+    if sees_photo and sees_cost:
+        return "촬영 사진을 함께 보며 치료 계획과 비용을 설명합니다"
+    if sees_photo:
+        return "촬영 사진을 함께 보며 어디를 어떻게 치료할지 설명합니다"
+    if sees_cost:
+        return "상담에서 치료 계획과 비용을 먼저 설명합니다"
+    return first_sentence(diff) or first_sentence(change) or memorable or service
+
+
 def faq_html(items: list[tuple[str, str]], cls: str = "faq faq--center", first_open: bool = True) -> str:
     rows = []
     for i, (q, a) in enumerate(items):
@@ -680,7 +721,12 @@ def build_model(brief: dict, enrich: dict, concept: dict | None = None) -> dict:
     if pricing or must_know:
         extra = must_know.split(". ")[0] if must_know else ""
         # 두 문장이 같은 취지를 담고 있을 때가 많아(고객이 다르게 적은 같은 내용) 한쪽만 쓴다.
-        cost_answer = pricing or extra
+        cost_answer = (pricing or extra).strip()
+        if cost_answer and not cost_answer.endswith((".", "!", "?")):
+            cost_answer += "."
+        # 홈 FAQ 에서 비급여 진료비 표로 바로 가게 한다 (feedback.md 3번 항목)
+        if cost_answer:
+            cost_answer += f' <a href="treatments.html#fee">진료비 표 보기</a>'
         faq.append(("진료비는 얼마인가요?", cost_answer or extra))
     time_answer = (
         f"{hstrings['weekday']}" + (f", {hstrings['night']}" if hstrings["night"] else "")
@@ -703,6 +749,8 @@ def build_model(brief: dict, enrich: dict, concept: dict | None = None) -> dict:
             faq.insert(1, faq.pop(idx))
 
     hero_line = memorable or diff or change or service
+    if (concept or {}).get("hero_from_consult"):
+        hero_line = consult_hero_line(industry, brand_raw, diff, change, memorable, service) or hero_line
     area_meta = clean(f"{area} · {dept_of(industry, brand_raw)}")
     visit_parts = []
     if hstrings["night"]:
@@ -829,7 +877,12 @@ def write_clinic_config(out: Path, m: dict) -> None:
     # 템플릿의 '묶음 순서' 방식(첫 묶음=평일, 둘째=야간, 셋째=토요일)을
     # '의미' 기준(평일/야간/토요일)으로 바꿔 단다. 야간진료가 없으면 night 가 비고,
     # 평일만 있는 경우 weekday 가 '평일 09:30–19:00' 처럼 묶인다.
-    old_block = "  C.hours.weekday = line(groups[0]);\n  C.hours.night = line(groups[1]);\n  C.hours.sat = line(groups[2]);"
+    old_block = """  C.hours.weekday = line(groups[0]);
+  C.hours.night = line(groups[1]);
+  C.hours.sat = line(groups[2]);
+  C.hours.weekdayShort = groups[0] ? groups[0].days.join('\u00B7') : '';
+  C.hours.nightShort = groups[1] ? groups[1].days.join('\u00B7') : '';
+  C.hours.satShort = groups[2] ? groups[2].days.join('\u00B7') : '';"""
     new_block = """  function rangeOf(days) {
     var first = null, keep = [];
     days.forEach(function (d) {
@@ -843,14 +896,33 @@ def write_clinic_config(out: Path, m: dict) -> None:
     var label = keep.length === 5 ? '\uD3C9\uC77C' : keep.join('\u00B7');
     return label + ' ' + first.open + '\u2013' + first.close;
   }
+  function shortOf(days) {
+    return days.map(function (d) { var w = byDay(d); return w && w.open ? w.short : ''; })
+      .filter(Boolean).join('\u00B7');
+  }
   var WD = [1, 2, 3, 4, 5];
   var isNight = function (d) { var w = byDay(d); return !!(w && w.open && parseInt(w.close, 10) >= 20); };
-  C.hours.night = rangeOf(WD.filter(isNight));
-  C.hours.weekday = rangeOf(WD.filter(function (d) { var w = byDay(d); return w && w.open && !isNight(d); })) || rangeOf(WD);
-  C.hours.sat = rangeOf([6]);"""
+  var dayRange = rangeOf(WD.filter(function (d) { var w = byDay(d); return w && w.open && !isNight(d); }));
+  var nightRange = rangeOf(WD.filter(isNight));
+  /* 낮과 야간이 실제로 갈릴 때만 night 를 따로 쓴다(모두 20시 마감이면 weekday 한 줄). */
+  C.hours.night = (dayRange && nightRange) ? nightRange : '';
+  C.hours.weekday = dayRange || rangeOf(WD);
+  C.hours.sat = rangeOf([6]);
+  C.hours.weekdayShort = shortOf(WD.filter(function (d) { var w = byDay(d); return w && w.open && !(C.hours.night && isNight(d)); }));
+  C.hours.nightShort = C.hours.night ? shortOf(WD.filter(isNight)) : '';
+  C.hours.satShort = shortOf([6]);"""
     if old_block not in text:
         raise SystemExit("[clinic-config] 요일 문구 계산 블록을 찾지 못했습니다(템플릿 변경?).")
     text = text.replace(old_block, new_block)
+
+    # 값이 비었을 때(예: 야간진료 없음) 빈 링크가 푸터에 남지 않게 감춘다.
+    old_bind = ("      var v = val(el.getAttribute('data-clinic'));\n"
+                "      if (v != null) el.textContent = v;\n")
+    new_bind = (old_bind +
+                "      if (!v && el.tagName === 'A') el.style.display = 'none';\n")
+    if text.count(old_bind) != 1:
+        raise SystemExit("[clinic-config] data-clinic 바인딩 블록을 찾지 못했습니다(템플릿 변경?).")
+    text = text.replace(old_bind, new_bind)
 
     path.write_text(text, encoding="utf-8")
 
@@ -908,6 +980,9 @@ MOTION_BAND = (r"(?m)^  band: \{ enabled: true, bgTravel: [0-9.]+, textTravel: [
                "  band: {{ enabled: true, bgTravel: {v}, textTravel: {t} }},")
 MOTION_FIGURE = (r"(?m)^  figure: \{ enabled: true, travel: [0-9.]+ \},$",
                  "  figure: {{ enabled: true, travel: {v} }},")
+# 히어로 핀 끄기 — A안은 화면을 붙잡지 않고 그대로 흘려보낸다 (feedback.md 4번 항목)
+MOTION_HERO_ENABLED = (r"(?m)^  hero: \{\n    enabled: (?:true|false),$",
+                       "  hero: {{\n    enabled: {v},")
 
 
 def patch_motion(out: Path, m: dict) -> list[str]:
@@ -946,6 +1021,14 @@ def patch_motion(out: Path, m: dict) -> list[str]:
         applied.append(f"figure → {target['figure']}")
     else:
         warn("motion.js 에서 찾지 못한 설정: figure")
+    hero_enabled = (m.get("concept") or {}).get("hero_enabled")
+    if hero_enabled is not None:
+        new_hero = MOTION_HERO_ENABLED[1].format(v="true" if hero_enabled else "false")
+        text, n = re.subn(MOTION_HERO_ENABLED[0], lambda _m: new_hero, text)
+        if n:
+            applied.append(f"hero.enabled → {str(bool(hero_enabled)).lower()}")
+        else:
+            warn("motion.js 에서 찾지 못한 설정: hero.enabled")
     path.write_text(text, encoding="utf-8")
     return applied
 
@@ -1048,7 +1131,7 @@ def page_index(doc: Doc, m: dict) -> None:
     hw = m.get("hero_word") or {"vw": 7.8, "max": 150}
     word_vw = min(hw["vw"], 138.0 / max(len(m["name_en"]), 8))
     doc.sub('<p class="tu-hero__word" aria-hidden="true">',
-            f'<p class="tu-hero__word" aria-hidden="true" style="font-size:clamp(20px,{word_vw:.2f}vw,{hw["max"]}px)">')
+            f'<p class="tu-hero__word" aria-hidden="true" style="font-size:clamp({hw.get("min", 20)}px,{word_vw:.2f}vw,{hw["max"]}px)">')
 
     # 진료 철학
     if m["diff"]:
@@ -1630,7 +1713,7 @@ def generator_readme(m: dict, concepts: list[dict], brief: dict) -> str:
 
 ### 2-2. 타이포 · 레이아웃
 
-- **A 미니멀 화이트** — 제목 굵기 400, 자간 -.055em. 큰 영문은 작게(최대 {concepts[0]['hero_word']['max']}px) 성기게. 섹션 여백 1.18배, 사진 밴드는 사진을 16%만 남기고 회색조 + 검은 글자로 눕힘. 버튼·입력 필드 모서리 각지게.
+- **A 미니멀 화이트** — 제목 굵기 400, 자간 -.055em. 첫 화면은 **상담 문구가 제목**이 되고 큰 영문 상호는 작게(최대 {concepts[0]['hero_word']['max']}px) 옅게 깔립니다. 섹션 여백 1.18배, 사진 밴드는 사진을 40%까지 올려 공간이 읽히게 하고 회색조 + 검은 글자로 눕힘. 데스크톱 히어로는 고정·사진 패럴렉스 없이 그대로 흘러가고(`hero.enabled:false`), 움직임 줄이기에서는 카피와 CTA가 바로 보입니다. 버튼·입력 필드 모서리 각지게.
 - **B 딥 트러스트** — 제목 굵기 700, 자간 -.05em, h1 최대 76px. 상단 띠(topstrip)를 네이비 {concepts[1]['tokens']['accent']} 로. 사진 밴드는 네이비로 88svh까지 키우고 흰 영문 700. CTA는 채운 네이비.
 - **C 웜 에디토리얼** — 제목을 세리프(`"Noto Serif KR", "Nanum Myeongjo", Batang, Georgia`). Google Fonts 의 `Noto Serif KR` 웹폰트를 함께 불러 지역·기기와 관계없이 같은 결과가 나옵니다. 아이보리 바탕 {concepts[2]['tokens']['paper']}, 큰 영문은 대문자 변형을 풀어 소문자체. 사진 밴드는 웜 브라운, 사진은 sepia .06.
 
@@ -1641,6 +1724,8 @@ def generator_readme(m: dict, concepts: list[dict], brief: dict) -> str:
 {motion_table}
 
 A는 정적(짧게, 적게), B는 대비가 큰 이동, C는 길고 부드럽게. **숫자만 다르고 모션 코드는 동일**합니다.
+
+A안만 `hero.enabled: false` 입니다 — 데스크톱에서도 히어로를 붙잡지 않고 사진을 밀지 않으며(`pinSpan 1.0` · `photoRise 0`), 움직임 줄이기 설정에서는 카피와 예약 CTA가 처음부터 제자리에 보입니다. B·C는 기존처럼 핀·스크럽을 씁니다.
 
 ---
 
@@ -1849,7 +1934,8 @@ def main() -> int:
         "submitted_at": dig(brief, "meta", "submitted_at"),
         "out": str(out),
         "concepts": [
-            {"key": c["key"], "label": c["label"], "tokens": c["tokens"], "motion": c["motion"]}
+            {"key": c["key"], "label": c["label"], "tokens": c["tokens"], "motion": c["motion"],
+             "hero_enabled": c.get("hero_enabled", True)}
             for c in CONCEPTS
         ],
         "sites": reports,

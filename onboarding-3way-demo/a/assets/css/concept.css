@@ -29,8 +29,8 @@ body{background:var(--paper)}
 .tu-hero__media,.svc__fig,.story__fig{background:#EEF1F3}
 .tu-hero__veil{background:linear-gradient(to top,#FFFFFF 0%,#FFFFFF 32%,rgba(255,255,255,.94) 58%,rgba(255,255,255,.62) 80%,rgba(255,255,255,0) 100%)}
 .tu-band{background:#F8F9FA}
-.tu-band__img{opacity:.16;filter:grayscale(1) contrast(.92);}
-.tu-band::after{background:linear-gradient(to top,rgba(248,249,250,.94) 0%,rgba(248,249,250,.82) 46%,rgba(255,255,255,.68) 100%)}
+.tu-band__img{opacity:.40;filter:grayscale(.86) contrast(.96);}
+.tu-band::after{background:linear-gradient(to top,rgba(248,249,250,.92) 0%,rgba(248,249,250,.78) 46%,rgba(255,255,255,.62) 100%)}
 .ft{background:var(--paper)}
 ::selection{background:var(--accent)}
 
@@ -39,12 +39,14 @@ h1,h2,h3{font-weight:400;letter-spacing:-.055em}
 h1{font-size:clamp(32px,4.4vw,62px);line-height:1.28}
 h2{font-size:clamp(25px,2.9vw,38px)}
 h3{font-weight:600}
+/* 첫 화면 — 상담 문구가 제목 역할을 하고, 영문 상호는 작고 옅게 (feedback.md 1번 항목) */
+.tu-hero__line{font-size:clamp(20px,2.6vw,42px);font-weight:400;line-height:1.38;letter-spacing:-.014em;color:var(--ink)}
+.tu-hero__word{font-weight:300;color:var(--muted);letter-spacing:.04em;text-transform:none}
 .tu-kicker{font-weight:500;letter-spacing:.34em;text-indent:.34em}
 .tu-sec,.tu-serv,.tu-stories,.tu-faq,.tu-visit{padding-top:calc(clamp(72px,9vw,132px) * 1.18)}
 .tu-serv{padding-bottom:calc(clamp(48px,6vw,80px) * 1.2)}
 .tu-phil__in{max-width:540px}
 .tu-sec__lead{max-width:34em}
-.tu-hero__line{font-weight:400;letter-spacing:.02em}
 .tu-hero__meta{letter-spacing:.32em;color:var(--muted)}
 .tu-hero__veil{height:68%}
 .tu-phil__h{font-weight:400}
@@ -70,3 +72,7 @@ h3{font-weight:600}
 .tu-today{background:transparent;border:1px solid var(--line-2);color:var(--accent)}
 .story{border-top:1px solid var(--line)}
 .tu-serv__bar i{width:20%}
+/* 움직임 줄이기 — 히어로 사진·문구·CTA는 처음부터 제자리에 보입니다 */
+@media (prefers-reduced-motion: reduce){
+  .tu-hero__media img,.tu-hero__type,.tu-hero__phil,.tu-band__img,.tu-band__word{transform:none!important;opacity:1!important}
+}

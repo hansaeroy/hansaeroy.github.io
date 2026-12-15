@@ -149,14 +149,21 @@ const CLINIC_CONFIG = {
     var label = keep.length === 5 ? '평일' : keep.join('·');
     return label + ' ' + first.open + '–' + first.close;
   }
+  function shortOf(days) {
+    return days.map(function (d) { var w = byDay(d); return w && w.open ? w.short : ''; })
+      .filter(Boolean).join('·');
+  }
   var WD = [1, 2, 3, 4, 5];
   var isNight = function (d) { var w = byDay(d); return !!(w && w.open && parseInt(w.close, 10) >= 20); };
-  C.hours.night = rangeOf(WD.filter(isNight));
-  C.hours.weekday = rangeOf(WD.filter(function (d) { var w = byDay(d); return w && w.open && !isNight(d); })) || rangeOf(WD);
+  var dayRange = rangeOf(WD.filter(function (d) { var w = byDay(d); return w && w.open && !isNight(d); }));
+  var nightRange = rangeOf(WD.filter(isNight));
+  /* 낮과 야간이 실제로 갈릴 때만 night 를 따로 쓴다(모두 20시 마감이면 weekday 한 줄). */
+  C.hours.night = (dayRange && nightRange) ? nightRange : '';
+  C.hours.weekday = dayRange || rangeOf(WD);
   C.hours.sat = rangeOf([6]);
-  C.hours.weekdayShort = groups[0] ? groups[0].days.join('·') : '';
-  C.hours.nightShort = groups[1] ? groups[1].days.join('·') : '';
-  C.hours.satShort = groups[2] ? groups[2].days.join('·') : '';
+  C.hours.weekdayShort = shortOf(WD.filter(function (d) { var w = byDay(d); return w && w.open && !(C.hours.night && isNight(d)); }));
+  C.hours.nightShort = C.hours.night ? shortOf(WD.filter(isNight)) : '';
+  C.hours.satShort = shortOf([6]);
 
   /* 줄바꿈이 있는 문구 — cta 카드·푸터에서 씁니다 */
   C.hours.shortHtml = [C.hours.weekday, C.hours.night, C.hours.sat]
@@ -202,6 +209,7 @@ const CLINIC_CONFIG = {
     Array.prototype.forEach.call(document.querySelectorAll('[data-clinic]'), function (el) {
       var v = val(el.getAttribute('data-clinic'));
       if (v != null) el.textContent = v;
+      if (!v && el.tagName === 'A') el.style.display = 'none';
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-clinic-html]'), function (el) {
       var v = val(el.getAttribute('data-clinic-html'));

@@ -75,11 +75,11 @@ const MOTION_CONFIG = {
 
   /* 히어로 핀/스크럽 — 사진 → 진료 철학 시트 */
   hero: {
-    enabled: true,
-    pinSpan: 1.12,
+    enabled: false,
+    pinSpan: 1.0,
     scrub: 0.9,
     photoScale: 0.86,
-    photoRise: 3,
+    photoRise: 0,
     photoSpan: 0.80,
     typeStart: 0.06,
     typeSpan: 0.44,
