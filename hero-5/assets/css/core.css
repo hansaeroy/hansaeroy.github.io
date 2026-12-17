@@ -506,3 +506,27 @@ body.is-scrolled .site-header::after {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ---------- 스크롤바 (뷰어 iframe 안에서도 자연스럽게) ---------- */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(23, 20, 15, 0.2) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(23, 20, 15, 0.18);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(23, 20, 15, 0.32);
+}
