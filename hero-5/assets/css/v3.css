@@ -1,0 +1,122 @@
+/* ❸ Bold Typography */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 92px;
+}
+
+.hero__intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 0 var(--gut);
+}
+
+.hero__mega {
+  margin: auto 0 0;
+  padding: 0 var(--gut);
+  font-size: 0;
+  line-height: 0;
+  letter-spacing: -0.062em;
+  font-weight: 800;
+}
+
+/* 마스크는 clip-path로 넓게 잡아 글자 상자를 자르지 않는다 */
+.hero__mega .line {
+  display: block;
+  overflow: visible;
+  clip-path: inset(-0.3em -0.12em -0.34em 0);
+  line-height: 0.97;
+  will-change: transform;
+}
+
+.hero__mega .line:nth-child(1) {
+  font-size: min(15vw, 23vh);
+}
+
+.hero__mega .line:nth-child(2) {
+  font-size: min(21.5vw, 34vh);
+}
+
+.hero__mega .line > span {
+  display: block;
+  line-height: 0.97;
+}
+
+.hero__aside {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  padding: clamp(26px, 4.6vh, 56px) var(--gut) 0;
+}
+
+.hero__aside p {
+  margin: 0;
+  max-width: 36ch;
+  font-size: clamp(13.5px, 1vw, 15px);
+  line-height: 1.72;
+  color: var(--ink-80);
+}
+
+.hero__band {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: clamp(24px, 4vh, 48px);
+  padding: 14px var(--gut) 16px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ink-45);
+}
+
+.hero__band a {
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 3px;
+}
+
+@media (max-width: 880px) {
+  .hero {
+    padding-top: 82px;
+    min-height: 88svh;
+  }
+
+  .hero__mega {
+    letter-spacing: -0.055em;
+  }
+
+  .hero__mega .line:nth-child(1) {
+    font-size: min(17.5vw, 13vh);
+    clip-path: inset(-0.3em -0.1em -0.34em 0);
+  }
+
+  .hero__mega .line:nth-child(2) {
+    font-size: min(27vw, 20vh);
+    clip-path: inset(-0.3em -0.1em -0.34em 0);
+  }
+
+  .hero__aside {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding-top: 28px;
+  }
+
+  .hero__band {
+    grid-template-columns: 1fr auto;
+    row-gap: 8px;
+    font-size: 10px;
+  }
+
+  .hero__band span:nth-child(2) {
+    grid-row: 2;
+  }
+}

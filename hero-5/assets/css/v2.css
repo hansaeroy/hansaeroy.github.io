@@ -1,0 +1,131 @@
+/* ❷ Minimal Reveal */
+
+.hero {
+  padding: clamp(112px, 15vh, 176px) var(--gut) clamp(46px, 7vw, 86px);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(14px, 1.8vw, 30px);
+}
+
+.hero__eyebrow {
+  grid-column: 1 / 4;
+  padding-top: 6px;
+}
+
+.hero__title {
+  grid-column: 1 / 9;
+  margin: clamp(30px, 6vh, 76px) 0 0;
+  font-size: clamp(30px, 4.5vw, 66px);
+  line-height: 1.14;
+  letter-spacing: -0.042em;
+  font-weight: 700;
+}
+
+.hero__aside {
+  grid-column: 9 / 13;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.4vw, 28px);
+  padding-bottom: 6px;
+}
+
+.hero__aside .lede {
+  max-width: 30ch;
+}
+
+.hero__strip {
+  grid-column: 1 / -1;
+  margin-top: clamp(44px, 8vh, 104px);
+}
+
+.strip {
+  position: relative;
+  aspect-ratio: 2.6 / 1;
+  overflow: hidden;
+  background: #cfc7bb;
+}
+
+.strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 52%;
+  transform: scale(1.05);
+  transition: transform 1.9s var(--ease);
+}
+
+.is-in .strip img {
+  transform: scale(1);
+}
+
+.strip-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-45);
+}
+
+.hero__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: clamp(40px, 6vh, 72px);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ink-45);
+}
+
+@media (max-width: 880px) {
+  .hero {
+    padding-top: 104px;
+  }
+
+  .hero__eyebrow,
+  .hero__title,
+  .hero__aside,
+  .hero__strip {
+    grid-column: 1 / -1;
+  }
+
+  .hero__title {
+    font-size: clamp(29px, 8.4vw, 42px);
+    margin-top: 26px;
+  }
+
+  .hero__aside {
+    margin-top: 30px;
+  }
+
+  .hero__strip {
+    margin-top: 38px;
+  }
+
+  .strip {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero__foot {
+    margin-top: 34px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero__foot span:nth-child(2) {
+    display: none;
+  }
+}
+
+.hero__foot span {
+  white-space: nowrap;
+}

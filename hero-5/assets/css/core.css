@@ -1,0 +1,508 @@
+/* ==========================================================================
+   마메든LAB — 첫 화면 5종 공통 스타일
+   톤: 에디토리얼 / 하이엔드. 그라데이션·네온·중앙정렬 카드 금지.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Pretendard Variable";
+  src: url("../fonts/pretendard-var-subset.woff2") format("woff2-variations");
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bone: #f2eee7;
+  --paper: #fbf9f5;
+  --ink: #17140f;
+  --ink-80: rgba(23, 20, 15, 0.8);
+  --ink-62: rgba(23, 20, 15, 0.62);
+  --ink-45: rgba(23, 20, 15, 0.45);
+  --line: rgba(23, 20, 15, 0.15);
+  --line-strong: rgba(23, 20, 15, 0.32);
+  --clay: #96482b;
+  --gut: clamp(20px, 4.2vw, 68px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-wipe: cubic-bezier(0.76, 0, 0.24, 1);
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-break: keep-all;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bone);
+}
+
+/* ---------- 워드마크 · 헤더 ---------- */
+
+.wordmark {
+  font-weight: 800;
+  font-size: 15.5px;
+  letter-spacing: -0.035em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  line-height: 1;
+}
+
+.wordmark span {
+  font-weight: 400;
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px var(--gut);
+  color: var(--ink);
+  transition: color 0.6s var(--ease);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.14;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease);
+}
+
+body.is-scrolled .site-header::after {
+  transform: scaleX(1);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 36px);
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  color: var(--ink-62);
+}
+
+.nav a {
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease);
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav__call {
+  color: var(--ink);
+}
+
+.header-tel {
+  display: none;
+}
+
+@media (min-width: 760px) {
+  .header-tel {
+    display: inline;
+  }
+}
+
+/* ---------- 타이포 ---------- */
+
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--ink-62);
+  margin: 0;
+}
+
+.display {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.lede {
+  margin: 0;
+  font-size: clamp(14.5px, 1.05vw, 16px);
+  line-height: 1.72;
+  color: var(--ink-80);
+  max-width: 36ch;
+}
+
+.small {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-62);
+  margin: 0;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 5px;
+  width: fit-content;
+  transition: border-color 0.4s var(--ease), gap 0.4s var(--ease);
+}
+
+.link-arrow svg {
+  width: 13px;
+  height: 13px;
+  overflow: visible;
+}
+
+.link-arrow:hover {
+  gap: 16px;
+  border-color: var(--ink);
+}
+
+/* ---------- 리빌 유틸 ---------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+.is-in [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+}
+
+.line > span {
+  display: block;
+  transform: translateY(108%);
+  transition: transform 1.05s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+.is-in .line > span {
+  transform: none;
+}
+
+.rule {
+  display: block;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+.is-in .rule {
+  transform: scaleX(1);
+}
+
+/* 이미지 마스크 리빌 */
+.mask {
+  overflow: hidden;
+}
+
+.mask > img {
+  transform: scale(1.06);
+  transition: transform 1.5s var(--ease);
+}
+
+.is-in .mask > img {
+  transform: scale(1);
+}
+
+/* ---------- 공통 섹션 ---------- */
+
+.section {
+  padding: clamp(72px, 11vw, 150px) var(--gut);
+  position: relative;
+}
+
+.section--tight {
+  padding-top: clamp(56px, 8vw, 110px);
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(26px, 4vw, 52px);
+}
+
+.section__title {
+  margin: 0;
+  font-size: clamp(21px, 2.2vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+/* 작업 목록 */
+
+.works {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: clamp(16px, 3vw, 44px);
+  padding: clamp(18px, 2.4vw, 28px) 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 0.6s var(--ease);
+}
+
+.work:hover {
+  padding-left: 12px;
+}
+
+.work__name {
+  font-size: clamp(19px, 2.3vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.work__kind,
+.work__year {
+  font-size: 12px;
+  color: var(--ink-62);
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .work {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 16px;
+  }
+  .work__kind {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .work__year {
+    grid-row: 1;
+  }
+}
+
+/* 과정 */
+
+.claim {
+  margin: 0;
+  font-size: clamp(26px, 4.4vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  max-width: 18ch;
+}
+
+.process {
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+  margin-top: clamp(44px, 6vw, 84px);
+}
+
+@media (min-width: 860px) {
+  .process {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .process > li:nth-child(2) {
+    margin-top: 42px;
+  }
+  .process > li:nth-child(3) {
+    margin-top: 84px;
+  }
+}
+
+.process {
+  list-style: none;
+  padding: 0;
+}
+
+.process > li {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.process dt {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ink-45);
+  margin-bottom: 10px;
+}
+
+.process dd {
+  margin: 0;
+}
+
+.process h3 {
+  margin: 0 0 8px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.process p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-62);
+  max-width: 30ch;
+}
+
+/* 문의 */
+
+.contact {
+  border-top: 1px solid var(--line);
+}
+
+.contact__inner {
+  display: grid;
+  gap: clamp(28px, 5vw, 64px);
+}
+
+@media (min-width: 880px) {
+  .contact__inner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+.contact h2 {
+  margin: 0;
+  font-size: clamp(28px, 4.6vw, 58px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.contact .lede {
+  max-width: 34ch;
+  margin-bottom: 22px;
+}
+
+/* 푸터 */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 32px;
+  align-items: baseline;
+  padding: clamp(30px, 4vw, 48px) var(--gut);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-45);
+  letter-spacing: 0.03em;
+}
+
+.site-footer .wordmark {
+  font-size: 13px;
+  color: var(--ink-62);
+}
+
+/* ---------- 접근성 ---------- */
+
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

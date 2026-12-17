@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마메든LAB — AI 티 안 나는 첫 화면 5종</title>
+<meta name="description" content="로고 리빌·미니멀 리빌·볼드 타이포그래피·슈링킹 히어로·익스펜딩 히어로, 다섯 가지 첫 화면 시안.">
+<meta name="theme-color" content="#f2eee7">
+<style>
+  :root {
+    --bone: #f2eee7;
+    --paper: #fbf9f5;
+    --ink: #17140f;
+    --ink-62: rgba(23, 20, 15, 0.62);
+    --ink-45: rgba(23, 20, 15, 0.45);
+    --line: rgba(23, 20, 15, 0.15);
+    --gut: clamp(16px, 3vw, 34px);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+
+  @font-face {
+    font-family: "Pretendard Variable";
+    src: url("assets/fonts/pretendard-var-subset.woff2") format("woff2-variations");
+    font-weight: 45 920;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background: var(--bone);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    word-break: keep-all;
+  }
+
+  .shell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 var(--gut);
+    height: 54px;
+    width: 100%;
+    max-width: 100vw;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .shell__id {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  .shell__id span {
+    font-weight: 400;
+    font-size: 0.78em;
+    letter-spacing: 0.06em;
+    opacity: 0.6;
+  }
+
+  .shell__id i {
+    font-style: normal;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--ink-45);
+    padding-left: 14px;
+    border-left: 1px solid var(--line);
+  }
+
+  .modes {
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 1.4vw, 18px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modes::-webkit-scrollbar { display: none; }
+
+  .mode {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 6px 2px;
+    margin: 0;
+    font: inherit;
+    font-size: 12.5px;
+    letter-spacing: 0.01em;
+    color: var(--ink-45);
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+    transition: color 0.35s var(--ease);
+  }
+
+  .mode b {
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    margin-right: 6px;
+    opacity: 0.65;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mode::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .mode:hover { color: var(--ink); }
+
+  .mode[aria-selected="true"] { color: var(--ink); }
+
+  .mode[aria-selected="true"]::after { transform: scaleX(1); }
+
+  .replay {
+    appearance: none;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 0 6px;
+    border-bottom: 1px solid var(--line);
+    transition: border-color 0.35s var(--ease), gap 0.35s var(--ease);
+    white-space: nowrap;
+  }
+
+  .replay:hover {
+    border-color: var(--ink);
+    gap: 10px;
+  }
+
+  .replay svg { width: 13px; height: 13px; }
+
+  .replay.is-spinning svg { animation: spin 0.7s var(--ease); }
+
+  @keyframes spin {
+    from { transform: rotate(0); }
+    to { transform: rotate(-360deg); }
+  }
+
+  .hint {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-45);
+    white-space: nowrap;
+  }
+
+  .view {
+    position: relative;
+    min-height: 0;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: var(--bone);
+    opacity: 1;
+    transition: opacity 0.18s linear;
+  }
+
+  iframe.is-out { opacity: 0; }
+
+  @media (max-width: 1080px) {
+    .hint { display: none; }
+  }
+
+  @media (max-width: 860px) {
+    .shell {
+      height: auto;
+      padding: 10px var(--gut) 8px;
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+
+    .modes::-webkit-scrollbar {
+      display: none;
+    }
+
+    .shell__id {
+      font-size: 13px;
+      gap: 10px;
+    }
+
+    .shell__id i {
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      padding-left: 10px;
+    }
+
+    .replay {
+      font-size: 11.5px;
+      margin-left: auto;
+    }
+
+    .shell__id i {
+      display: none;
+    }
+
+    .modes {
+      order: 3;
+      flex: 1 1 100%;
+      min-width: 0;
+      width: 100%;
+      gap: 16px;
+      padding-bottom: 4px;
+    }
+
+    .mode {
+      font-size: 11.5px;
+    }
+
+    .mode b {
+      font-size: 9.5px;
+      margin-right: 4px;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="shell">
+    <div class="shell__id">마메든<span>LAB</span><i>AI 티 안 나는 첫 화면 5종</i></div>
+
+    <nav class="modes" role="tablist" aria-label="첫 화면 종류">
+      <button class="mode" role="tab" data-mode="1" aria-selected="true"><b>01</b>로고 리빌</button>
+      <button class="mode" role="tab" data-mode="2" aria-selected="false"><b>02</b>미니멀 리빌</button>
+      <button class="mode" role="tab" data-mode="3" aria-selected="false"><b>03</b>볼드 타이포</button>
+      <button class="mode" role="tab" data-mode="4" aria-selected="false"><b>04</b>슈링킹 히어로</button>
+      <button class="mode" role="tab" data-mode="5" aria-selected="false"><b>05</b>익스펜딩 히어로</button>
+    </nav>
+
+    <button class="replay" id="replay">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.7 1.8v3.1h-3.1"/></svg>
+      다시 보기
+    </button>
+  </header>
+
+  <main class="view">
+    <iframe id="stage" src="01-logo-reveal.html" title="첫 화면 시안 1번 로고 리빌"></iframe>
+  </main>
+
+<script>
+(function () {
+  var files = {
+    1: '01-logo-reveal.html',
+    2: '02-minimal-reveal.html',
+    3: '03-bold-typography.html',
+    4: '04-shrinking-hero.html',
+    5: '05-expanding-hero.html'
+  };
+  var names = {
+    1: '로고 리빌',
+    2: '미니멀 리빌',
+    3: '볼드 타이포그래피',
+    4: '슈링킹 히어로',
+    5: '익스펜딩 히어로'
+  };
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.mode'));
+  var frame = document.getElementById('stage');
+  var replay = document.getElementById('replay');
+  var current = 1;
+  var pending = null;
+
+  function select(mode) {
+    mode = Math.max(1, Math.min(5, mode));
+    if (mode === current && frame.getAttribute('src').indexOf(files[mode]) === 0) return;
+    current = mode;
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', String(Number(t.dataset.mode) === mode));
+    });
+    frame.setAttribute('title', '첫 화면 시안 ' + mode + '번 ' + names[mode]);
+    history.replaceState(null, '', '#' + mode);
+    pending = files[mode] + '?t=' + Date.now();
+    frame.classList.add('is-out');
+  }
+
+  frame.addEventListener('load', function () {
+    frame.classList.remove('is-out');
+  });
+
+  frame.addEventListener('transitionend', function () {
+    if (pending) {
+      frame.src = pending;
+      pending = null;
+    }
+  });
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      select(Number(t.dataset.mode));
+    });
+  });
+
+  replay.addEventListener('click', function () {
+    replay.classList.remove('is-spinning');
+    void replay.offsetWidth;
+    replay.classList.add('is-spinning');
+    try {
+      frame.contentWindow.postMessage('replay', '*');
+    } catch (err) {}
+    frame.contentWindow.scrollTo(0, 0);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key >= '1' && e.key <= '5') select(Number(e.key));
+    if (e.key === 'r' || e.key === 'R') replay.click();
+  });
+
+  // 해시로 바로 열기: index.html#4
+  var fromHash = Number((location.hash || '').replace('#', ''));
+  if (fromHash >= 1 && fromHash <= 5 && fromHash !== 1) {
+    current = 0;
+    select(fromHash);
+  }
+})();
+</script>
+</body>
+</html>

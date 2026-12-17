@@ -1,0 +1,125 @@
+/* ❺ Expanding Hero */
+
+.stage {
+  position: relative;
+  height: 210vh;
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.grow {
+  --ty: 12vh;
+  --tx: 8vw;
+  --by: 20vh;
+  position: absolute;
+  top: var(--ty);
+  right: var(--tx);
+  bottom: var(--by);
+  left: var(--tx);
+  margin: 0;
+  overflow: hidden;
+  background: #b9b1a4;
+  border: 1px solid rgba(23, 20, 15, 0.28);
+  will-change: top, right, bottom, left;
+}
+
+.grow img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  will-change: transform;
+}
+
+/* 사진 위 글자 가독용 바닥 그늘 */
+.grow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 8, 6, 0.66) 0%,
+    rgba(10, 8, 6, 0.28) 30%,
+    rgba(10, 8, 6, 0) 56%
+  );
+  pointer-events: none;
+}
+
+.grow__copy {
+  position: absolute;
+  left: 9.4vw;
+  right: var(--gut);
+  bottom: 26vh;
+  max-width: 40rem;
+  color: #f9f7f3;
+  z-index: 2;
+  will-change: left, bottom;
+}
+
+.grow__copy h1 {
+  margin: clamp(10px, 1.6vh, 16px) 0 clamp(12px, 2vh, 20px);
+  font-size: clamp(32px, 4.3vw, 64px);
+  line-height: 1.03;
+  font-weight: 800;
+  letter-spacing: -0.048em;
+}
+
+.grow__copy .eyebrow {
+  color: rgba(249, 247, 243, 0.74);
+}
+
+.grow__copy .lede {
+  max-width: 32ch;
+  color: rgba(249, 247, 243, 0.9);
+}
+
+/* 전체 화면을 덮었을 때의 헤더 */
+
+body.is-full .site-header {
+  color: var(--paper);
+}
+
+body.is-full .site-header::after {
+  background: rgba(251, 249, 245, 0.34);
+}
+
+body.is-full .nav {
+  color: rgba(251, 249, 245, 0.7);
+}
+
+body.is-full .nav a:hover,
+body.is-full .nav__call {
+  color: var(--paper);
+}
+
+.site-header,
+.nav,
+.nav a {
+  transition: color 0.45s var(--ease);
+}
+
+@media (max-width: 880px) {
+  .stage {
+    height: 190vh;
+  }
+
+  .grow {
+    --ty: 10vh;
+    --tx: 6vw;
+    --by: 26vh;
+  }
+
+  .grow__copy {
+    left: 9vw;
+    bottom: 30vh;
+  }
+
+  .grow__copy h1 {
+    font-size: clamp(28px, 8.2vw, 40px);
+  }
+}
