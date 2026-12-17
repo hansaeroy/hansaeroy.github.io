@@ -86,3 +86,15 @@ h3{font-weight:600}
   .tu-hero__line{font-size:clamp(20px,5.4vw,25px);line-height:1.36}
   .tu-hero__cta .pill{height:48px;padding:0 26px;font-size:13px}
 }
+
+/* 4. 첫 화면 연출 — 미니멀 리빌 -------------------------------------------
+   헤어라인 한 줄 → 상담 문구가 줄 단위 마스크에서 올라옴 → 사진이 1.055에서 1로 정착.
+   로더 없이 1.6초 안에 끝나고, 움직임 줄이기에서는 선·문구·사진이 처음부터 제자리입니다. */
+.a-rule{display:block;width:clamp(120px,26vw,360px);height:1px;margin:2px auto clamp(14px,1.6vw,20px);
+  background:var(--accent);opacity:.45;transform-origin:50% 50%}
+.a-line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.a-line__in{display:block;will-change:transform}
+@media (prefers-reduced-motion: reduce){
+  .a-rule{transform:none!important;opacity:1!important}
+  .a-line__in{transform:none!important}
+}

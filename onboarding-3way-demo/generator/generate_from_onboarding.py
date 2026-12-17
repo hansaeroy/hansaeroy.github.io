@@ -206,9 +206,6 @@ h2{font-size:clamp(27px,3.2vw,46px)}
   overflow:hidden;background:var(--paper-3);box-shadow:0 28px 64px -38px rgba(18,40,63,.55)}
 .b-hero__fig img{display:block;width:100%;height:clamp(300px,42vw,530px);object-fit:cover;
   object-position:52% 38%}
-.b-hero__cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:16px 18px;
-  background:linear-gradient(to top,rgba(14,32,54,.86),rgba(14,32,54,0));
-  color:rgba(255,255,255,.92);font-size:11.5px;line-height:1.6;letter-spacing:.02em}
 
 /* 2) 수치·시간 신뢰 스트립 (사진 밴드 대신) ------------------- */
 .b-band{height:auto;min-height:0;display:block;padding:clamp(38px,4.8vw,66px) 0}
@@ -486,6 +483,248 @@ h3{font-weight:500;letter-spacing:-.02em}
 }
 """
 
+# ────────────────────────── 첫 화면 연출 (A·B·C 각 1종) ──────────────────────────
+# work/hero-5-variants 의 'AI 티 안 나는 첫 화면 5종'에서 검증한 연출 문법을
+# 세 안의 뼈대에 맞게 하나씩만 옮겼습니다. 색·글자와 마찬가지로 concept.css 한 장에 들어갑니다.
+#   A 미니멀 리빌  — 헤어라인 → 줄 단위 상승 → 사진 정착 (등장만, 스크롤 없음)
+#   B 슈링킹 히어로 — PC에서 첫 화면을 붙잡고 사진 프레임이 카드로 줄어듦
+#   C 볼드 타이포  — 큰 헤드라인 줄마다 다른 속도로 스크롤에 밀림
+# 공통: 로더 없음 · 2초 안에 끝남 · prefers-reduced-motion 이면 처음부터 최종 상태 ·
+#       스크롤 가로채기 없음(위치만 읽음) · 그라데이션/네온/카드 추가 없음.
+
+HERO_STAGE_CSS_A = """
+/* 4. 첫 화면 연출 — 미니멀 리빌 -------------------------------------------
+   헤어라인 한 줄 → 상담 문구가 줄 단위 마스크에서 올라옴 → 사진이 1.055에서 1로 정착.
+   로더 없이 1.6초 안에 끝나고, 움직임 줄이기에서는 선·문구·사진이 처음부터 제자리입니다. */
+.a-rule{display:block;width:clamp(120px,26vw,360px);height:1px;margin:2px auto clamp(14px,1.6vw,20px);
+  background:var(--accent);opacity:.45;transform-origin:50% 50%}
+.a-line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.a-line__in{display:block;will-change:transform}
+@media (prefers-reduced-motion: reduce){
+  .a-rule{transform:none!important;opacity:1!important}
+  .a-line__in{transform:none!important}
+}
+"""
+
+HERO_STAGE_CSS_B = """
+/* 4. 첫 화면 연출 — 슈링킹 히어로 -----------------------------------------
+   PC(901px~)에서 첫 화면을 160vh 동안 붙잡고, 스크롤에 따라 사진 프레임이
+   작은 카드로 줄어들며 아래 캡션에 자리를 넘깁니다. 스크롤을 가로채지 않고 위치만 읽습니다.
+   모바일·움직임 줄이기에서는 붙잡지 않고 일반 섹션으로 흐릅니다. */
+.b-line{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
+.b-line__in{display:block;will-change:transform}
+.b-hero__pin{position:relative}
+.b-hero__figwrap{display:flex;flex-direction:column;gap:clamp(9px,1vw,14px);min-width:0}
+.b-hero__note{margin:0;font-size:12px;line-height:1.6;letter-spacing:.01em;color:var(--muted)}
+@media (min-width:901px){
+  .b-hero{padding:0;height:160vh}
+  .b-hero__pin{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));
+    display:flex;align-items:flex-start;padding:clamp(18px,2.4vw,40px) 0}
+  .b-hero__in{width:100%}
+  .b-hero__figwrap{align-self:end;width:100%}
+  .b-hero__fig{width:calc(100% - var(--p,0) * 24%);margin-left:auto}
+  .b-hero__fig img{height:calc(clamp(300px,42vw,530px) - var(--p,0) * 25vh)}
+}
+@media (prefers-reduced-motion: reduce){
+  .b-hero{padding:clamp(24px,3.2vw,54px) 0 clamp(32px,4.2vw,64px)!important;height:auto!important}
+  .b-hero__pin{position:static;height:auto;display:block;padding:0}
+  .b-hero__fig{width:auto!important;margin-left:0!important}
+  .b-hero__fig img{height:clamp(300px,42vw,530px)!important}
+}
+"""
+
+HERO_STAGE_CSS_C = """
+/* 4. 첫 화면 연출 — 볼드 타이포 -------------------------------------------
+   헤드라인을 줄 단위 마스크로 나눠 한 줄씩 올리고, 스크롤하면 줄마다 다른 속도로
+   살짝 밀립니다(1줄 10px · 2줄 22px · 3줄 34px). 큰 글자는 PC에서만 키웁니다. */
+.c-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.c-line__in{display:block;will-change:transform}
+.c-hero__fig{transform-origin:50% 100%}
+@media (min-width:901px){
+  .c-hero__h1{font-size:clamp(34px,4.9vw,74px);line-height:1.2;letter-spacing:-.035em;max-width:24em}
+  .c-line{transform:translate3d(0,calc(var(--p,0) * var(--drift,0) * -1px),0)}
+  .c-line:nth-of-type(1){--drift:10}
+  .c-line:nth-of-type(2){--drift:22}
+  .c-line:nth-of-type(3){--drift:34}
+}
+@media (prefers-reduced-motion: reduce){
+  .c-line{transform:none!important}
+}
+"""
+
+# 첫 화면 연출 스크립트 — 세 안이 같은 파일을 쓰고 <body data-hero-stage> 로 갈립니다.
+# 등장은 Web Animations API 로 '덧입히는' 방식이라, JS가 없거나 실패해도 콘텐츠는 처음부터 보입니다.
+HERO_STAGE_JS = r"""/* ==========================================================================
+   첫 화면 연출 — assets/js/hero-stage.js
+   <body data-hero-stage="minimal|shrink|typography"> 로 세 가지 중 하나를 고릅니다.
+     minimal    A안 — 헤어라인 → 줄 단위 상승 → 사진 정착 (등장만)
+     shrink     B안 — PC에서 사진 프레임이 스크롤에 따라 카드로 줄어듦
+     typography C안 — 헤드라인 줄마다 다른 속도로 스크롤에 밀림
+
+   · 스크롤을 가로채지 않습니다. 위치를 읽어 CSS 변수(--p)만 바꿉니다.
+   · prefers-reduced-motion 이면 아무것도 하지 않고 최종 상태로 둡니다.
+   · 등장은 Web Animations API 로 덧입히므로, JS가 없어도 콘텐츠는 처음부터 보입니다.
+   · 모든 등장은 1.7초 안에 끝납니다(로더 없음).
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var body = document.body;
+  var mode = body && body.getAttribute('data-hero-stage');
+  if (!mode) return;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var EASE = 'cubic-bezier(.22,.61,.36,1)';
+
+  function anim(el, frames, opts) {
+    if (!el || typeof el.animate !== 'function') return;
+    try { el.animate(frames, opts); } catch (e) { /* 구형 브라우저 — 최종 상태로 둡니다 */ }
+  }
+
+  /* 아래에서 올라오는 등장(마스크 없는 요소) */
+  function up(el, delay, dist, dur) {
+    anim(el,
+      [{ opacity: 0, transform: 'translateY(' + dist + 'px)' },
+       { opacity: 1, transform: 'translateY(0)' }],
+      { duration: dur || 800, delay: delay || 0, easing: EASE, fill: 'backwards' });
+  }
+
+  /* 마스크 안에서 줄이 올라오는 등장 */
+  function lines(sel, delay, step, dur) {
+    [].slice.call(document.querySelectorAll(sel)).forEach(function (el, i) {
+      anim(el,
+        [{ transform: 'translateY(106%)' }, { transform: 'translateY(0)' }],
+        { duration: dur || 900, delay: (delay || 0) + i * (step || 110), easing: EASE, fill: 'backwards' });
+    });
+  }
+
+  /* ---------- A안 — 미니멀 리빌 ---------- */
+  function revealMinimal() {
+    var hero = document.querySelector('.tu-hero');
+    if (!hero) return;
+    anim(hero.querySelector('.tu-hero__media img'),
+      [{ transform: 'scale(1.055)' }, { transform: 'scale(1)' }],
+      { duration: 1500, easing: EASE, fill: 'backwards' });
+    anim(hero.querySelector('.a-rule'),
+      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: 720, delay: 80, easing: EASE, fill: 'backwards' });
+    lines('.tu-hero .a-line__in', 150, 100, 820);
+    up(hero.querySelector('.tu-hero__word'), 380, 18, 900);
+    up(hero.querySelector('.tu-hero__meta'), 470, 10, 680);
+    up(hero.querySelector('.tu-hero__cta'), 550, 12, 680);
+    up(hero.querySelector('.tu-hero .demo-badge'), 40, 6, 500);
+  }
+
+  /* ---------- B안 — 슈링킹 히어로 ---------- */
+  function revealShrink() {
+    var hero = document.querySelector('.b-hero');
+    if (!hero) return;
+    up(hero.querySelector('.demo-badge'), 30, 6, 500);
+    up(hero.querySelector('.b-badge'), 90, 8, 600);
+    lines('.b-hero .b-line__in', 170, 120, 820);
+    up(hero.querySelector('.b-hero__lead'), 380, 14, 760);
+    [].slice.call(hero.querySelectorAll('.b-keys li')).forEach(function (el, i) {
+      up(el, 470 + i * 90, 14, 700);
+    });
+    up(hero.querySelector('.b-hero__hours'), 720, 10, 640);
+    up(hero.querySelector('.b-hero__cta'), 790, 12, 700);
+    var fig = hero.querySelector('.b-hero__fig');
+    anim(fig,
+      [{ opacity: 0, clipPath: 'inset(0 0 14% 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }],
+      { duration: 1200, delay: 150, easing: EASE, fill: 'backwards' });
+    anim(hero.querySelector('.b-hero__fig img'),
+      [{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }],
+      { duration: 1500, delay: 150, easing: EASE, fill: 'backwards' });
+    up(hero.querySelector('.b-hero__note'), 880, 8, 620);
+  }
+
+  /* ---------- C안 — 볼드 타이포 ---------- */
+  function revealType() {
+    var hero = document.querySelector('.c-hero');
+    if (!hero) return;
+    up(hero.querySelector('.demo-badge'), 30, 6, 500);
+    up(hero.querySelector('.c-hero__eyebrow'), 70, 8, 560);
+    lines('.c-hero .c-line__in', 120, 130, 860);
+    up(hero.querySelector('.c-hero__lead'), 330, 14, 720);
+    up(hero.querySelector('.c-hero__cta'), 430, 12, 700);
+    anim(hero.querySelector('.c-hero__fig'),
+      [{ opacity: 0, transform: 'translateY(14px) scaleY(.96)' },
+       { opacity: 1, transform: 'translateY(0) scaleY(1)' }],
+      { duration: 1200, delay: 180, easing: EASE, fill: 'backwards' });
+  }
+
+  /* ---------- 스크롤 진행률 → CSS 변수(--p) ---------- */
+  function watchScroll(stage, span, onP) {
+    var raf = 0;
+    function compute() {
+      raf = 0;
+      var r = stage.getBoundingClientRect();
+      var total = span(r);
+      var p = total > 1 ? -r.top / total : 0;
+      p = p < 0 ? 0 : p > 1 ? 1 : p;
+      if (onP) { onP(p); return; }
+      stage.style.setProperty('--p', p.toFixed(4));
+    }
+    function request() { if (!raf) raf = window.requestAnimationFrame(compute); }
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    compute();
+    return compute;
+  }
+
+  function run() {
+    if (mode === 'minimal') {
+      revealMinimal();
+      return;
+    }
+    if (mode === 'shrink') {
+      revealShrink();
+      var hero = document.querySelector('.b-hero');
+      var pin = hero && hero.querySelector('.b-hero__pin');
+      if (!hero || !pin) return;
+      var desk = window.matchMedia('(min-width: 901px)');
+      function reset() { hero.style.setProperty('--p', '0'); }
+      if (!desk.matches) { reset(); return; }
+      watchScroll(hero, function () { return hero.offsetHeight - pin.offsetHeight; });
+      if (desk.addEventListener) {
+        desk.addEventListener('change', function (e) { if (!e.matches) reset(); });
+      }
+      return;
+    }
+    if (mode === 'typography') {
+      revealType();
+      var chero = document.querySelector('.c-hero');
+      if (!chero) return;
+      watchScroll(chero, function (r) { return Math.min(r.height, window.innerHeight * 0.8); });
+    }
+  }
+
+  function boot() {
+    if (reduce.matches) return;   /* 움직임 줄이기 — CSS가 최종 상태입니다 */
+    var started = false;
+    function go() {
+      if (started) return;
+      started = true;
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(run);
+      });
+    }
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(go);   /* 웹폰트가 바뀌는 도중에 등장하지 않게 */
+      window.setTimeout(go, 450);
+    } else {
+      go();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+"""
+
 
 CONCEPTS: list[dict] = [
     {
@@ -495,6 +734,7 @@ CONCEPTS: list[dict] = [
         "tagline": "전면 사진 위에 문구를 얹고 여백으로 눌러내는 잡지 표지형",
         "summary": [
             "첫 화면: 화면을 꽉 채운 사진 + 바닥을 가로지르는 큰 영문 + 가운데 문구·CTA",
+            "첫 화면 연출: 미니멀 리빌 — 헤어라인 → 문구 줄 단위 상승 → 사진 정착",
             "화이트 바탕 · 슬레이트 포인트 #2C3E50 한 색, 얇은 제목",
             "진료 안내는 옆으로 넘기는 가로 카드, 구획선·버튼은 각지게",
             "모션은 짧게 — 사진이 축소되며 물러나는 스크롤 연출",
@@ -519,7 +759,11 @@ CONCEPTS: list[dict] = [
                    "pinSpan": 1.0, "scrub": 0.9, "photoRise": 0, "bandBg": 4, "bandText": 5, "figure": 4},
         "hero_enabled": False,
         "hero_from_consult": True,
+        "hero_stage": "minimal",
+        "hero_stage_name": "미니멀 리빌",
+        "hero_stage_note": "헤어라인 한 줄 → 상담 문구가 줄 단위로 올라옴 → 사진이 1.055에서 1로 정착 (등장만, 스크롤 없음)",
         "css": CONCEPT_CSS_A,
+        "hero_css": HERO_STAGE_CSS_A,
     },
     {
         "key": "b",
@@ -528,6 +772,7 @@ CONCEPTS: list[dict] = [
         "tagline": "좌우로 나눈 상담 카드 — 신뢰를 먼저 세우는 구조",
         "summary": [
             "첫 화면: 좌측 배지·핵심 문구·진료 3키워드·진료시간·CTA / 우측 모서리 정돈 사진 프레임",
+            "첫 화면 연출: 슈링킹 히어로 — 스크롤하면 사진 프레임이 카드로 줄며 본문으로 이어짐",
             "딥 네이비 포인트 #1B3A5C · 굵은 제목 · 각진 버튼",
             "진료 안내는 2×2 카드 그리드, 사진 밴드 대신 수치·진료시간 스트립",
             "하위 페이지도 좌 문구·우 사진의 나뉜 머리",
@@ -550,7 +795,11 @@ CONCEPTS: list[dict] = [
         "hero_word": {"vw": 7.2, "max": 150},
         "motion": {"staggerMs": 80, "revealDistance": 30, "revealDuration": 880, "lerp": 0.085,
                    "pinSpan": 1.0, "scrub": 0.6, "photoRise": 5, "bandBg": 10, "bandText": 12, "figure": 8},
+        "hero_stage": "shrink",
+        "hero_stage_name": "슈링킹 히어로",
+        "hero_stage_note": "PC에서 첫 화면을 160vh 붙잡고, 스크롤에 따라 사진 프레임이 카드로 줄어듦 (모바일은 등장만)",
         "css": CONCEPT_CSS_B,
+        "hero_css": HERO_STAGE_CSS_B,
     },
     {
         "key": "c",
@@ -559,6 +808,7 @@ CONCEPTS: list[dict] = [
         "tagline": "크림 바탕 위 아치 사진과 이야기 카드가 이어지는 동네 치과",
         "summary": [
             "첫 화면: 가운데 정렬 헤드라인·CTA → 아치형 사진 프레임",
+            "첫 화면 연출: 볼드 타이포 — 큰 헤드라인이 줄마다 다른 속도로 스크롤에 밀림",
             "아이보리 바탕 #FAF7F2 · 테라코타 포인트 #8A5638 · 세리프 제목",
             "진료 안내는 엇갈린 매거진 카드, 진단 기록은 둥근 카드로 쌓기",
             "하위 페이지도 가운데 머리 + 아치 사진",
@@ -583,7 +833,11 @@ CONCEPTS: list[dict] = [
                     "family=Noto+Serif+KR:wght@400;500;600;700&display=swap"),
         "motion": {"staggerMs": 110, "revealDistance": 22, "revealDuration": 1200, "lerp": 0.072,
                    "pinSpan": 1.1, "scrub": 0.92, "photoRise": 4, "bandBg": 12, "bandText": 14, "figure": 11},
+        "hero_stage": "typography",
+        "hero_stage_name": "볼드 타이포",
+        "hero_stage_note": "PC에서 헤드라인이 화면 폭까지 커지고, 스크롤하면 줄마다 다른 속도로 밀림 (모바일은 등장만)",
         "css": CONCEPT_CSS_C,
+        "hero_css": HERO_STAGE_CSS_C,
     },
 ]
 
@@ -605,7 +859,7 @@ def concept_css(concept: dict) -> str:
         ("@BANDOVERLAY@", "bandoverlay"),
     ):
         body = body.replace(token, concept[key] if key in concept else t[key])
-    return body + concept["css"]
+    return body + concept["css"] + concept.get("hero_css", "")
 
 # ────────────────────────── 공개 데모 표시 (--demo) ──────────────────────────
 # 데모 생성물은 '실제 병원 사이트'로 오해되지 않아야 한다(ChatGPT 검토 3-1).
@@ -875,6 +1129,45 @@ def split_two_lines(text: str, limit: int = 22) -> str:
     best = min(cuts, key=lambda i: abs(i - len(text) * 0.62))
     left, right = text[:best].rstrip(" ,·"), text[best:].lstrip(" ,·")
     return f"{left}<br>{right}"
+
+
+def split_lines(text: str, max_lines: int = 3, hard_max: int = 20) -> list[str]:
+    """긴 문장을 여러 줄로 나눈다 (C안 볼드 타이포처럼 큰 글자용).
+    단어 경계를 지키면서 '가장 긴 줄'이 가장 짧아지는 나눔을 고르고,
+    같은 조건이면 줄 수가 적은 쪽을 쓴다. 한 줄이 hard_max 를 넘으면 그 나눔은 버린다."""
+    from itertools import combinations
+
+    text = clean(text)
+    words = text.split(" ")
+    n = len(words)
+    if n <= 1 or len(text) <= hard_max:
+        return [text or ""]
+    best: tuple | None = None
+    for k in range(2, min(max_lines, n) + 1):
+        for cuts in combinations(range(1, n), k - 1):
+            chunks, prev = [], 0
+            for c in cuts + (n,):
+                chunks.append(" ".join(words[prev:c]))
+                prev = c
+            longest = max(len(c) for c in chunks)
+            if longest > hard_max:
+                continue
+            score = (longest, k)
+            if best is None or score < best[0]:
+                best = (score, chunks)
+    if best:
+        return best[1]
+    # 어떤 나눔도 hard_max 를 넘기면 균등 나눔으로 물러난다
+    return [" ".join(words[i:i + -(-n // max_lines)]) for i in range(0, n, -(-n // max_lines))]
+
+
+def _mask_lines(text: str, cls: str) -> str:
+    """'<br>' 로 나뉜 줄을 마스크(overflow:hidden) 안 span 으로 감싼다.
+    첫 화면 연출이 줄 단위로 올라오려면 줄마다 독립된 블록이어야 한다."""
+    parts = [p.strip() for p in re.split(r"<br\s*/?>", text or "") if p.strip()]
+    if not parts:
+        parts = [""]
+    return "".join(f'<span class="{cls}"><span class="{cls}__in">{p}</span></span>' for p in parts)
 
 
 def set_meta(doc: "Doc", title: str, desc: str) -> None:
@@ -1410,6 +1703,25 @@ def write_concept_css(out: Path, m: dict) -> str:
     return str(css.relative_to(out)) + f" ({added}페이지에 링크)"
 
 
+def write_hero_stage(out: Path, m: dict) -> str:
+    """첫 화면 연출 스크립트 — 세 안이 같은 파일을 쓰고 <body data-hero-stage> 로 갈립니다."""
+    concept = m.get("concept")
+    if not concept:
+        return ""
+    js = out / "assets" / "js" / "hero-stage.js"
+    js.write_text(HERO_STAGE_JS, encoding="utf-8")
+    page = out / "index.html"
+    text = page.read_text(encoding="utf-8")
+    tag = '<script src="assets/js/hero-stage.js?v=1"></script>'
+    if tag not in text:
+        if "</body>" not in text:
+            warn("index.html: </body> 를 찾지 못해 hero-stage.js 를 넣지 못했습니다")
+            return str(js.relative_to(out))
+        text = text.replace("</body>", tag + "\n</body>", 1)
+        page.write_text(text, encoding="utf-8")
+    return str(js.relative_to(out))
+
+
 def _demo_disable_form(html: str) -> str:
     """시연용 예약 폼 — 입력·전송 컨트롤을 실제로 비활성화한다(개인정보를 받지 않는다)."""
     start = html.find('<form class="form" id="booking-form"')
@@ -1484,7 +1796,9 @@ def apply_demo(text: str, m: dict, page: str, concept_key: str = "") -> str:
     # ④ 페이지별 안내
     if page == "index.html":
         # 첫 화면 데모 배지 — A는 티유치과 히어로, B·C는 각자 다른 히어로에 붙인다
-        for anchor in ('<div class="tu-hero__type">', '<div class="b-hero__copy">', '<div class="c-hero__in">'):
+        # A안은 헤어라인(.a-rule)이 문구 블록의 첫 줄이 되도록 그 아래에 붙인다
+        for anchor in ('<span class="a-rule" aria-hidden="true"></span>',
+                       '<div class="tu-hero__type">', '<div class="b-hero__copy">', '<div class="c-hero__in">'):
             if anchor in text:
                 text = text.replace(anchor,
                                     f'{anchor}\n          <p class="demo-badge">{DEMO_BADGE}</p>', 1)
@@ -1965,24 +2279,28 @@ def _b_hero(m: dict) -> str:
             or first_sentence(m["diff"] or m["change"] or m["service"]))
     src, alt, w, h = PHEAD_PHOTOS["index.html"]
     return f'''  <section class="b-hero">
-    <div class="b-hero__in">
-      <div class="b-hero__copy">
-        <p class="b-badge">{esc(m["area_meta"])}</p>
-        <h1 class="b-hero__h1">{split_two_lines(head, 22)}</h1>
-        <p class="b-hero__lead">{esc(lead)}</p>
-        <ul class="b-keys">
+    <div class="b-hero__pin">
+      <div class="b-hero__in">
+        <div class="b-hero__copy">
+          <p class="b-badge">{esc(m["area_meta"])}</p>
+          <h1 class="b-hero__h1">{_mask_lines(split_two_lines(head, 22), "b-line")}</h1>
+          <p class="b-hero__lead">{esc(lead)}</p>
+          <ul class="b-keys">
 {keys}
-        </ul>
-        <p class="b-hero__hours"><b>진료 시간</b> <span>{esc(_hours_line(m))}</span></p>
-        <div class="b-hero__cta">
-          <a class="pill" href="contact.html#booking">{esc(m["cta_short"])} <span aria-hidden="true">→</span></a>
-          <a class="b-hero__ghost" href="treatments.html">진료 안내 보기</a>
+          </ul>
+          <p class="b-hero__hours"><b>진료 시간</b> <span>{esc(_hours_line(m))}</span></p>
+          <div class="b-hero__cta">
+            <a class="pill" href="contact.html#booking">{esc(m["cta_short"])} <span aria-hidden="true">→</span></a>
+            <a class="b-hero__ghost" href="treatments.html">진료 안내 보기</a>
+          </div>
+        </div>
+        <div class="b-hero__figwrap">
+          <figure class="b-hero__fig">
+            <img src="{src}" alt="{alt}" width="{w}" height="{h}" fetchpriority="high" decoding="async">
+          </figure>
+          <p class="b-hero__note">상담 자리에서 치료 계획과 비용을 함께 확인합니다.</p>
         </div>
       </div>
-      <figure class="b-hero__fig">
-        <img src="{src}" alt="{alt}" width="{w}" height="{h}" fetchpriority="high" decoding="async">
-        <figcaption class="b-hero__cap">상담 자리에서 치료 계획과 비용을 함께 확인합니다.</figcaption>
-      </figure>
     </div>
   </section>'''
 
@@ -2022,7 +2340,7 @@ def _c_hero(m: dict) -> str:
     return f'''  <section class="c-hero">
     <div class="c-hero__in">
       <p class="c-hero__eyebrow">{esc(m["area_meta"])}</p>
-      <h1 class="c-hero__h1">{split_two_lines(head, 18)}</h1>
+      <h1 class="c-hero__h1">{_mask_lines("<br>".join(split_lines(head, 3)), "c-line")}</h1>
       <p class="c-hero__lead">{esc(lead)}</p>
       <div class="c-hero__cta">
         <a class="pill" href="contact.html#booking">{esc(m["cta_short"])} <span aria-hidden="true">→</span></a>
@@ -2092,6 +2410,26 @@ def _c_phead(parts: tuple[str, str, str, str], m: dict, page: str) -> str:
 '''
 
 
+def _layout_a(doc: Doc, m: dict, page: str) -> None:
+    """A안 — 뼈대는 템플릿 그대로 두고 첫 화면만 '미니멀 리빌'로 손질한다.
+    헤어라인 한 줄을 문구 위에 두고, 상담 문구를 줄 단위 마스크로 나눈다.
+    (등장은 assets/js/hero-stage.js 가 맡고, 여기서는 마크업만 준비한다.)"""
+    text = doc.text
+    if page == "index.html":
+        text = text.replace(
+            '<h1 class="tu-hero__line">',
+            '<span class="a-rule" aria-hidden="true"></span>\n          <h1 class="tu-hero__line">',
+            1,
+        )
+        text = re.sub(
+            r'<h1 class="tu-hero__line">(.*?)</h1>',
+            lambda mo: f'<h1 class="tu-hero__line">{_mask_lines(mo.group(1), "a-line")}</h1>',
+            text, count=1, flags=re.S,
+        )
+    text = text.replace("<body>", '<body data-hero-stage="minimal">', 1)
+    doc.text = text
+
+
 def _layout_b(doc: Doc, m: dict, page: str) -> None:
     text = doc.text
     if page == "index.html":
@@ -2128,7 +2466,7 @@ def _layout_b(doc: Doc, m: dict, page: str) -> None:
             text = text.replace(parts[0], _b_phead(parts, m, page), 1)
         else:
             warn(f"B안 {page}: .phead 블록을 찾지 못해 새 머리로 바꾸지 못했습니다")
-    text = text.replace("<body>", '<body class="concept-b">', 1)
+    text = text.replace("<body>", '<body class="concept-b" data-hero-stage="shrink">', 1)
     doc.text = text
 
 
@@ -2160,15 +2498,17 @@ def _layout_c(doc: Doc, m: dict, page: str) -> None:
             text = text.replace(parts[0], _c_phead(parts, m, page), 1)
         else:
             warn(f"C안 {page}: .phead 블록을 찾지 못해 새 머리로 바꾸지 못했습니다")
-    text = text.replace("<body>", '<body class="concept-c">', 1)
+    text = text.replace("<body>", '<body class="concept-c" data-hero-stage="typography">', 1)
     doc.text = text
 
 
 def restructure(doc: Doc, m: dict) -> None:
-    """A안은 건드리지 않고, B·C만 페이지별 다른 뼈대로 다시 썼다."""
+    """A안은 뼈대를 그대로 두고 첫 화면 연출용 마크업만 준비하며, B·C는 페이지별 다른 뼈대로 다시 썼다."""
     key = (m.get("concept") or {}).get("key")
     page = doc.path.name
-    if key == "b":
+    if key == "a":
+        _layout_a(doc, m, page)
+    elif key == "b":
         _layout_b(doc, m, page)
     elif key == "c":
         _layout_c(doc, m, page)
@@ -2211,12 +2551,16 @@ def generate_site(template: Path, out: Path, m: dict) -> dict:
     concept_css_path = write_concept_css(out, m)
     if concept_css_path:
         print(f"{tag}concept.css: {concept_css_path}")
+    stage = write_hero_stage(out, m)
+    if stage:
+        print(f"{tag}hero-stage: {stage} ({concept.get('hero_stage')})")
     if m.get("demo"):
         print(f"{tag}데모 표시: {write_demo(out, m)}")
     print(f"{tag}모션: {motion}")
 
     return {
         "concept": {"key": concept.get("key"), "label": concept.get("label")} if concept else None,
+        "hero_stage": concept.get("hero_stage"),
         "demo": bool(m.get("demo")),
         "out": str(out),
         "submission_id": dig(m["raw"], "meta", "submission_id"),
@@ -2345,6 +2689,7 @@ def build_hub(out: Path, m: dict, concepts: list[dict], brief: dict) -> Path:
          '전면 사진 한 장 + 가운데 문구·CTA (풀블리드)',
          '좌 문구 칼럼 / 우 사진 프레임 (스플릿)',
          '가운데 헤드라인 → 아치 사진 (매거진)'),
+        ("첫 화면 연출", *[f'<b>{c["hero_stage_name"]}</b> — {c["hero_stage_note"]}' for c in concepts]),
         ("진료 섹션",
          '옆으로 넘기는 가로 카드 레일',
          '2×2 카드 그리드 + 수치·진료시간 스트립',
@@ -2542,6 +2887,25 @@ A는 정적(짧게, 적게), B는 대비가 큰 이동, C는 길고 부드럽게
 
 A안만 `hero.enabled: false` 입니다 — 데스크톱에서도 히어로를 붙잡지 않고 사진을 밀지 않으며(`pinSpan 1.0` · `photoRise 0`), 움직임 줄이기 설정에서는 카피와 예약 CTA가 처음부터 제자리에 보입니다. B·C는 기존처럼 핀·스크럽을 씁니다.
 
+### 2-4. 첫 화면 연출 (`assets/js/hero-stage.js` + `concept.css`)
+
+`work/hero-5-variants` 에서 검증한 'AI 티 안 나는 첫 화면 5종' 가운데, 세 안의 뼈대에 맞는 하나씩만 옮겼습니다.
+`<body data-hero-stage="...">` 하나로 갈리고, 스크립트는 세 안이 같은 파일을 씁니다.
+
+| 안 | 연출 | 화면에서 일어나는 일 | 모바일 |
+| --- | --- | --- | --- |
+| **A** | 미니멀 리빌 (`minimal`) | 헤어라인 한 줄이 그어지고 → 상담 문구가 줄 단위 마스크에서 올라오고 → 사진이 1.055에서 1로 정착 | 같음 (등장만) |
+| **B** | 슈링킹 히어로 (`shrink`) | PC에서 첫 화면을 160vh 붙잡고, 스크롤에 따라 우측 사진 프레임이 카드로 줄어들며 본문으로 넘김 | 붙잡지 않고 등장만 |
+| **C** | 볼드 타이포 (`typography`) | 헤드라인이 PC에서 화면 폭까지 커지고(3줄), 스크롤하면 줄마다 10·22·34px씩 다른 속도로 밀림 | 등장만 (글자 크기는 모바일 기준 유지) |
+
+지키는 선:
+
+- 로더 없음 — 등장은 **1.7초 안에** 끝납니다(가장 늦은 항목 530ms 시작 + 900ms)
+- `prefers-reduced-motion: reduce` 이면 스크립트가 아무것도 하지 않고 CSS가 최종 상태를 보여 줍니다(B는 붙잡지 않고 일반 섹션)
+- 스크롤 가로채기 없음 — `scroll` 이벤트에서 위치만 읽어 `--p`(0~1)를 CSS 변수로 넘깁니다
+- 등장은 Web Animations API 로 덧입히는 방식이라, JS가 없거나 실패해도 콘텐츠는 처음부터 보입니다
+- 그라데이션·네온·카드 추가 없음 — A는 선 하나, B는 사진 축소, C는 글자 크기와 줄 시차뿐
+
 ---
 
 ## 3. 온보딩 필드 → 화면 반영 (매핑표)
@@ -2578,6 +2942,7 @@ A안만 `hero.enabled: false` 입니다 — 데스크톱에서도 히어로를 �
 onboarding-3way-demo/
   index.html                 비교 허브 (세 안 카드 + 차이 비교표)
   a/  b/  c/                 시안 — 각각 5페이지(index·about·treatments·doctors·contact) + assets
+  a|b|c/assets/js/hero-stage.js  첫 화면 연출(A 미니멀 리빌 · B 슈링킹 · C 볼드 타이포)
   shots/hero-a|b|c.png       허브 카드 썸네일 (PC 1440×900 첫 화면)
   generator/                 생성기 + 입력 + 이 문서
     generate_from_onboarding.py
@@ -2645,6 +3010,9 @@ python3 generate_from_onboarding.py \\
 | B·C 레이아웃 뼈대 | `restructure()` · `_layout_b()` · `_layout_c()` · `_b_hero()` · `_c_hero()` |
 | 색 치환 | `palette_from()` · `patch_colors()` |
 | 모션 수치 | `patch_motion()` |
+| 첫 화면 연출(어느 안이 어떤 연출) | `CONCEPTS[].hero_stage` · `HERO_STAGE_CSS_A/B/C` · `HERO_STAGE_JS` |
+| A안 헤어라인·줄 마스크 | `_layout_a()` · `_mask_lines()` |
+| C안 헤드라인 줄 나누기 | `split_lines()` · `_c_hero()` |
 | 문구 생성 | `build_model()` · `page_index/about/treatments/doctors/contact()` |
 | FAQ 생성 규칙 | `build_model()` 안 `faq` 블록 |
 | 허브 페이지 | `build_hub()` |
@@ -2783,7 +3151,8 @@ def main() -> int:
         "out": str(out),
         "concepts": [
             {"key": c["key"], "label": c["label"], "tokens": c["tokens"], "motion": c["motion"],
-             "hero_enabled": c.get("hero_enabled", True)}
+             "hero_enabled": c.get("hero_enabled", True),
+             "hero_stage": c.get("hero_stage"), "hero_stage_name": c.get("hero_stage_name")}
             for c in CONCEPTS
         ],
         "sites": reports,

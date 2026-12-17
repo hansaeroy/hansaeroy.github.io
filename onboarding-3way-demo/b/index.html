@@ -26,7 +26,7 @@
 <script src="assets/motion.js?v=11" defer></script>
 <script src="assets/popup.js?v=11" defer></script>
 </head>
-<body class="concept-b">
+<body class="concept-b" data-hero-stage="shrink">
 
 <a class="skip" href="#main">본문으로 바로가기</a>
 
@@ -73,27 +73,31 @@
        스크롤: 사진이 축소되며 위로 물러나고, 작은 중앙 컷(진료 철학)이 이어집니다.
        (핀·스크럽은 PC + 모션 켜짐에서만. 모바일·모션 끔에서는 일반 섹션으로 이어집니다) -->
   <section class="b-hero">
-    <div class="b-hero__in">
-      <div class="b-hero__copy">
+    <div class="b-hero__pin">
+      <div class="b-hero__in">
+        <div class="b-hero__copy">
           <p class="demo-badge">템플릿 데모 · 실제 예약 접수 없음</p>
-        <p class="b-badge">하남 미사강변대로 · 치과의원</p>
-        <h1 class="b-hero__h1">촬영 사진을 함께 보며 치료 계획과<br>비용을 설명합니다</h1>
-        <p class="b-hero__lead">치료 계획과 비용을 먼저 알고, 지금 꼭 해야 하는 치료와 지켜볼 치료를 나눠서 결정하실 수 있게 합니다.</p>
-        <ul class="b-keys">
+          <p class="b-badge">하남 미사강변대로 · 치과의원</p>
+          <h1 class="b-hero__h1"><span class="b-line"><span class="b-line__in">촬영 사진을 함께 보며 치료 계획과</span></span><span class="b-line"><span class="b-line__in">비용을 설명합니다</span></span></h1>
+          <p class="b-hero__lead">치료 계획과 비용을 먼저 알고, 지금 꼭 해야 하는 치료와 지켜볼 치료를 나눠서 결정하실 수 있게 합니다.</p>
+          <ul class="b-keys">
           <li><b>01</b><span>임플란트</span></li>
           <li><b>02</b><span>치아교정</span></li>
           <li><b>03</b><span>심미보철</span></li>
-        </ul>
-        <p class="b-hero__hours"><b>진료 시간</b> <span>평일 09:30–19:00 · 토 09:30–13:00</span></p>
-        <div class="b-hero__cta">
-          <a class="pill" href="contact.html#booking">예약 화면 미리보기 <span aria-hidden="true">→</span></a>
-          <a class="b-hero__ghost" href="treatments.html">진료 안내 보기</a>
+          </ul>
+          <p class="b-hero__hours"><b>진료 시간</b> <span>평일 09:30–19:00 · 토 09:30–13:00</span></p>
+          <div class="b-hero__cta">
+            <a class="pill" href="contact.html#booking">예약 화면 미리보기 <span aria-hidden="true">→</span></a>
+            <a class="b-hero__ghost" href="treatments.html">진료 안내 보기</a>
+          </div>
+        </div>
+        <div class="b-hero__figwrap">
+          <figure class="b-hero__fig">
+            <img src="assets/img/consult.jpg" alt="상담실에서 촬영 사진을 함께 보는 모습" width="1400" height="1050" fetchpriority="high" decoding="async">
+          </figure>
+          <p class="b-hero__note">상담 자리에서 치료 계획과 비용을 함께 확인합니다.</p>
         </div>
       </div>
-      <figure class="b-hero__fig">
-        <img src="assets/img/consult.jpg" alt="상담실에서 촬영 사진을 함께 보는 모습" width="1400" height="1050" fetchpriority="high" decoding="async">
-        <figcaption class="b-hero__cap">상담 자리에서 치료 계획과 비용을 함께 확인합니다.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -353,5 +357,6 @@
 
 <script src="assets/js/clinic-config.js?v=11"></script>
 <script src="assets/js/main.js?v=11"></script>
+<script src="assets/js/hero-stage.js?v=1"></script>
 </body>
 </html>

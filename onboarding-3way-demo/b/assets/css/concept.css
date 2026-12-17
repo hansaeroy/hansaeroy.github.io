@@ -103,9 +103,6 @@ h2{font-size:clamp(27px,3.2vw,46px)}
   overflow:hidden;background:var(--paper-3);box-shadow:0 28px 64px -38px rgba(18,40,63,.55)}
 .b-hero__fig img{display:block;width:100%;height:clamp(300px,42vw,530px);object-fit:cover;
   object-position:52% 38%}
-.b-hero__cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:16px 18px;
-  background:linear-gradient(to top,rgba(14,32,54,.86),rgba(14,32,54,0));
-  color:rgba(255,255,255,.92);font-size:11.5px;line-height:1.6;letter-spacing:.02em}
 
 /* 2) 수치·시간 신뢰 스트립 (사진 밴드 대신) ------------------- */
 .b-band{height:auto;min-height:0;display:block;padding:clamp(38px,4.8vw,66px) 0}
@@ -233,4 +230,29 @@ h2{font-size:clamp(27px,3.2vw,46px)}
   .b-phead__in{grid-template-columns:1fr;gap:18px}
   .b-phead__fig img{height:clamp(170px,30svh,240px)}
   .concept-b .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* 4. 첫 화면 연출 — 슈링킹 히어로 -----------------------------------------
+   PC(901px~)에서 첫 화면을 160vh 동안 붙잡고, 스크롤에 따라 사진 프레임이
+   작은 카드로 줄어들며 아래 캡션에 자리를 넘깁니다. 스크롤을 가로채지 않고 위치만 읽습니다.
+   모바일·움직임 줄이기에서는 붙잡지 않고 일반 섹션으로 흐릅니다. */
+.b-line{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
+.b-line__in{display:block;will-change:transform}
+.b-hero__pin{position:relative}
+.b-hero__figwrap{display:flex;flex-direction:column;gap:clamp(9px,1vw,14px);min-width:0}
+.b-hero__note{margin:0;font-size:12px;line-height:1.6;letter-spacing:.01em;color:var(--muted)}
+@media (min-width:901px){
+  .b-hero{padding:0;height:160vh}
+  .b-hero__pin{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));
+    display:flex;align-items:flex-start;padding:clamp(18px,2.4vw,40px) 0}
+  .b-hero__in{width:100%}
+  .b-hero__figwrap{align-self:end;width:100%}
+  .b-hero__fig{width:calc(100% - var(--p,0) * 24%);margin-left:auto}
+  .b-hero__fig img{height:calc(clamp(300px,42vw,530px) - var(--p,0) * 25vh)}
+}
+@media (prefers-reduced-motion: reduce){
+  .b-hero{padding:clamp(24px,3.2vw,54px) 0 clamp(32px,4.2vw,64px)!important;height:auto!important}
+  .b-hero__pin{position:static;height:auto;display:block;padding:0}
+  .b-hero__fig{width:auto!important;margin-left:0!important}
+  .b-hero__fig img{height:clamp(300px,42vw,530px)!important}
 }

@@ -74,6 +74,25 @@ A는 정적(짧게, 적게), B는 대비가 큰 이동, C는 길고 부드럽게
 
 A안만 `hero.enabled: false` 입니다 — 데스크톱에서도 히어로를 붙잡지 않고 사진을 밀지 않으며(`pinSpan 1.0` · `photoRise 0`), 움직임 줄이기 설정에서는 카피와 예약 CTA가 처음부터 제자리에 보입니다. B·C는 기존처럼 핀·스크럽을 씁니다.
 
+### 2-4. 첫 화면 연출 (`assets/js/hero-stage.js` + `concept.css`)
+
+`work/hero-5-variants` 에서 검증한 'AI 티 안 나는 첫 화면 5종' 가운데, 세 안의 뼈대에 맞는 하나씩만 옮겼습니다.
+`<body data-hero-stage="...">` 하나로 갈리고, 스크립트는 세 안이 같은 파일을 씁니다.
+
+| 안 | 연출 | 화면에서 일어나는 일 | 모바일 |
+| --- | --- | --- | --- |
+| **A** | 미니멀 리빌 (`minimal`) | 헤어라인 한 줄이 그어지고 → 상담 문구가 줄 단위 마스크에서 올라오고 → 사진이 1.055에서 1로 정착 | 같음 (등장만) |
+| **B** | 슈링킹 히어로 (`shrink`) | PC에서 첫 화면을 160vh 붙잡고, 스크롤에 따라 우측 사진 프레임이 카드로 줄어들며 본문으로 넘김 | 붙잡지 않고 등장만 |
+| **C** | 볼드 타이포 (`typography`) | 헤드라인이 PC에서 화면 폭까지 커지고(3줄), 스크롤하면 줄마다 10·22·34px씩 다른 속도로 밀림 | 등장만 (글자 크기는 모바일 기준 유지) |
+
+지키는 선:
+
+- 로더 없음 — 등장은 **1.7초 안에** 끝납니다(가장 늦은 항목 530ms 시작 + 900ms)
+- `prefers-reduced-motion: reduce` 이면 스크립트가 아무것도 하지 않고 CSS가 최종 상태를 보여 줍니다(B는 붙잡지 않고 일반 섹션)
+- 스크롤 가로채기 없음 — `scroll` 이벤트에서 위치만 읽어 `--p`(0~1)를 CSS 변수로 넘깁니다
+- 등장은 Web Animations API 로 덧입히는 방식이라, JS가 없거나 실패해도 콘텐츠는 처음부터 보입니다
+- 그라데이션·네온·카드 추가 없음 — A는 선 하나, B는 사진 축소, C는 글자 크기와 줄 시차뿐
+
 ---
 
 ## 3. 온보딩 필드 → 화면 반영 (매핑표)
@@ -114,6 +133,7 @@ A안만 `hero.enabled: false` 입니다 — 데스크톱에서도 히어로를 �
 onboarding-3way-demo/
   index.html                 비교 허브 (세 안 카드 + 차이 비교표)
   a/  b/  c/                 시안 — 각각 5페이지(index·about·treatments·doctors·contact) + assets
+  a|b|c/assets/js/hero-stage.js  첫 화면 연출(A 미니멀 리빌 · B 슈링킹 · C 볼드 타이포)
   shots/hero-a|b|c.png       허브 카드 썸네일 (PC 1440×900 첫 화면)
   generator/                 생성기 + 입력 + 이 문서
     generate_from_onboarding.py
@@ -181,6 +201,9 @@ python3 generate_from_onboarding.py \
 | B·C 레이아웃 뼈대 | `restructure()` · `_layout_b()` · `_layout_c()` · `_b_hero()` · `_c_hero()` |
 | 색 치환 | `palette_from()` · `patch_colors()` |
 | 모션 수치 | `patch_motion()` |
+| 첫 화면 연출(어느 안이 어떤 연출) | `CONCEPTS[].hero_stage` · `HERO_STAGE_CSS_A/B/C` · `HERO_STAGE_JS` |
+| A안 헤어라인·줄 마스크 | `_layout_a()` · `_mask_lines()` |
+| C안 헤드라인 줄 나누기 | `split_lines()` · `_c_hero()` |
 | 문구 생성 | `build_model()` · `page_index/about/treatments/doctors/contact()` |
 | FAQ 생성 규칙 | `build_model()` 안 `faq` 블록 |
 | 허브 페이지 | `build_hub()` |
@@ -205,37 +228,7 @@ python3 generate_from_onboarding.py \
 | 템플릿 잔여 문구 | "정원치과" · "김도현" · "하남풍산역" 0건 |
 
 <!-- VERIFY:START -->
-**결과: 32/32 통과 · 실패 0건** (허브 + 3안 × 5페이지 × PC 1440 · 모바일 390)
-
-| 안 | 포인트 컬러 | 사진 밴드 | 제목 굵기 | 리빌 간격 |
-| --- | --- | --- | --- | --- |
-| A | `#2C3E50` | `rgb(248, 249, 250)` | 400 | 60ms |
-| B | `#1B3A5C` | `rgb(14, 32, 54)` | 700 | 80ms |
-| C | `#8A5638` | `rgb(42, 30, 23)` | 500 | 110ms |
-
-- HTTP 200 · 콘솔/페이지 에러 0 · 깨진 이미지 0 · 가로 스크롤 0px 를 32개 화면 모두에서 확인
-- 세 안의 포인트 컬러·사진 밴드 색·제목 굵기·모션 수치가 실제로 다르게 적용된 것을 확인
-- 온보딩 값(병원명·대표자·전화·진료시간·주소·CTA)이 화면에 있는지, 템플릿 원본 문구가 남지 않았는지 확인
-- 원본 리포트: `verify-3way-report.json` (작업 폴더)
-
-**첫 화면 H1·CTA 동시 노출 (A·B·C × PC 1440×900 · 모바일 390×844)**
-
-| 화면 | H1 하단 | CTA 하단 | 뷰포트 |
-| --- | --- | --- | --- |
-| A · pc | 718px | 852px | 900px |
-| B · pc | 315px | 657px | 900px |
-| C · pc | 354px | 506px | 900px |
-| A · mo | 596px | 702px | 844px |
-| B · mo | 212px | 508px | 844px |
-| C · mo | 272px | 403px | 844px |
-
-- 세 안 모두 스크롤 없이 H1과 첫 CTA가 첫 화면에 들어오는 것을 확인
-
-**공개 데모 표시(GPT 검토 3-1)**
-
-- 3안 × 5페이지 모두 `noindex`·`og:image`(1200×630) 있음
-- 예약 폼 입력 14개 중 활성 0개 (시연용·전송 없음)
-- 움직임 줄이기에서 사진 밴드 불투명도 0.4 (그레이스케일 유지)
+(아직 실행 전 — `run_verify.sh` 를 돌리면 이 자리에 결과가 적힙니다.)
 <!-- VERIFY:END -->
 
 ---

@@ -178,3 +178,20 @@ h3{font-weight:500;letter-spacing:-.02em}
   .c-story-list .story__kicker{margin-top:0}
   .c-phead__fig img{height:clamp(150px,26svh,220px)}
 }
+
+/* 4. 첫 화면 연출 — 볼드 타이포 -------------------------------------------
+   헤드라인을 줄 단위 마스크로 나눠 한 줄씩 올리고, 스크롤하면 줄마다 다른 속도로
+   살짝 밀립니다(1줄 10px · 2줄 22px · 3줄 34px). 큰 글자는 PC에서만 키웁니다. */
+.c-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.c-line__in{display:block;will-change:transform}
+.c-hero__fig{transform-origin:50% 100%}
+@media (min-width:901px){
+  .c-hero__h1{font-size:clamp(34px,4.9vw,74px);line-height:1.2;letter-spacing:-.035em;max-width:24em}
+  .c-line{transform:translate3d(0,calc(var(--p,0) * var(--drift,0) * -1px),0)}
+  .c-line:nth-of-type(1){--drift:10}
+  .c-line:nth-of-type(2){--drift:22}
+  .c-line:nth-of-type(3){--drift:34}
+}
+@media (prefers-reduced-motion: reduce){
+  .c-line{transform:none!important}
+}
