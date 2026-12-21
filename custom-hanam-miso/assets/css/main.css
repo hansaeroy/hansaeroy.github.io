@@ -791,7 +791,7 @@ figcaption {
     border-radius: 24px;
   }
   .hero__content { left: 18px; right: 18px; bottom: 24px; }
-  .hero__title { margin-top: 16px; font-size: clamp(40px, 10.2vw, 46px); line-height: 1.1; }
+  .hero__title { margin-top: 16px; font-size: clamp(42px, 10.6vw, 48px); line-height: 1.1; }
   .hero__lead { margin-top: 16px; font-size: 15.5px; line-height: 1.68; }
   .hero__actions { gap: 16px; margin-top: 20px; }
   .hero__actions .btn--lg { height: 52px; padding: 0 26px; font-size: 15.5px; }
@@ -877,6 +877,6 @@ figcaption {
   @media (max-width: 760px) {
     .hero__card { width: calc(100vw - 24px) !important; height: auto !important; min-height: 560px; aspect-ratio: 3 / 4; border-radius: 24px !important; }
     .hero__stage { padding-top: var(--header-h) !important; }
-    .hero__title { font-size: clamp(40px, 10.2vw, 46px) !important; }
+    .hero__title { font-size: clamp(42px, 10.6vw, 48px) !important; }
   }
 }
