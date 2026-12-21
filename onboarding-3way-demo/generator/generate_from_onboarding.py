@@ -912,6 +912,24 @@ CTA_MAP = {
     "방문": ("오시는 길", "오시는 길 보기"),
 }
 
+# primary_action → CTA 버튼이 가리키는 곳.
+#   booking: 예약·상담 신청서(contact.html#booking) · tel: 전화 걸기
+#   kakao: 카카오톡 채널(links.kakao, 아직 비어 있으면 준비 중 안내) · way: 오시는 길(contact.html#way)
+CTA_TARGET = {
+    "예약": "booking",
+    "상담 신청": "booking",
+    "견적 요청": "booking",
+    "전화 문의": "tel",
+    "카카오톡·채팅 문의": "kakao",
+    "방문": "way",
+}
+
+# 화살표가 붙은 CTA 버튼(pill · pill--sm · btn--wide) 한 개 — apply_cta() 와 apply_demo() 가 같이 쓴다.
+CTA_ANCHOR_RE = (
+    r'<a class="(?P<cls>pill|pill pill--sm|btn btn--wide)" href="[^"]*"[^>]*>'
+    r'(?P<label>[^<]+?)\s*(?P<span><span(?: class="btn__a")? aria-hidden="true">→</span>)</a>'
+)
+
 warnings: list[str] = []
 
 
@@ -1512,6 +1530,12 @@ def write_clinic_config(out: Path, m: dict) -> None:
     body = json.dumps(config, ensure_ascii=False, indent=2)
     text = text[:start] + "const CLINIC_CONFIG = " + body + ";" + text[end + 3:]
 
+    # 템플릿 원문 안내(내부 문서 참조)가 생성물에 남지 않게 고객용 문구로 바꾼다
+    text = text.replace("   정원치과 템플릿 — 병원 공통 설정 (assets/js/clinic-config.js)",
+                        f"   {m['name']} — 병원 공통 설정 (assets/js/clinic-config.js)")
+    text = text.replace("(빈 값이면 '주소를 연결하는 자리' 안내만 뜹니다)",
+                        "(빈 값이면 버튼을 누를 때 '준비 중' 안내가 뜹니다)")
+
     # 템플릿의 '묶음 순서' 방식(첫 묶음=평일, 둘째=야간, 셋째=토요일)을
     # '의미' 기준(평일/야간/토요일)으로 바꿔 단다. 야간진료가 없으면 night 가 비고,
     # 평일만 있는 경우 weekday 가 '평일 09:30–19:00' 처럼 묶인다.
@@ -1600,6 +1624,21 @@ def append_contrast_fix(out: Path, m: dict) -> None:
         ".sec--ink .step__k,.sec--ink .doc__role,.sec--ink .more:hover,\n"
         ".sec--ink .faq summary:hover,.sec--ink .rail__item:hover h3{color:var(--accent-2)}\n"
         ".sec--ink .tabs [role=\"tab\"][aria-selected=\"true\"]::after{background:var(--accent-2)}\n"
+    )
+    css.write_text(text, encoding="utf-8")
+
+
+def append_coming_css(out: Path) -> None:
+    """예약 채널이 아직 연결되지 않은 플로팅 버튼(.is-coming)을 데모 모드가 아니어도 흐리게 표시한다."""
+    css = out / "assets" / "css" / "tu.css"
+    text = css.read_text(encoding="utf-8")
+    if "생성기 보정 — 플로팅 버튼 준비 중" in text:
+        return
+    text += (
+        "\n/* ── 생성기 보정 — 플로팅 버튼 준비 중 ── */\n"
+        ".float__b.is-coming{opacity:.42}\n"
+        ".float__b.is-coming:hover{opacity:.42;background:var(--accent);color:#fff;transform:none}\n"
+        ".float__b.is-coming:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}\n"
     )
     css.write_text(text, encoding="utf-8")
 
@@ -1744,6 +1783,82 @@ def _demo_disable_form(html: str) -> str:
     return html[:start] + block + html[end:]
 
 
+def cta_href_attrs(m: dict) -> str:
+    """primary_action 에 맞는 CTA 링크 속성."""
+    kind = CTA_TARGET.get(m.get("action") or "", "booking")
+    if kind == "tel":
+        return f'href="{m["tel"]}" data-clinic-href="tel"'
+    if kind == "kakao":
+        msg = f'카카오톡 상담은 준비 중입니다. 전화 {m["phone"]}로 문의하시면 안내드립니다.'
+        return (f'href="#" data-clinic-href="links.kakao" data-link-slot="" '
+                f'data-link-msg="{msg}"')
+    if kind == "way":
+        return 'href="contact.html#way"'
+    return 'href="contact.html#booking"'
+
+
+def apply_cta(doc: Doc, m: dict) -> None:
+    """primary_action 에 맞춰 모든 CTA 버튼의 라벨과 동작(링크)을 통일한다.
+
+    템플릿 원문 '예약하기'(헤더 .hd__btn · 모바일 메뉴 .btn)와 '예약 신청서 작성'(카드 CTA)이
+    CTA 설정과 상관없이 남지 않도록, 페이지 생성이 끝난 뒤 한 번에 다시 쓴다.
+      · 헤더·모바일 메뉴·히어로 pill → cta_short
+      · 오시는 길 카드 pill--sm · 하단 카드 btn--wide → cta_long
+    """
+    attrs = cta_href_attrs(m)
+    short_raw, long_raw = m["cta_short"], m["cta_long"]
+    short, long_ = esc(short_raw), esc(long_raw)
+
+    for old, cls, label in (
+        ('<a class="hd__btn" href="contact.html">예약하기</a>', "hd__btn", short),
+        ('<a class="btn" href="contact.html">예약하기</a>', "btn", short),
+    ):
+        if old in doc.text:
+            doc.count += doc.text.count(old)
+            doc.text = doc.text.replace(old, f'<a class="{cls}" {attrs}>{label}</a>')
+
+    labels = {short_raw, long_raw, short, long_, "예약하기", "예약 신청서 작성"}
+    changed = 0
+
+    def repl(mo):
+        nonlocal changed
+        cls = mo.group("cls")
+        label = mo.group("label").strip()
+        if label not in labels:
+            return mo.group(0)
+        changed += 1
+        out_label = short if cls == "pill" else long_
+        return f'<a class="{cls}" {attrs}>{out_label} {mo.group("span")}</a>'
+
+    doc.text = re.sub(CTA_ANCHOR_RE, repl, doc.text)
+    doc.count += changed
+
+
+def apply_link_buttons(doc: Doc, m: dict) -> None:
+    """플로팅 네이버 예약·카카오톡 버튼 — 주소가 아직 없을 때 내부 안내문('가이드 4-8') 대신
+    고객이 읽을 수 있는 '준비 중' 안내로 바꾸고, 준비 중 상태(is-coming)로 표시한다."""
+    phone = m["phone"]
+    demo = bool(m.get("demo"))
+    naver_msg = ("네이버 예약은 준비 중입니다. 병원 예약 채널이 연결되면 바로 이동합니다." if demo
+                 else f"네이버 예약은 준비 중입니다. 전화 {phone}로 문의하시면 안내드립니다.")
+    kakao_msg = ("카카오톡 상담은 준비 중입니다. 병원 채널이 연결되면 바로 이동합니다." if demo
+                 else f"카카오톡 상담은 준비 중입니다. 전화 {phone}로 문의하시면 안내드립니다.")
+    doc.sub(
+        '<a class="float__b" href="#" data-clinic-href="links.naver" data-link-slot="" '
+        'data-link-msg="네이버 예약 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요." aria-label="네이버 예약">',
+        '<a class="float__b is-coming" href="#" aria-disabled="true" title="준비 중 — 예약 채널 연결 전" '
+        f'data-clinic-href="links.naver" data-link-slot="" data-link-msg="{naver_msg}" '
+        'aria-label="네이버 예약 (준비 중)">',
+    )
+    doc.sub(
+        '<a class="float__b float__b--kakao" href="#" data-clinic-href="links.kakao" data-link-slot="" '
+        'data-link-msg="카카오톡 채널 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요." aria-label="카카오톡 상담">',
+        '<a class="float__b float__b--kakao is-coming" href="#" aria-disabled="true" title="준비 중 — 예약 채널 연결 전" '
+        f'data-clinic-href="links.kakao" data-link-slot="" data-link-msg="{kakao_msg}" '
+        'aria-label="카카오톡 상담 (준비 중)">',
+    )
+
+
 def apply_demo(text: str, m: dict, page: str, concept_key: str = "") -> str:
     """페이지 하나에 공개 데모 표시를 넣는다(문자열만 다룸 — 생성기 재실행으로 유지)."""
     # ① 검색 색인 제외 + 공유 이미지 + 데모 스타일
@@ -1768,30 +1883,28 @@ def apply_demo(text: str, m: dict, page: str, concept_key: str = "") -> str:
                       lambda mo: mo.group(1) + '\n<link rel="stylesheet" href="assets/css/demo.css?v=1">',
                       text, count=1)
 
-    # ② 예약 CTA 문구 — 실제 예약이 연결되기 전에는 '예약 화면 미리보기'
-    text = text.replace('<a class="hd__btn" href="contact.html">예약하기</a>',
-                        f'<a class="hd__btn" href="contact.html#booking">{DEMO_CTA}</a>')
-    for cta in {m["cta_short"], m["cta_long"], "예약 신청서 작성", "예약하기"}:
-        text = text.replace(f'>{cta} <span aria-hidden="true">→</span></a>',
-                            f'>{DEMO_CTA} <span aria-hidden="true">→</span></a>')
-        text = text.replace(f'>{cta} <span class="btn__a" aria-hidden="true">→</span></a>',
-                            f'>{DEMO_CTA} <span class="btn__a" aria-hidden="true">→</span></a>')
+    # ② 예약 CTA 문구 — 실제 예약이 연결되기 전에는 어느 안이든 '예약 화면 미리보기'(contact.html#booking)로 통일
+    #    (헤더 .hd__btn · 모바일 메뉴 .btn · 히어로 pill · 카드 btn--wide 전부 — apply_cta() 가 붙인
+    #     primary_action 별 링크·데이터 속성까지 데모용으로 다시 쓴다)
+    text = re.sub(r'<a class="hd__btn"[^>]*>[^<]*</a>',
+                  lambda _m: f'<a class="hd__btn" href="contact.html#booking">{DEMO_CTA}</a>', text)
+    short = esc(m["cta_short"])
+    text = re.sub(r'<a class="btn" href="[^"]*"[^>]*>' + re.escape(short) + r'</a>',
+                  lambda _m: f'<a class="btn" href="contact.html#booking">{DEMO_CTA}</a>', text)
+    cta_labels = {short, esc(m["cta_long"]), "예약하기", "예약 신청서 작성", DEMO_CTA}
+
+    def demo_cta(mo):
+        if mo.group("label").strip() not in cta_labels:
+            return mo.group(0)
+        return (f'<a class="{mo.group("cls")}" href="contact.html#booking">'
+                f'{DEMO_CTA} {mo.group("span")}</a>')
+
+    text = re.sub(CTA_ANCHOR_RE, demo_cta, text)
     # 제목 안의 CTA 낱말도 데모에 맞춘다 ('예약하기 전에 알려주실 것' → '예약 전에 알려주실 것')
     for cta in {m["cta_short"], "예약하기"}:
         text = text.replace(f'>{cta} 전에', '>예약 전에')
 
-    # ③ 네이버 예약·카카오톡 — 주소가 없으므로 '준비 중'으로 표시하고 이동만 막는다
-    for key in ("naver", "kakao"):
-        text = text.replace(f'<a class="float__b" href="#" data-clinic-href="links.{key}"',
-                            f'<a class="float__b is-coming" href="#" aria-disabled="true" '
-                            f'title="준비 중 — 예약 채널 연결 전" data-clinic-href="links.{key}"', 1)
-    text = text.replace('data-link-msg="네이버 예약 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요."',
-                        'data-link-msg="네이버 예약은 준비 중입니다. 병원 예약 채널이 연결되면 바로 이동합니다."', 1)
-    text = text.replace('data-link-msg="카카오톡 채널 주소를 연결하는 자리입니다. 가이드 4-8을 참고하세요."',
-                        'data-link-msg="카카오톡 상담은 준비 중입니다. 병원 채널이 연결되면 바로 이동합니다."', 1)
-    text = text.replace('<a class="float__b float__b--kakao"', '<a class="float__b float__b--kakao is-coming"', 1)
-    text = text.replace('aria-label="네이버 예약">', 'aria-label="네이버 예약 (준비 중)">')
-    text = text.replace('aria-label="카카오톡 상담">', 'aria-label="카카오톡 상담 (준비 중)">')
+    # ③ 네이버 예약·카카오톡 플로팅 버튼의 '준비 중' 표시는 apply_link_buttons() 가 모든 모드에서 붙인다.
 
     # ④ 페이지별 안내
     if page == "index.html":
@@ -2527,6 +2640,7 @@ def generate_site(template: Path, out: Path, m: dict) -> dict:
     write_clinic_config(out, m)
     colored = patch_colors(out, m)
     append_contrast_fix(out, m)
+    append_coming_css(out)
     motion = patch_motion(out, m)
     rebuild_popup(out, m)
 
@@ -2544,6 +2658,8 @@ def generate_site(template: Path, out: Path, m: dict) -> dict:
         builders[page](doc, m)   # 페이지 고유 문구를 먼저(원문 그대로 있을 때) 바꾼다
         common_tokens(doc, m)    # 그다음 병원명·전화번호 같은 공통 토큰
         restructure(doc, m)      # B·C는 마크업 뼈대까지 다시 세운다(A는 그대로)
+        apply_cta(doc, m)        # primary_action 에 맞춰 모든 CTA 라벨·동작 통일
+        apply_link_buttons(doc, m)  # 플로팅 예약·카카오 버튼의 내부 안내문 → 고객용 '준비 중' 안내
         doc.save()
         pages[page] = doc.count
         print(f"{tag}{page}: 치환 {doc.count}회")
@@ -2923,7 +3039,7 @@ A안만 `hero.enabled: false` 입니다 — 데스크톱에서도 히어로를 �
 | `business.customer_problem` / `desired_change` | 소개 본문 · 진료 철학 |
 | `business.differentiator` | 진료 철학 제목 · 기록 카드 · FAQ |
 | `business.memorable_message` | 히어로 한 줄 |
-| `project.primary_action` | 모든 CTA 문구 (`{m['cta_short']}` / `{m['cta_long']}`) |
+| `project.primary_action` | 헤더 `.hd__btn` · 모바일 메뉴 · 히어로 · 카드 CTA 라벨(`{m['cta_short']}` / `{m['cta_long']}`)과 동작(예약→`contact.html#booking`, 전화→`tel:`, 카카오톡→`links.kakao`, 방문→`contact.html#way`) |
 | `trust.customer_concerns` | FAQ 질문 순서 |
 | `materials.partial.pricing·policies·process` | 소개 · 오시는 길 · FAQ |
 | `content.must_know` | FAQ 비용 답변 |
@@ -2962,15 +3078,17 @@ python3 generate_from_onboarding.py \\
 `--demo on|off` 는 공개 데모 표시를 켜고 끕니다(기본 `auto` = three:on / single:off).
 켜면 모든 페이지에 `noindex`·`og:image`(`assets/img/og-preview.jpg`)가 들어가고,
 첫 화면·예약 폼·진료비 표에 `템플릿 데모 · 실제 예약 접수 없음` 안내,
-예약 CTA `예약 화면 미리보기`, 예약 폼 입력 **비활성**(전송·저장 없음),
-네이버 예약·카카오톡 `준비 중` 표시가 붙습니다.
-실제 예약 채널을 연결한 사이트는 `--demo off` 로 원래 CTA(예: `예약하기`)와 입력 폼을 되돌립니다.
+예약 CTA `예약 화면 미리보기`, 예약 폼 입력 **비활성**(전송·저장 없음)이 붙습니다.
+네이버 예약·카카오톡 플로팅 버튼은 데모 모드와 무관하게 주소가 없을 때 `준비 중` 안내와 `is-coming` 표시로 바뀝니다.
+`--demo off` 로 부르면 원래 CTA(`primary_action` 에 맞춘 라벨·동작)와 입력 폼을 씁니다.
 
 **인라인 수정 대신 생성기를 고치는 자리**
 
 | 바꾸고 싶은 것 | 고칠 곳 |
 | --- | --- |
 | 데모 안내 문구·CTA·폼 비활성 | `apply_demo()` · `write_demo()` · `DEMO_*` 상수 |
+| CTA 라벨·동작(`primary_action`) | `CTA_MAP` · `CTA_TARGET` · `cta_href_attrs()` · `apply_cta()` |
+| 플로팅 예약·카카오 버튼 `준비 중` 안내 | `apply_link_buttons()` · `append_coming_css()` |
 | 홈 '진료 과정 보기' 목적지 | `page_index()` 의 `story__more` 치환 + `page_treatments()` 의 `id="process"` |
 | B안 첫 화면 구성(배지·키워드·CTA) | `_b_hero()` · `CONCEPT_CSS_B` 의 `b-hero` 블록 |
 | C안 첫 화면 구성(아치 사진·헤드라인) | `_c_hero()` · `CONCEPT_CSS_C` 의 `c-hero` 블록 |
@@ -2990,6 +3108,7 @@ python3 generate_from_onboarding.py \\
 6. `rebuild_popup()` — 공지 슬라이드 팝업 문구를 병원 값으로 재구성
 7. `page_*(doc, m)` → `common_tokens(doc, m)` — 5페이지 문구 치환 (페이지 고유 문구 먼저, 공통 토큰 나중)
 7-1. `restructure(doc, m)` — B·C만 마크업 뼈대 재구성(`_layout_b`·`_layout_c`: 히어로·밴드·카드 배치·하위 머리). A는 통과
+7-2. `apply_cta(doc, m)` · `apply_link_buttons(doc, m)` — primary_action 에 맞춘 CTA 라벨·링크 통일, 플로팅 예약·카카오 버튼의 내부 안내문 → 고객용 `준비 중` 안내
 8. `write_concept_css()` — `concept.css` 생성 + 5페이지에 링크 추가 (색·타이포·레이아웃 CSS가 여기서 갈립니다)
 9. `write_demo()` — 데모 모드에서 `demo.css`·`og-preview.jpg` 생성 + 5페이지에 noindex·OG· 데모 안내·CTA·폼 비활성 (`apply_demo()`)
 10. `build_hub()` · `generator_readme()` — 비교 허브와 이 문서
@@ -3035,6 +3154,8 @@ python3 generate_from_onboarding.py \\
 | 모션 수치 | `window.MOTION_CONFIG` 가 그 안의 값과 일치 |
 | 첫 화면 | A는 모바일 390×844에서 H1·CTA가 스크롤 없이 함께 보임 (B·C는 첫 화면 실측표로 확인) |
 | 템플릿 잔여 문구 | "정원치과" · "김도현" · "하남풍산역" 0건 |
+| 잔여 내부 문구 | "가이드 4-8" · "주소를 연결하는 자리" 0건 (플로팅 버튼은 고객용 `준비 중` 안내) |
+| 상단 CTA 일치 | `.hd__btn` · 모바일 메뉴 `.btn` 라벨이 `primary_action`(데모 모드에서는 `예약 화면 미리보기`)과 일치 |
 
 <!-- VERIFY:START -->
 (아직 실행 전 — `run_verify.sh` 를 돌리면 이 자리에 결과가 적힙니다.)

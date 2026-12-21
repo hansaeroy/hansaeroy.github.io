@@ -110,7 +110,7 @@ A안만 `hero.enabled: false` 입니다 — 데스크톱에서도 히어로를 �
 | `business.customer_problem` / `desired_change` | 소개 본문 · 진료 철학 |
 | `business.differentiator` | 진료 철학 제목 · 기록 카드 · FAQ |
 | `business.memorable_message` | 히어로 한 줄 |
-| `project.primary_action` | 모든 CTA 문구 (`예약하기` / `예약 신청서 작성`) |
+| `project.primary_action` | 헤더 `.hd__btn` · 모바일 메뉴 · 히어로 · 카드 CTA 라벨(`예약하기` / `예약 신청서 작성`)과 동작(예약→`contact.html#booking`, 전화→`tel:`, 카카오톡→`links.kakao`, 방문→`contact.html#way`) |
 | `trust.customer_concerns` | FAQ 질문 순서 |
 | `materials.partial.pricing·policies·process` | 소개 · 오시는 길 · FAQ |
 | `content.must_know` | FAQ 비용 답변 |
@@ -153,15 +153,17 @@ python3 generate_from_onboarding.py \
 `--demo on|off` 는 공개 데모 표시를 켜고 끕니다(기본 `auto` = three:on / single:off).
 켜면 모든 페이지에 `noindex`·`og:image`(`assets/img/og-preview.jpg`)가 들어가고,
 첫 화면·예약 폼·진료비 표에 `템플릿 데모 · 실제 예약 접수 없음` 안내,
-예약 CTA `예약 화면 미리보기`, 예약 폼 입력 **비활성**(전송·저장 없음),
-네이버 예약·카카오톡 `준비 중` 표시가 붙습니다.
-실제 예약 채널을 연결한 사이트는 `--demo off` 로 원래 CTA(예: `예약하기`)와 입력 폼을 되돌립니다.
+예약 CTA `예약 화면 미리보기`, 예약 폼 입력 **비활성**(전송·저장 없음)이 붙습니다.
+네이버 예약·카카오톡 플로팅 버튼은 데모 모드와 무관하게 주소가 없을 때 `준비 중` 안내와 `is-coming` 표시로 바뀝니다.
+`--demo off` 로 부르면 원래 CTA(`primary_action` 에 맞춘 라벨·동작)와 입력 폼을 씁니다.
 
 **인라인 수정 대신 생성기를 고치는 자리**
 
 | 바꾸고 싶은 것 | 고칠 곳 |
 | --- | --- |
 | 데모 안내 문구·CTA·폼 비활성 | `apply_demo()` · `write_demo()` · `DEMO_*` 상수 |
+| CTA 라벨·동작(`primary_action`) | `CTA_MAP` · `CTA_TARGET` · `cta_href_attrs()` · `apply_cta()` |
+| 플로팅 예약·카카오 버튼 `준비 중` 안내 | `apply_link_buttons()` · `append_coming_css()` |
 | 홈 '진료 과정 보기' 목적지 | `page_index()` 의 `story__more` 치환 + `page_treatments()` 의 `id="process"` |
 | B안 첫 화면 구성(배지·키워드·CTA) | `_b_hero()` · `CONCEPT_CSS_B` 의 `b-hero` 블록 |
 | C안 첫 화면 구성(아치 사진·헤드라인) | `_c_hero()` · `CONCEPT_CSS_C` 의 `c-hero` 블록 |
@@ -181,6 +183,7 @@ python3 generate_from_onboarding.py \
 6. `rebuild_popup()` — 공지 슬라이드 팝업 문구를 병원 값으로 재구성
 7. `page_*(doc, m)` → `common_tokens(doc, m)` — 5페이지 문구 치환 (페이지 고유 문구 먼저, 공통 토큰 나중)
 7-1. `restructure(doc, m)` — B·C만 마크업 뼈대 재구성(`_layout_b`·`_layout_c`: 히어로·밴드·카드 배치·하위 머리). A는 통과
+7-2. `apply_cta(doc, m)` · `apply_link_buttons(doc, m)` — primary_action 에 맞춘 CTA 라벨·링크 통일, 플로팅 예약·카카오 버튼의 내부 안내문 → 고객용 `준비 중` 안내
 8. `write_concept_css()` — `concept.css` 생성 + 5페이지에 링크 추가 (색·타이포·레이아웃 CSS가 여기서 갈립니다)
 9. `write_demo()` — 데모 모드에서 `demo.css`·`og-preview.jpg` 생성 + 5페이지에 noindex·OG· 데모 안내·CTA·폼 비활성 (`apply_demo()`)
 10. `build_hub()` · `generator_readme()` — 비교 허브와 이 문서
@@ -226,9 +229,49 @@ python3 generate_from_onboarding.py \
 | 모션 수치 | `window.MOTION_CONFIG` 가 그 안의 값과 일치 |
 | 첫 화면 | A는 모바일 390×844에서 H1·CTA가 스크롤 없이 함께 보임 (B·C는 첫 화면 실측표로 확인) |
 | 템플릿 잔여 문구 | "정원치과" · "김도현" · "하남풍산역" 0건 |
+| 잔여 내부 문구 | "가이드 4-8" · "주소를 연결하는 자리" 0건 (플로팅 버튼은 고객용 `준비 중` 안내) |
+| 상단 CTA 일치 | `.hd__btn` · 모바일 메뉴 `.btn` 라벨이 `primary_action`(데모 모드에서는 `예약 화면 미리보기`)과 일치 |
 
 <!-- VERIFY:START -->
-(아직 실행 전 — `run_verify.sh` 를 돌리면 이 자리에 결과가 적힙니다.)
+**결과: 32/32 통과 · 실패 0건** (허브 + 3안 × 5페이지 × PC 1440 · 모바일 390)
+
+| 안 | 포인트 컬러 | 사진 밴드 | 제목 굵기 | 리빌 간격 |
+| --- | --- | --- | --- | --- |
+| A | `#2C3E50` | `rgb(248, 249, 250)` | 400 | 60ms |
+| B | `#1B3A5C` | `rgb(14, 32, 54)` | 700 | 80ms |
+| C | `#8A5638` | `rgb(42, 30, 23)` | 500 | 110ms |
+
+- HTTP 200 · 콘솔/페이지 에러 0 · 깨진 이미지 0 · 가로 스크롤 0px 를 32개 화면 모두에서 확인
+- 세 안의 포인트 컬러·사진 밴드 색·제목 굵기·모션 수치가 실제로 다르게 적용된 것을 확인
+- 온보딩 값(병원명·대표자·전화·진료시간·주소·CTA)이 화면에 있는지, 템플릿 원본 문구가 남지 않았는지 확인
+- 원본 리포트: `verify-3way-report.json` (작업 폴더)
+
+**첫 화면 H1·CTA 동시 노출 (A·B·C × PC 1440×900 · 모바일 390×844)**
+
+| 화면 | H1 하단 | CTA 하단 | 뷰포트 |
+| --- | --- | --- | --- |
+| A · pc | 722px | 852px | 900px |
+| B · pc | 312px | 649px | 900px |
+| C · pc | 481px | 627px | 900px |
+| A · mo | 598px | 702px | 844px |
+| B · mo | 214px | 508px | 844px |
+| C · mo | 274px | 403px | 844px |
+
+- 세 안 모두 스크롤 없이 H1과 첫 CTA가 첫 화면에 들어오는 것을 확인
+
+**공개 데모 표시(GPT 검토 3-1)**
+
+- 3안 × 5페이지 모두 `noindex`·`og:image`(1200×630) 있음
+- 예약 폼 입력 14개 중 활성 0개 (시연용·전송 없음)
+- 움직임 줄이기에서 사진 밴드 불투명도 0.4 (그레이스케일 유지)
+
+**첫 화면 연출 (A 미니멀 리빌 · B 슈링킹 히어로 · C 볼드 타이포)**
+
+- 홈 3안 × PC·모바일 6개 화면: 콘솔 에러 0 · 가로 넘침 0 · 로드 2.08초 뒤 줄 변환 0/불투명도 1 (등장이 2초 안에 끝남)
+- B PC: 사진 프레임 545px → 414px (높이 307px, --p 1.0000) 로 줄고 캡션이 프레임 아래로 나옴 · 모바일은 붙잡지 않음
+- C PC: 헤드라인 3줄, 스크롤 시 줄마다 다른 이동량(10·22·34px) · A는 헤어라인 → 줄 마스크 → 사진 정착
+- 움직임 줄이기: 3안 모두 등장·축소 없이 최종 상태, B는 붙잡지 않음(height:auto)
+- 실패 0건
 <!-- VERIFY:END -->
 
 ---

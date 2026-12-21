@@ -371,3 +371,8 @@ html.lenis,html.lenis body{height:auto}
   .has-ui .ask,.has-ui .float{transition:none !important}
   html{scroll-behavior:auto}
 }
+
+/* ── 생성기 보정 — 플로팅 버튼 준비 중 ── */
+.float__b.is-coming{opacity:.42}
+.float__b.is-coming:hover{opacity:.42;background:var(--accent);color:#fff;transform:none}
+.float__b.is-coming:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}
