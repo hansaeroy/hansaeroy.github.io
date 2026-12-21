@@ -1,5 +1,5 @@
 /* =========================================================
-   하남미소치과의원 — 재제작 시안 v2
+   하남미소치과의원 — 재제작 시안 v3 (카피 간결화 · 여백 확보)
    레퍼런스 실측 기반 (bdbddc.com · polpharmabiologics.com)
    폰트 2종: Gowun Batang (제목) + Pretendard (본문·라벨)
    포인트 1색: #1E6B52
@@ -22,9 +22,9 @@
 
   --shell: 1280px;
   --gutter: clamp(20px, 4.4vw, 64px);
-  --pad-a: clamp(84px, 9vw, 132px);
-  --pad-b: clamp(96px, 11vw, 168px);
-  --pad-s: clamp(68px, 7vw, 100px);
+  --pad-a: clamp(96px, 10vw, 148px);
+  --pad-b: clamp(108px, 12vw, 184px);
+  --pad-s: clamp(72px, 7.6vw, 110px);
 
   --serif: 'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', serif;
   --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
@@ -47,7 +47,7 @@ body {
   font-family: var(--sans);
   font-size: 17px;
   font-weight: 400;
-  line-height: 1.75;
+  line-height: 1.78;
   letter-spacing: -.012em;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -111,7 +111,7 @@ h3 {
 
 .lead {
   font-size: clamp(17px, 1.4vw, 20px);
-  line-height: 1.72;
+  line-height: 1.8;
   letter-spacing: -.018em;
   color: var(--ink-2);
 }
@@ -157,7 +157,7 @@ figcaption {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(20px, 4vw, 64px);
   align-items: start;
-  margin-bottom: clamp(44px, 5.6vw, 80px);
+  margin-bottom: clamp(48px, 6.2vw, 96px);
 }
 .sec-head .eyebrow { margin-top: 14px; }
 .sec-head .lead { margin-top: 22px; max-width: 600px; }
@@ -308,7 +308,7 @@ figcaption {
 .hero__card {
   position: relative;
   width: calc(92vw - 30vw * var(--hp, 0));
-  height: calc(100svh - var(--header-h) - 62px - 6svh * var(--hp, 0));
+  height: calc(100svh - var(--header-h) - 40px - 6svh * var(--hp, 0));
   border-radius: calc(28px + 18px * var(--hp, 0));
   overflow: hidden;
   background: var(--deep);
@@ -366,14 +366,14 @@ figcaption {
 .js .hero.is-ready .hero__title .line__in { transform: translateY(0); }
 
 .hero__lead {
-  margin-top: 22px;
+  margin-top: 24px;
   max-width: 680px;
-  font-size: clamp(16px, 1.32vw, 18.5px);
-  line-height: 1.72;
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.7;
   letter-spacing: -.014em;
-  color: rgba(255, 255, 255, .9);
+  color: rgba(255, 255, 255, .92);
 }
-.hero__actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 28px; }
+.hero__actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 30px; }
 .hero__tel {
   font-size: 15.5px;
   font-weight: 600;
@@ -384,7 +384,6 @@ figcaption {
   transition: border-color .3s ease;
 }
 .hero__tel:hover { border-color: #fff; }
-.hero__micro { margin-top: 16px; font-size: 13px; letter-spacing: .005em; color: rgba(255, 255, 255, .8); }
 
 .hero__badge {
   position: absolute;
@@ -403,8 +402,6 @@ figcaption {
 .hero__badge text { font-family: var(--sans); font-size: 8.4px; font-weight: 600; letter-spacing: .145em; fill: currentColor; }
 .hero__badge-core { font-family: var(--serif); font-weight: 700; font-size: 26px; letter-spacing: -.02em; }
 @keyframes spin { to { transform: rotate(360deg); } }
-
-.hero__caption { font-size: 11px; letter-spacing: .07em; color: var(--muted); opacity: var(--hf, 1); }
 
 /* ---------- 한눈에 (불릿 없는 사실 스트립) ---------- */
 .facts { background: var(--paper); border-bottom: 1px solid var(--line); }
@@ -429,9 +426,8 @@ figcaption {
   gap: clamp(28px, 5vw, 84px);
   align-items: start;
 }
-.concerns__head .lead { margin-top: 22px; max-width: 400px; }
 .concerns__list { border-top: 1px solid var(--ink); }
-.concern { padding: clamp(26px, 3vw, 40px) 0; border-bottom: 1px solid var(--line); }
+.concern { padding: clamp(30px, 3.6vw, 52px) 0; border-bottom: 1px solid var(--line); }
 .concern__k { margin-bottom: 12px; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; color: var(--green); }
 .concern__q {
   font-family: var(--serif);
@@ -441,7 +437,7 @@ figcaption {
   letter-spacing: -.03em;
   color: var(--ink);
 }
-.concern__a { margin-top: 14px; max-width: 560px; font-size: 16.5px; line-height: 1.78; }
+.concern__a { margin-top: 16px; max-width: 480px; font-size: 16.5px; line-height: 1.85; }
 
 /* ---------- 상담 방식 ---------- */
 .method__grid {
@@ -451,14 +447,13 @@ figcaption {
   align-items: start;
 }
 .method__head h2 { max-width: 11em; }
-.method__head .lead { margin-top: 22px; max-width: 560px; }
-.method__list { margin-top: clamp(28px, 3.4vw, 48px); border-top: 1px solid var(--ink); }
+.method__list { margin-top: clamp(34px, 4.2vw, 60px); border-top: 1px solid var(--ink); }
 .method__list li {
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);
   gap: 16px;
   align-items: start;
-  padding: 22px 0;
+  padding: 26px 0;
   border-bottom: 1px solid var(--line);
 }
 .method__k {
@@ -469,8 +464,8 @@ figcaption {
   letter-spacing: -.02em;
   color: var(--green-ink);
 }
-.method__list h3 { font-size: clamp(19px, 1.5vw, 22px); margin-bottom: 4px; }
-.method__list p { font-size: 16px; line-height: 1.74; }
+.method__list h3 { font-size: clamp(19px, 1.5vw, 22px); margin-bottom: 6px; }
+.method__list p { font-size: 16px; line-height: 1.82; }
 
 .method__media { margin-top: clamp(20px, 4.4vw, 64px); }
 .frame { border-radius: 24px; overflow: hidden; background: #E1E8DF; }
@@ -505,10 +500,7 @@ figcaption {
 .after__line:nth-child(1) { --ad: 0; }
 .after__line:nth-child(2) { --ad: .14; }
 .after__line:nth-child(3) { --ad: .28; }
-.after__lead { margin-top: 26px; max-width: 520px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.76; color: rgba(234, 242, 236, .84); }
-.after__list { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 24px; font-size: 14px; letter-spacing: .02em; color: #CFE3D6; }
-.after__list li { display: flex; align-items: center; gap: 10px; }
-.after__list li::before { content: ""; width: 14px; height: 1px; background: currentColor; opacity: .7; }
+.after__lead { margin-top: 30px; max-width: 460px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.8; color: rgba(234, 242, 236, .84); }
 
 .after__media .frame { aspect-ratio: 4 / 5; }
 .after__media .frame img { transform: translate3d(0, calc((1 - var(--ap, 0)) * 34px), 0) scale(1.07); will-change: transform; }
@@ -518,17 +510,16 @@ figcaption {
 .treat { border-top: 1px solid var(--ink); }
 .treat__row {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 2fr);
-  gap: clamp(16px, 3vw, 44px);
+  grid-template-columns: minmax(0, 3.4fr) minmax(0, 8fr);
+  gap: clamp(16px, 4vw, 64px);
   align-items: baseline;
-  padding: clamp(24px, 2.8vw, 36px) 0;
+  padding: clamp(28px, 3.2vw, 44px) 0;
   border-bottom: 1px solid var(--line);
 }
 .treat__name { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.3; letter-spacing: -.03em; }
-.treat__desc { font-size: 16.5px; line-height: 1.76; color: var(--ink-2); }
-.treat__meta { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; line-height: 1.6; color: var(--green); text-align: right; }
+.treat__desc { font-size: 16.5px; line-height: 1.82; color: var(--ink-2); }
 
-.treat__band { margin-top: clamp(44px, 5.4vw, 76px); }
+.treat__band { margin-top: clamp(48px, 6vw, 88px); }
 .treat__band .frame { aspect-ratio: 16 / 7; }
 .treat__band .frame img { transform: translate3d(0, 0, 0) scale(1.09); will-change: transform; }
 
@@ -539,11 +530,11 @@ figcaption {
   gap: clamp(14px, 2vw, 30px);
   align-items: start;
 }
-.step { border-top: 1px solid var(--ink); padding-top: 20px; }
-.step:nth-child(2) { margin-top: 30px; }
-.step:nth-child(3) { margin-top: 60px; }
-.step:nth-child(4) { margin-top: 90px; }
-.step:nth-child(5) { margin-top: 120px; }
+.step { border-top: 1px solid var(--ink); padding-top: 24px; }
+.step:nth-child(2) { margin-top: 32px; }
+.step:nth-child(3) { margin-top: 64px; }
+.step:nth-child(4) { margin-top: 96px; }
+.step:nth-child(5) { margin-top: 128px; }
 .step__k {
   display: flex;
   align-items: center;
@@ -555,8 +546,8 @@ figcaption {
   color: var(--green);
 }
 .step__k::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
-.step h3 { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.4; letter-spacing: -.03em; margin-bottom: 8px; }
-.step > p:last-child { font-size: 15px; line-height: 1.74; color: var(--ink-2); }
+.step h3 { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.4; letter-spacing: -.03em; margin-bottom: 10px; }
+.step > p:last-child { font-size: 15px; line-height: 1.8; color: var(--ink-2); }
 
 /* ---------- 비용 ---------- */
 .pricing__grid {
@@ -565,27 +556,17 @@ figcaption {
   gap: clamp(28px, 5vw, 84px);
   align-items: start;
 }
-.pricing__head .lead { margin-top: 22px; max-width: 400px; }
 .fee { border-top: 1px solid var(--ink); }
 .fee__row {
   display: grid;
   grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
   gap: 24px;
   align-items: baseline;
-  padding: 22px 0;
+  padding: 28px 0;
   border-bottom: 1px solid var(--line);
 }
 .fee__row dt { font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: -.02em; color: var(--ink); }
-.fee__row dd { font-size: 16.5px; line-height: 1.76; }
-.fee__note {
-  margin-top: 26px;
-  padding: 4px 0 4px 18px;
-  border-left: 2px solid var(--green);
-  font-size: 14.5px;
-  line-height: 1.72;
-  letter-spacing: -.01em;
-  color: var(--ink-2);
-}
+.fee__row dd { font-size: 16.5px; line-height: 1.82; }
 
 /* ---------- 병원 소개 ---------- */
 .clinic__grid {
@@ -599,12 +580,11 @@ figcaption {
   font-family: var(--serif);
   font-weight: 700;
   font-size: clamp(20px, 1.85vw, 26px);
-  line-height: 1.55;
+  line-height: 1.62;
   letter-spacing: -.028em;
   color: var(--ink);
 }
-.clinic__body > p + p { margin-top: 18px; font-size: 16.5px; line-height: 1.78; }
-.director { margin-top: clamp(28px, 3.4vw, 44px); padding-top: 22px; border-top: 1px solid var(--line); }
+.director { margin-top: clamp(32px, 3.8vw, 52px); padding-top: 24px; border-top: 1px solid var(--line); }
 .director__role { font-size: 11.5px; font-weight: 600; letter-spacing: .16em; color: var(--green); }
 .director__name { margin-top: 6px; font-family: var(--serif); font-weight: 700; font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -.02em; color: var(--ink); }
 .director__en { margin-top: 4px; font-size: 11px; font-weight: 500; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); }
@@ -628,7 +608,7 @@ figcaption {
 .visit__links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 20px; font-size: 14.5px; font-weight: 600; }
 .visit__links a { border-bottom: 1px solid var(--line); padding-bottom: 4px; color: var(--ink); transition: border-color .3s ease; }
 .visit__links a:hover { border-color: var(--ink); }
-.visit__notes { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.85; }
+.visit__notes { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.9; }
 .visit__notes li { position: relative; padding-left: 15px; }
 .visit__notes li::before { content: ""; position: absolute; left: 0; top: .92em; width: 7px; height: 1px; background: var(--green); }
 
@@ -639,7 +619,7 @@ figcaption {
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  padding: 15px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--line);
   font-size: 15.5px;
 }
@@ -653,7 +633,6 @@ figcaption {
   gap: clamp(28px, 5vw, 84px);
   align-items: start;
 }
-.faq__head .lead { margin-top: 22px; max-width: 380px; }
 .qa { border-bottom: 1px solid var(--line); }
 .qa:first-child { border-top: 1px solid var(--ink); }
 .qa summary {
@@ -662,7 +641,7 @@ figcaption {
   justify-content: space-between;
   align-items: center;
   gap: 18px;
-  padding: 22px 0;
+  padding: 24px 0;
   font-family: var(--serif);
   font-weight: 700;
   font-size: clamp(18px, 1.55vw, 22px);
@@ -683,14 +662,13 @@ figcaption {
   transition: transform .4s var(--ease);
 }
 .qa[open] summary::after { transform: rotate(45deg); }
-.qa__a { padding: 0 0 24px; max-width: 640px; font-size: 16px; line-height: 1.8; color: var(--ink-2); }
+.qa__a { padding: 0 0 28px; max-width: 600px; font-size: 16px; line-height: 1.85; color: var(--ink-2); }
 
 /* ---------- 마무리 CTA ---------- */
 .cta { background: var(--green); color: #fff; padding-block: var(--pad-b); }
-.cta h2 { margin-top: 22px; font-size: clamp(32px, 4.8vw, 68px); line-height: 1.15; letter-spacing: -.04em; color: #fff; }
-.cta p { margin-top: 22px; max-width: 600px; font-size: clamp(16px, 1.3vw, 18.5px); line-height: 1.72; color: rgba(255, 255, 255, .86); }
+.cta h2 { margin-top: 0; font-size: clamp(32px, 4.8vw, 68px); line-height: 1.15; letter-spacing: -.04em; color: #fff; }
 .cta .eyebrow { color: #CDE3D5; }
-.cta__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 34px; }
+.cta__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 40px; }
 .cta__tel { font-size: 16px; font-weight: 600; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .5); padding-bottom: 3px; }
 .cta__tel:hover { border-color: #fff; }
 
@@ -774,11 +752,11 @@ figcaption {
 
 @media (max-width: 760px) {
   :root {
-    --pad-a: clamp(64px, 15vw, 84px);
-    --pad-b: clamp(72px, 16vw, 96px);
-    --pad-s: clamp(52px, 12vw, 68px);
+    --pad-a: clamp(72px, 17vw, 96px);
+    --pad-b: clamp(84px, 19vw, 112px);
+    --pad-s: clamp(56px, 13vw, 72px);
   }
-  body { font-size: 16px; line-height: 1.72; }
+  body { font-size: 16px; line-height: 1.75; }
 
   .hero { height: auto; }
   .hero__stage { position: static; height: auto; display: block; padding: var(--header-h) 0 14px; }
@@ -790,16 +768,14 @@ figcaption {
     margin-inline: auto;
     border-radius: 24px;
   }
-  .hero__content { left: 18px; right: 18px; bottom: 24px; }
+  .hero__content { left: 18px; right: 18px; bottom: 26px; }
   .hero__title { margin-top: 16px; font-size: clamp(42px, 10.6vw, 48px); line-height: 1.1; }
-  .hero__lead { margin-top: 16px; font-size: 15.5px; line-height: 1.68; }
-  .hero__actions { gap: 16px; margin-top: 20px; }
+  .hero__lead { margin-top: 18px; font-size: 16.5px; line-height: 1.65; }
+  .hero__actions { gap: 16px; margin-top: 22px; }
   .hero__actions .btn--lg { height: 52px; padding: 0 26px; font-size: 15.5px; }
-  .hero__micro { margin-top: 12px; font-size: 12px; line-height: 1.6; }
   .hero__badge { width: 84px; height: 84px; right: 16px; top: 16px; bottom: auto; background: rgba(247, 244, 236, .92); }
   .hero__badge-core { font-size: 19px; }
   .hero__badge text { font-size: 10.5px; letter-spacing: .08em; }
-  .hero__caption { padding: 0 16px; text-align: center; }
 
   .facts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts__list li { padding: 18px 14px; border-bottom: 1px solid var(--line); min-width: 0; }
@@ -809,7 +785,6 @@ figcaption {
   .facts__v { font-size: 14.5px; }
 
   .treat__row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .treat__meta { text-align: left; }
   .treat__band .frame { aspect-ratio: 4 / 3; }
 
   .method__list li { grid-template-columns: 56px minmax(0, 1fr); }
@@ -828,8 +803,7 @@ figcaption {
   .after { height: 190vh; }
   .after__title { font-size: clamp(34px, 10vw, 52px); }
   .after__media { max-width: 360px; }
-  .after__lead { margin-top: 18px; }
-  .after__list { margin-top: 16px; }
+  .after__lead { margin-top: 20px; }
 
   .visit__hours dl div { font-size: 15px; }
 
@@ -864,9 +838,9 @@ figcaption {
   .js [data-reveal] { opacity: 1 !important; transform: none !important; }
   .js .hero__title .line__in { transform: none !important; }
   .hero__img { animation: none !important; transform: none !important; }
-  .hero__card { width: 92vw !important; height: calc(100svh - var(--header-h) - 68px) !important; border-radius: 28px !important; }
+  .hero__card { width: 92vw !important; height: calc(100svh - var(--header-h) - 40px) !important; border-radius: 28px !important; }
   .hero__stage { padding-top: var(--header-h) !important; }
-  .hero__content, .hero__badge, .hero__caption { opacity: 1 !important; transform: none !important; }
+  .hero__content, .hero__badge { opacity: 1 !important; transform: none !important; }
   .hero__badge svg { animation: none !important; }
   .after { height: auto !important; }
   .after__sticky { position: static; height: auto; padding: clamp(72px, 10vw, 128px) 0; }
