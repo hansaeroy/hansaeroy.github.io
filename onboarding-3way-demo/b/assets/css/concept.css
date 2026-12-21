@@ -72,7 +72,7 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 
 /* 1) 스플릿 히어로 ------------------------------------------- */
 .b-hero{background:var(--paper);border-bottom:1px solid var(--line);
-  padding:clamp(24px,3.2vw,54px) 0 clamp(32px,4.2vw,64px)}
+  padding:calc(clamp(24px,3.2vw,54px) * var(--density,1)) 0 calc(clamp(32px,4.2vw,64px) * var(--density,1))}
 .b-hero__in{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
   gap:clamp(24px,4vw,64px);align-items:center;width:100%;max-width:var(--shell);
   margin:0 auto;padding:0 var(--gutter)}
@@ -105,7 +105,7 @@ h2{font-size:clamp(27px,3.2vw,46px)}
   object-position:52% 38%}
 
 /* 2) 수치·시간 신뢰 스트립 (사진 밴드 대신) ------------------- */
-.b-band{height:auto;min-height:0;display:block;padding:clamp(38px,4.8vw,66px) 0}
+.b-band{height:auto;min-height:0;display:block;padding:calc(clamp(38px,4.8vw,66px) * var(--density,1)) 0}
 .b-band::after{display:none}
 .b-band__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
   gap:clamp(20px,3.4vw,52px);align-items:center;width:100%;max-width:var(--shell);
@@ -120,7 +120,7 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 .b-nums dd{margin:6px 0 0;font-size:clamp(12.5px,1.05vw,14.5px);font-weight:600;color:#fff;line-height:1.45}
 
 /* 3) 진료 안내 — 가로 슬라이드 대신 2×2 카드 그리드 ---------- */
-.b-svc{padding:clamp(54px,6.6vw,104px) 0 clamp(44px,5vw,78px);border-top:1px solid var(--line);overflow:visible}
+.b-svc{padding:calc(clamp(54px,6.6vw,104px) * var(--density,1)) 0 calc(clamp(44px,5vw,78px) * var(--density,1));border-top:1px solid var(--line);overflow:visible}
 .b-svc__head{text-align:left;width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
 .b-svc__head .tu-big{font-size:clamp(28px,4vw,60px);color:var(--ink);letter-spacing:-.045em;white-space:normal}
 .b-sec__kicker{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.28em;color:var(--accent);text-transform:uppercase}
@@ -142,7 +142,7 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 .b-svc__grid .svc__cta .pill{height:38px;padding:0 16px;font-size:12px}
 
 /* 4) 진단 기록 — 카드 레일 대신 3열 정보 카드 ------------------ */
-.b-stories{padding:clamp(54px,6.6vw,104px) 0;border-top:1px solid var(--line-2);
+.b-stories{padding:calc(clamp(54px,6.6vw,104px) * var(--density,1)) 0;border-top:1px solid var(--line-2);
   background:var(--paper-2);overflow:visible}
 .b-info__head{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter);text-align:left}
 .b-info__head .tu-sec__lead{margin-left:0;margin-right:0;text-align:left;max-width:42em}
@@ -183,7 +183,7 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 
 /* 6) 하위 페이지 머리 — 좌 문구 / 우 사진 프레임 --------------- */
 .b-phead{background:var(--paper);border-bottom:1px solid var(--line);
-  padding:clamp(22px,2.8vw,42px) 0 clamp(26px,3.2vw,46px)}
+  padding:calc(clamp(22px,2.8vw,42px) * var(--density,1)) 0 calc(clamp(26px,3.2vw,46px) * var(--density,1))}
 .b-phead__in{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
   gap:clamp(22px,3.4vw,56px);align-items:center;width:100%;max-width:var(--shell);
   margin:0 auto;padding:0 var(--gutter)}

@@ -114,8 +114,8 @@ A안만 `hero.enabled: false` 입니다 — 데스크톱에서도 히어로를 �
 | `trust.customer_concerns` | FAQ 질문 순서 |
 | `materials.partial.pricing·policies·process` | 소개 · 오시는 길 · FAQ |
 | `content.must_know` | FAQ 비용 답변 |
-| `design.tone` / `style_diagnosis` | 포인트 컬러 후보와 모션 강도 (3안 모드에서는 컨셉이 우선) |
-| `design.avoid` | 리포트에만 남김 (화면 자동 적용 없음) |
+| `design.tone` / `style_diagnosis` | 3안 모드: 컨셉이 우선. 단일 모드: `choose_layout_for_brief()` 가 레이아웃(A·B·C)·히어로 연출·타이포·모션을 고르고, `choose_palette()` 가 포인트 컬러 후보를 고릅니다. `spaceDense` 는 섹션 여백(`--density`), `staticDynamic` 1~2 는 모션 강도를 줄입니다 |
+| `design.avoid` | 단일 모드: '어둡·무거' 류 기피 문구가 있으면 어두운 B 레이아웃을 감점. 그 외에는 리포트에만 남김 |
 
 생성된 FAQ:
 
@@ -148,7 +148,7 @@ python3 generate_from_onboarding.py \
   --out ../site-3way
 ```
 
-`--mode single` 로 부르면 예전처럼 한 벌만(`site-out/`) 만듭니다.
+`--mode single` 로 부르면 한 벌만(`site-out/`) 만듭니다. 이때도 온보딩의 스타일 진단 6축(`staticDynamic`·`monochromeColorful`·`simpleElaborate`·`spaceDense`·`textImage`·`fontModernEmotional`)과 분위기(`design.tone`)·기피(`design.avoid`)를 읽어 `choose_layout_for_brief()` 가 **A·B·C 중 레이아웃 하나를 골라**(동점이면 B → C → A, A는 TU치과 원본 뼈대라 기본값으로 밀지 않음) 그 뼈대·히어로 연출·타이포·모션으로 생성합니다. 포인트 컬러 계열 토큰은 고른 레이아웃의 중성 토큰 위에 브랜드 컬러(`brand_element_other` 의 `#RRGGBB` → 없으면 `choose_palette()`)로 갈아 끼우고, `spaceDense`(여백 중심 1~2 / 밀도 높음 4~5)면 `:root{--density}` 로 섹션 세로 여백을 조절합니다.
 
 `--demo on|off` 는 공개 데모 표시를 켜고 끕니다(기본 `auto` = three:on / single:off).
 켜면 모든 페이지에 `noindex`·`og:image`(`assets/img/og-preview.jpg`)가 들어가고,
@@ -170,6 +170,7 @@ python3 generate_from_onboarding.py \
 | B·C 섹션 배치(카드 그리드·정보 카드) | `_layout_b()` · `_layout_c()` + `b-svc`·`b-info`·`c-svc`·`c-story-list` CSS |
 | 하위 페이지 머리 사진 | `PHEAD_PHOTOS` |
 | 모바일 첫 화면(H1·CTA) 위치 | `CONCEPT_CSS_A` 의 `@media (max-width:900px)` 블록 |
+| 단일 모드 레이아웃 자동 선택 | `choose_layout_for_brief()` · `layout_scores_for_brief()` · `concept_with_brief_palette()` · `single_density_css()` |
 | 움직임 줄이기 밴드 톤 | `CONCEPT_CSS_A` 의 `@media (prefers-reduced-motion: reduce)` |
 | 공유 이미지 | `write_og_image()` |
 
@@ -200,6 +201,7 @@ python3 generate_from_onboarding.py \
 | 보고 싶은 것 | 위치 |
 | --- | --- |
 | 3안 정의(색·모션·카피 요약) | `CONCEPTS` (파일 위쪽) |
+| 단일 모드 레이아웃 자동 선택(점수 매핑) | `read_style_scores()` · `layout_scores_for_brief()` · `choose_layout_for_brief()` · `concept_with_brief_palette()` |
 | 컨셉별 CSS | `CONCEPT_CSS_TOKENS` · `CONCEPT_CSS_A/B/C` · `concept_css()` |
 | B·C 레이아웃 뼈대 | `restructure()` · `_layout_b()` · `_layout_c()` · `_b_hero()` · `_c_hero()` |
 | 색 치환 | `palette_from()` · `patch_colors()` |

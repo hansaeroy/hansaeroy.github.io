@@ -91,8 +91,11 @@ h3{font-weight:600}
 .tu-hero__line{font-size:clamp(20px,2.6vw,42px);font-weight:400;line-height:1.38;letter-spacing:-.014em;color:var(--ink)}
 .tu-hero__word{font-weight:300;color:var(--muted);letter-spacing:.04em;text-transform:none}
 .tu-kicker{font-weight:500;letter-spacing:.34em;text-indent:.34em}
-.tu-sec,.tu-serv,.tu-stories,.tu-faq,.tu-visit{padding-top:calc(clamp(72px,9vw,132px) * 1.18)}
-.tu-serv{padding-bottom:calc(clamp(48px,6vw,80px) * 1.2)}
+.tu-sec,.tu-serv,.tu-stories,.tu-faq,.tu-visit{padding-top:calc(clamp(72px,9vw,132px) * 1.18 * var(--density,1))}
+.tu-sec,.tu-stories{padding-bottom:calc(clamp(72px,9vw,132px) * var(--density,1))}
+.tu-faq{padding-bottom:calc(clamp(64px,8vw,112px) * var(--density,1))}
+.tu-visit{padding-bottom:calc(clamp(72px,9vw,120px) * var(--density,1))}
+.tu-serv{padding-bottom:calc(clamp(48px,6vw,80px) * 1.2 * var(--density,1))}
 .tu-phil__in{max-width:540px}
 .tu-sec__lead{max-width:34em}
 .tu-hero__meta{letter-spacing:.32em;color:var(--muted)}
@@ -151,18 +154,18 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 .tu-band{height:clamp(500px,90svh,860px)}
 .tu-band__word{font-weight:700;letter-spacing:-.03em}
 .tu-band__sub{color:rgba(255,255,255,.9)}
-.topstrip{background:#12283F;border-bottom:0;color:rgba(255,255,255,.66)}
+.topstrip{background:@TOPSTRIPBG@;border-bottom:0;color:rgba(255,255,255,.66)}
 .topstrip b,.topstrip__right a{color:#fff}
-.topstrip .dot{background:#9EC3E8;box-shadow:0 0 0 3px rgba(158,195,232,.18)}
-.hd{border-bottom:1px solid rgba(27,58,92,.18)}
+.topstrip .dot{background:@TOPDOT@;box-shadow:0 0 0 3px @TOPDOTRING@}
+.hd{border-bottom:1px solid @HDBORDER@}
 .tu-serv,.tu-stories,.tu-faq,.tu-visit{border-top:1px solid var(--line-2)}
 .pill,.hd__btn,.ask__send,.ask__form input,.ask__form select,.float__b{border-radius:2px}
 .hd__btn{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .hd__btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
 .tu-hero__cta .pill{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-.ask{background:linear-gradient(90deg,#E7EEF5 0%,#F5F8FB 44%,#E3EBF3 100%);
-  border-top:1px solid rgba(27,58,92,.18)}
-.tu-today{background:#E7EDF4;color:#12283F;font-weight:600}
+.ask{background:linear-gradient(90deg,@ASK1@ 0%,@ASK2@ 44%,@ASK3@ 100%);
+  border-top:1px solid @ASKBORDER@}
+.tu-today{background:@TODAYBG@;color:@TODAYFG@;font-weight:600}
 .svc__name{font-weight:700;color:var(--ink)}
 .story__h{font-weight:700}
 .story__kicker,.story__more{font-weight:600}
@@ -175,7 +178,7 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 
 /* 1) 스플릿 히어로 ------------------------------------------- */
 .b-hero{background:var(--paper);border-bottom:1px solid var(--line);
-  padding:clamp(24px,3.2vw,54px) 0 clamp(32px,4.2vw,64px)}
+  padding:calc(clamp(24px,3.2vw,54px) * var(--density,1)) 0 calc(clamp(32px,4.2vw,64px) * var(--density,1))}
 .b-hero__in{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
   gap:clamp(24px,4vw,64px);align-items:center;width:100%;max-width:var(--shell);
   margin:0 auto;padding:0 var(--gutter)}
@@ -203,12 +206,12 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 .b-hero__ghost{font-size:12.5px;color:var(--accent);border-bottom:1px solid var(--line-2);padding-bottom:2px}
 .b-hero__ghost:hover{color:var(--accent-deep);border-bottom-color:var(--accent)}
 .b-hero__fig{position:relative;margin:0;border:1px solid var(--line-2);border-radius:6px;
-  overflow:hidden;background:var(--paper-3);box-shadow:0 28px 64px -38px rgba(18,40,63,.55)}
+  overflow:hidden;background:var(--paper-3);box-shadow:0 28px 64px -38px rgba(@SHADOWRGB@,.55)}
 .b-hero__fig img{display:block;width:100%;height:clamp(300px,42vw,530px);object-fit:cover;
   object-position:52% 38%}
 
 /* 2) 수치·시간 신뢰 스트립 (사진 밴드 대신) ------------------- */
-.b-band{height:auto;min-height:0;display:block;padding:clamp(38px,4.8vw,66px) 0}
+.b-band{height:auto;min-height:0;display:block;padding:calc(clamp(38px,4.8vw,66px) * var(--density,1)) 0}
 .b-band::after{display:none}
 .b-band__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
   gap:clamp(20px,3.4vw,52px);align-items:center;width:100%;max-width:var(--shell);
@@ -223,7 +226,7 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 .b-nums dd{margin:6px 0 0;font-size:clamp(12.5px,1.05vw,14.5px);font-weight:600;color:#fff;line-height:1.45}
 
 /* 3) 진료 안내 — 가로 슬라이드 대신 2×2 카드 그리드 ---------- */
-.b-svc{padding:clamp(54px,6.6vw,104px) 0 clamp(44px,5vw,78px);border-top:1px solid var(--line);overflow:visible}
+.b-svc{padding:calc(clamp(54px,6.6vw,104px) * var(--density,1)) 0 calc(clamp(44px,5vw,78px) * var(--density,1));border-top:1px solid var(--line);overflow:visible}
 .b-svc__head{text-align:left;width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
 .b-svc__head .tu-big{font-size:clamp(28px,4vw,60px);color:var(--ink);letter-spacing:-.045em;white-space:normal}
 .b-sec__kicker{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.28em;color:var(--accent);text-transform:uppercase}
@@ -245,7 +248,7 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 .b-svc__grid .svc__cta .pill{height:38px;padding:0 16px;font-size:12px}
 
 /* 4) 진단 기록 — 카드 레일 대신 3열 정보 카드 ------------------ */
-.b-stories{padding:clamp(54px,6.6vw,104px) 0;border-top:1px solid var(--line-2);
+.b-stories{padding:calc(clamp(54px,6.6vw,104px) * var(--density,1)) 0;border-top:1px solid var(--line-2);
   background:var(--paper-2);overflow:visible}
 .b-info__head{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter);text-align:left}
 .b-info__head .tu-sec__lead{margin-left:0;margin-right:0;text-align:left;max-width:42em}
@@ -286,7 +289,7 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 
 /* 6) 하위 페이지 머리 — 좌 문구 / 우 사진 프레임 --------------- */
 .b-phead{background:var(--paper);border-bottom:1px solid var(--line);
-  padding:clamp(22px,2.8vw,42px) 0 clamp(26px,3.2vw,46px)}
+  padding:calc(clamp(22px,2.8vw,42px) * var(--density,1)) 0 calc(clamp(26px,3.2vw,46px) * var(--density,1))}
 .b-phead__in{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
   gap:clamp(22px,3.4vw,56px);align-items:center;width:100%;max-width:var(--shell);
   margin:0 auto;padding:0 var(--gutter)}
@@ -296,7 +299,7 @@ h2{font-size:clamp(27px,3.2vw,46px)}
 .b-phead__lead{margin:clamp(11px,1.4vw,17px) 0 0;max-width:40em;
   font-size:clamp(13.5px,1.02vw,15px);line-height:1.85;color:var(--body)}
 .b-phead__fig{margin:0;border:1px solid var(--line-2);border-radius:5px;overflow:hidden;
-  background:var(--paper-3);box-shadow:0 22px 52px -40px rgba(18,40,63,.5)}
+  background:var(--paper-3);box-shadow:0 22px 52px -40px rgba(@SHADOWRGB@,.5)}
 .b-phead__fig img{display:block;width:100%;height:clamp(200px,24vw,320px);object-fit:cover}
 
 /* 7) 하위 페이지 공통 — 각진 카드 · 진한 띠 -------------------- */
@@ -354,9 +357,9 @@ h3{font-weight:500;letter-spacing:-.02em}
 .svc__name{font-family:var(--f-display);font-weight:500;color:var(--ink)}
 .story__h{font-family:var(--f-display);font-weight:500}
 .story__fig img{filter:sepia(.06) saturate(1.02)}
-.ask{background:linear-gradient(90deg,#F3EAE0 0%,#FAF6F0 44%,#F0E6DA 100%);
-  border-top:1px solid rgba(138,86,56,.16)}
-.tu-today{background:#F4E9DE;color:#6B3F28}
+.ask{background:linear-gradient(90deg,@ASK1@ 0%,@ASK2@ 44%,@ASK3@ 100%);
+  border-top:1px solid @ASKBORDER@}
+.tu-today{background:@TODAYBG@;color:@TODAYFG@}
 .tu-hero__meta{color:var(--muted);letter-spacing:.3em}
 .pill{letter-spacing:.02em}
 .hd__btn{font-weight:500}
@@ -367,7 +370,7 @@ h3{font-weight:500;letter-spacing:-.02em}
    ============================================================ */
 
 /* 1) 중앙 정렬 에디토리얼 히어로 ----------------------------- */
-.c-hero{background:var(--paper);padding:clamp(34px,4.4vw,72px) 0 clamp(28px,3.4vw,52px);text-align:center}
+.c-hero{background:var(--paper);padding:calc(clamp(34px,4.4vw,72px) * var(--density,1)) 0 calc(clamp(28px,3.4vw,52px) * var(--density,1));text-align:center}
 .c-hero__in{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
 .c-hero__eyebrow{margin:0;font-size:11px;font-weight:500;letter-spacing:.26em;color:var(--muted)}
 .c-hero__h1{margin:clamp(15px,1.9vw,25px) auto 0;max-width:20em;color:var(--ink);
@@ -380,29 +383,29 @@ h3{font-weight:500;letter-spacing:-.02em}
 .c-hero__cta .pill:hover{background:var(--accent);border-color:var(--accent);color:#FAF7F2}
 .c-hero__fig{position:relative;margin:clamp(24px,3vw,42px) auto 0;width:min(100%,860px);
   border-radius:280px 280px 14px 14px;overflow:hidden;background:var(--paper-3);border:1px solid var(--line);
-  box-shadow:0 30px 70px -46px rgba(107,63,40,.5)}
+  box-shadow:0 30px 70px -46px rgba(@SHADOWRGB@,.5)}
 .c-hero__fig img{display:block;width:100%;height:clamp(250px,31vw,410px);object-fit:cover;object-position:54% 42%}
 .c-hero__cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:14px 16px;
-  background:linear-gradient(to top,rgba(43,33,27,.66),rgba(43,33,27,0));
+  background:linear-gradient(to top,rgba(@CAPRGB@,.66),rgba(@CAPRGB@,0));
   color:rgba(250,247,242,.94);font-size:11.5px;line-height:1.6;letter-spacing:.02em}
 
 /* 2) 사진 밴드 대신 — 둥근 사진 + 이야기 글 ------------------- */
-.c-band{height:auto;min-height:0;display:block;padding:clamp(40px,5vw,74px) 0}
+.c-band{height:auto;min-height:0;display:block;padding:calc(clamp(40px,5vw,74px) * var(--density,1)) 0}
 .c-band::after{display:none}
 .c-band__in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
   gap:clamp(20px,3.2vw,52px);align-items:center;width:100%;max-width:var(--shell);
   margin:0 auto;padding:0 var(--gutter);text-align:left}
 .c-band__fig{margin:0;border-radius:170px 170px 10px 10px;overflow:hidden;
-  border:1px solid rgba(250,247,242,.16);background:#2A1E17}
+  border:1px solid rgba(250,247,242,.16);background:@FIGBG@}
 .c-band__fig img{display:block;width:100%;height:clamp(230px,25vw,340px);object-fit:cover}
 .c-band__kicker{margin:0;font-size:10.5px;font-weight:500;letter-spacing:.28em;color:rgba(250,247,242,.62)}
-.c-band__h{margin:13px 0 0;color:#FAF7F2;font-family:var(--f-display);font-weight:400;
+.c-band__h{margin:13px 0 0;color:@PAPER@;font-family:var(--f-display);font-weight:400;
   font-size:clamp(20px,2.1vw,31px);line-height:1.52;letter-spacing:.004em}
 .c-band__p{margin:11px 0 0;max-width:32em;font-size:13px;line-height:1.9;color:rgba(250,247,242,.76)}
 .c-band__meta{margin:13px 0 0;font-size:10.5px;letter-spacing:.18em;color:rgba(250,247,242,.5)}
 
 /* 3) 진료 안내 — 매거진 카드(아치 사진 · 엇갈린 배치) --------- */
-.c-svc{padding:clamp(52px,6.4vw,100px) 0;border-top:1px solid var(--line);text-align:center;overflow:visible}
+.c-svc{padding:calc(clamp(52px,6.4vw,100px) * var(--density,1)) 0;border-top:1px solid var(--line);text-align:center;overflow:visible}
 .c-svc__head{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
 .c-svc__head .tu-big{font-size:clamp(28px,3.8vw,58px);color:var(--accent);font-weight:400;white-space:normal}
 .c-svc__head .tu-sec__lead{max-width:36em}
@@ -419,7 +422,7 @@ h3{font-weight:500;letter-spacing:-.02em}
 .c-svc__grid .svc__cta .pill{height:38px;padding:0 16px;font-size:12px;border-radius:999px}
 
 /* 4) 진단 기록 — 레일 대신 쌓인 매거진 카드 ------------------- */
-.c-stories{padding:clamp(52px,6.4vw,100px) 0;border-top:1px solid var(--line);
+.c-stories{padding:calc(clamp(52px,6.4vw,100px) * var(--density,1)) 0;border-top:1px solid var(--line);
   background:var(--paper-2);text-align:center;overflow:visible}
 .c-stories__head{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
 .c-story-list{display:grid;gap:clamp(14px,1.9vw,26px);width:100%;max-width:960px;
@@ -427,7 +430,7 @@ h3{font-weight:500;letter-spacing:-.02em}
 .c-story-list .story{flex:none;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
   grid-template-areas:"fig kicker" "fig h" "fig p" "fig more";grid-template-rows:auto auto 1fr auto;
   gap:0 14px;align-items:start;border:0;border-radius:16px;background:var(--paper);
-  padding:clamp(11px,1.3vw,17px);box-shadow:0 18px 40px -34px rgba(107,63,40,.4)}
+  padding:clamp(11px,1.3vw,17px);box-shadow:0 18px 40px -34px rgba(@SHADOWRGB@,.4)}
 .c-story-list .story__fig{grid-area:fig;aspect-ratio:5/4;border-radius:12px;align-self:stretch;height:100%}
 .c-story-list .story__kicker{grid-area:kicker;margin-top:clamp(4px,1vw,10px)}
 .c-story-list .story__h{grid-area:h;font-family:var(--f-display);font-weight:500}
@@ -443,7 +446,7 @@ h3{font-weight:500;letter-spacing:-.02em}
 
 /* 6) 하위 페이지 머리 — 가운데 정렬 + 아치 사진 -------------- */
 .c-phead{background:var(--paper);border-bottom:1px solid var(--line);text-align:center;
-  padding:clamp(26px,3.4vw,52px) 0 clamp(24px,3vw,44px)}
+  padding:calc(clamp(26px,3.4vw,52px) * var(--density,1)) 0 calc(clamp(24px,3vw,44px) * var(--density,1))}
 .c-phead__in{width:100%;max-width:var(--shell);margin:0 auto;padding:0 var(--gutter)}
 .c-phead .crumb{justify-content:center;margin-bottom:clamp(14px,1.9vw,22px)}
 .c-phead__eyebrow{margin:0;font-size:11px;font-weight:500;letter-spacing:.26em;color:var(--muted)}
@@ -791,6 +794,11 @@ CONCEPTS: list[dict] = [
             "bandbg": "#0E2036", "bandimgop": ".62", "bandimgfilter": "filter:saturate(.72) contrast(1.02);",
             "bandoverlay": ("linear-gradient(to top,rgba(14,32,54,.94) 0%,rgba(18,40,63,.6) 46%,"
                             "rgba(27,58,92,.52) 100%)"),
+            # B안 CSS 안에 박혀 있던 파생 색 — 단일 모드에서는 브랜드 컬러에서 다시 계산한다
+            "topstripbg": "#12283F", "topdot": "#9EC3E8", "topdotring": "rgba(158,195,232,.18)",
+            "hdborder": "rgba(27,58,92,.18)",
+            "ask1": "#E7EEF5", "ask2": "#F5F8FB", "ask3": "#E3EBF3", "askborder": "rgba(27,58,92,.18)",
+            "todaybg": "#E7EDF4", "todayfg": "#12283F", "shadowrgb": "18,40,63",
         },
         "hero_word": {"vw": 7.2, "max": 150},
         "motion": {"staggerMs": 80, "revealDistance": 30, "revealDuration": 880, "lerp": 0.085,
@@ -827,6 +835,10 @@ CONCEPTS: list[dict] = [
             "bandbg": "#2A1E17", "bandimgop": ".58", "bandimgfilter": "filter:sepia(.2) saturate(.85);",
             "bandoverlay": ("linear-gradient(to top,rgba(42,30,23,.9) 0%,rgba(42,30,23,.44) 46%,"
                             "rgba(58,42,30,.5) 100%)"),
+            # C안 CSS 안에 박혀 있던 파생 색 — 단일 모드에서는 브랜드 컬러에서 다시 계산한다
+            "ask1": "#F3EAE0", "ask2": "#FAF6F0", "ask3": "#F0E6DA", "askborder": "rgba(138,86,56,.16)",
+            "todaybg": "#F4E9DE", "todayfg": "#6B3F28", "shadowrgb": "107,63,40",
+            "caprgb": "43,33,27", "figbg": "#2A1E17",
         },
         "hero_word": {"vw": 5.6, "max": 104},
         "webfont": ("https://fonts.googleapis.com/css2?"
@@ -843,9 +855,9 @@ CONCEPTS: list[dict] = [
 
 
 def concept_css(concept: dict) -> str:
-    """concept.css 한 장 = 색 토큰 + 공통 보정 + 컨셉별 손질."""
+    """concept.css 한 장 = 색 토큰 + 공통 보정 + 컨셉별 손질(+ 단일 모드 밀도 보정)."""
     t = concept["tokens"]
-    body = CONCEPT_CSS_TOKENS
+    body = CONCEPT_CSS_TOKENS + concept["css"] + concept.get("hero_css", "")
     for token, key in (
         ("@NAME@", "name"), ("@LABEL@", "label"),
         ("@PAPER@", "paper"), ("@PAPER2@", "paper2"), ("@PAPER3@", "paper3"),
@@ -857,9 +869,17 @@ def concept_css(concept: dict) -> str:
         ("@VEIL@", "veil"), ("@BANDBG@", "bandbg"),
         ("@BANDIMGOP@", "bandimgop"), ("@BANDIMGFILTER@", "bandimgfilter"),
         ("@BANDOVERLAY@", "bandoverlay"),
+        ("@TOPSTRIPBG@", "topstripbg"), ("@TOPDOTRING@", "topdotring"), ("@TOPDOT@", "topdot"),
+        ("@HDBORDER@", "hdborder"),
+        ("@ASK1@", "ask1"), ("@ASK2@", "ask2"), ("@ASK3@", "ask3"), ("@ASKBORDER@", "askborder"),
+        ("@TODAYBG@", "todaybg"), ("@TODAYFG@", "todayfg"),
+        ("@SHADOWRGB@", "shadowrgb"), ("@CAPRGB@", "caprgb"), ("@FIGBG@", "figbg"),
     ):
-        body = body.replace(token, concept[key] if key in concept else t[key])
-    return body + concept["css"] + concept.get("hero_css", "")
+        if key in concept:
+            body = body.replace(token, str(concept[key]))
+        elif key in t:
+            body = body.replace(token, str(t[key]))
+    return body + concept.get("extra_css", "")
 
 # ────────────────────────── 공개 데모 표시 (--demo) ──────────────────────────
 # 데모 생성물은 '실제 병원 사이트'로 오해되지 않아야 한다(ChatGPT 검토 3-1).
@@ -1136,6 +1156,254 @@ def choose_palette(model_brief: dict, enrich: dict) -> tuple[dict, str]:
     return palette_from(TEMPLATE_ACCENT), "기본 슬레이트 그린"
 
 
+# ────────────────────────── 단일 모드: 온보딩 스타일 → 레이아웃 자동 선택 ──────────────────────────
+# --mode single 도 고객의 스타일 진단 6축·분위기·기피 문구를 읽어 세 레이아웃(A·B·C) 중
+# 하나를 고른 뒤, 그 레이아웃의 뼈대·히어로 연출·타이포·모션으로 생성한다.
+# 포인트 컬러 계열 토큰은 고른 레이아웃의 중성 토큰 위에 브랜드 컬러로 갈아 끼운다.
+
+# 폼의 실제 키(camelCase)와 예전/다른 이름(snake_case)을 모두 받는다.
+STYLE_AXES = {
+    "simpleElaborate": ("simpleElaborate", "simple_elaborate"),
+    "monochromeColorful": ("monochromeColorful", "monochrome_colorful"),
+    "spaceDense": ("spaceDense", "space_dense", "density"),
+    "textImage": ("textImage", "text_image", "text_image_ratio"),
+    "fontModernEmotional": ("fontModernEmotional", "font_modern_emotional", "title_font"),
+    "staticDynamic": ("staticDynamic", "static_dynamic", "motion_amount"),
+}
+WARM_TONES = ("따뜻", "편안", "포근", "친근", "다정", "부드러", "감성", "자연", "온화", "아늑")
+TRUST_TONES = ("신뢰", "전문", "차분", "단정", "깔끔", "세련", "정돈")
+DARK_AVOID = ("어둡", "무거", "다크")
+
+
+def read_style_scores(brief: dict) -> dict[str, float]:
+    """design.style_diagnosis.answers → {축이름: 1~5점} (없는 축은 생략)."""
+    out: dict[str, float] = {}
+    answers = dig(brief, "design", "style_diagnosis", "answers", default=[]) or []
+    for answer in answers:
+        if not isinstance(answer, dict):
+            continue
+        key = str(answer.get("key") or "")
+        val = answer.get("score", answer.get("value"))
+        try:
+            num = float(val)
+        except (TypeError, ValueError):
+            continue
+        for canon, names in STYLE_AXES.items():
+            if key in names:
+                out[canon] = num
+                break
+    return out
+
+
+def style_signals(brief: dict) -> dict:
+    """스타일 진단 점수 + 분위기 키워드 + 기피 문구를 해석한 신호."""
+    scores = read_style_scores(brief)
+    tones = [t for t in (dig(brief, "design", "tone", default=[]) or []) if isinstance(t, str)]
+    avoid = clean(dig(brief, "design", "avoid"))
+    return {
+        "answered": bool(scores),
+        "scores": scores,
+        "tones": tones,
+        "warm": [w for w in WARM_TONES if any(w in t for t in tones)],
+        "trust": [w for w in TRUST_TONES if any(w in t for t in tones)],
+        "dark_avoid": [w for w in DARK_AVOID if w in avoid],
+    }
+
+
+def layout_scores_for_brief(brief: dict) -> tuple[dict, dict, dict]:
+    """온보딩 스타일 진단 6축 + 분위기/기피 → A·B·C 레이아웃 점수와 근거.
+
+    각 레이아웃이 잘 맞는 입력에 점수를 주고, 반대되는 입력에는 감점한다.
+      A 에디토리얼   — 심플·여백·정적·무채색·텍스트 중심
+      B 모던 스플릿 — 모던·고딕 제목·높은 밀도·화려·신뢰·동적
+      C 웜 매거진   — 감성·세리프 제목·여백·동적·따뜻한 분위기·이미지 중심
+    """
+    sig = style_signals(brief)
+    s = sig["scores"]
+
+    def v(key: str) -> float:
+        return float(s.get(key, 3))
+
+    serif = v("fontModernEmotional") >= 4
+    modern = v("fontModernEmotional") <= 2
+    airy = v("spaceDense") <= 2
+    dense = v("spaceDense") >= 4
+    minimal = v("simpleElaborate") <= 2
+    bold = v("simpleElaborate") >= 4
+    muted = v("monochromeColorful") <= 2
+    colorful = v("monochromeColorful") >= 4
+    texty = v("textImage") <= 2
+    photoy = v("textImage") >= 4
+    calm = v("staticDynamic") <= 2
+    dynamic = v("staticDynamic") >= 4
+    warm, trust, dark_avoid = bool(sig["warm"]), bool(sig["trust"]), bool(sig["dark_avoid"])
+
+    sc = {"a": 0.0, "b": 0.0, "c": 0.0}
+    why: dict[str, list[str]] = {"a": [], "b": [], "c": []}
+
+    def add(key: str, pts: float, label: str) -> None:
+        sc[key] += pts
+        why[key].append(f"{label} {pts:+g}")
+
+    # A — 에디토리얼 풀블리드
+    if minimal:
+        add("a", 2.0, "심플·미니멀")
+    if airy:
+        add("a", 1.5, "여백 중심")
+    if calm:
+        add("a", 1.5, "정적·차분")
+    if muted:
+        add("a", 1.0, "무채색")
+    if texty:
+        add("a", 1.0, "텍스트 중심")
+    if modern:
+        add("a", 0.5, "모던·고딕 제목")
+    if dynamic:
+        add("a", -1.0, "동적·생동감")
+    # B — 모던 클리닉 스플릿
+    if modern:
+        add("b", 2.5, "모던·고딕 제목")
+    if dense:
+        add("b", 1.5, "정보 밀도 높음")
+    if bold:
+        add("b", 1.5, "화려·임팩트")
+    if texty:
+        add("b", 1.0, "텍스트 중심")
+    if trust:
+        add("b", 1.5, "분위기 " + "·".join(sig["trust"]))
+    if dynamic:
+        add("b", 1.0, "동적·생동감")
+    if colorful:
+        add("b", 0.5, "컬러풀")
+    if warm:
+        add("b", -1.0, "따뜻한 분위기")
+    if dark_avoid:
+        add("b", -2.5, "기피(어둡·무거움)")
+    # C — 웜 내추럴 매거진
+    if serif:
+        add("c", 2.5, "감성·세리프 제목")
+    if dynamic:
+        add("c", 1.0, "동적·생동감")
+    if airy:
+        add("c", 1.0, "여백 중심")
+    if warm:
+        add("c", 2.0, "분위기 " + "·".join(sig["warm"]))
+    if photoy:
+        add("c", 1.5, "이미지 중심")
+    if colorful:
+        add("c", 0.5, "컬러풀")
+    if bold:
+        add("c", 0.5, "화려·임팩트")
+    if trust:
+        add("c", 0.5, "분위기 " + "·".join(sig["trust"]))
+    return sc, why, sig
+
+
+def choose_layout_for_brief(brief: dict) -> tuple[dict, dict]:
+    """온보딩 스타일 → 레이아웃(concept) 하나 선택. 반환: (concept, info).
+
+    동점이면 B → C → A 순. A는 TU치과 원본 뼈대라 기본값으로 밀지 않는다.
+    화면에 쓰는 포인트 컬러 계열 토큰은 이어서 concept_with_brief_palette()가 브랜드 컬러로 바꾼다.
+    """
+    sc, why, sig = layout_scores_for_brief(brief)
+    order = ["b", "c", "a"]
+    best = max(order, key=lambda k: sc[k])
+    base = next(c for c in CONCEPTS if c["key"] == best)
+    if not sig["answered"]:
+        reason = "스타일 진단 응답 없음 → 기본값 B(모던 클리닉 스플릿)"
+    else:
+        parts = " · ".join(why[best]) or "뚜렷한 방향 없음(중간값)"
+        reason = (f"{parts} → {best.upper()} {base['label']} "
+                  f"(점수 A {sc['a']:g} · B {sc['b']:g} · C {sc['c']:g})")
+    concept = dict(base)
+    concept["tokens"] = dict(base["tokens"])
+    concept["layout_reason"] = reason
+    concept["layout_scores"] = {k: round(sc[k], 2) for k in ("a", "b", "c")}
+    info = {
+        "key": best, "label": base["label"], "name": base["name"],
+        "hero_stage": base.get("hero_stage"), "hero_stage_name": base.get("hero_stage_name"),
+        "hero_stage_note": base.get("hero_stage_note"),
+        "reason": reason,
+        "scores": concept["layout_scores"],
+        "signals": {k: sig[k] for k in ("scores", "tones", "warm", "trust", "dark_avoid")},
+    }
+    return concept, info
+
+
+def _rgb_csv(hexcolor: str) -> str:
+    r, g, b = hex_to_rgb(hexcolor)
+    return f"{r},{g},{b}"
+
+
+def _is_dark(hexcolor: str) -> bool:
+    r, g, b = hex_to_rgb(hexcolor)
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) < 128
+
+
+def single_density_css(key: str, style_scores: dict) -> str:
+    """단일 모드 — 온보딩 '화면 밀도(spaceDense)'에 맞춰 섹션 세로 여백을 조절한다.
+    밀도 값은 concept.css 끝에 :root{--density} 로 붙고, 컨셉 CSS의 세로 여백이 이를 곱한다."""
+    sd = (style_scores or {}).get("spaceDense")
+    if sd is None:
+        return ""
+    if sd <= 2:
+        factor, label = 1.15, "여백 중심"
+    elif sd >= 4:
+        factor, label = 0.86, "정보 밀도 높음"
+    else:
+        return ""
+    css = (f"\n/* 4. 밀도 — 온보딩 스타일 진단 '화면 밀도' {label}({sd:g}/5) → 섹션 세로 여백 ×{factor} */\n"
+           f":root{{--density:{factor}}}\n")
+    if key in ("b", "c"):
+        # B·C는 FAQ·오시는 길 구획을 tu.css 원문 여백 그대로 쓰므로 함께 보정한다
+        css += (".tu-faq{padding-top:calc(clamp(64px,8vw,112px) * var(--density,1))}\n"
+                ".tu-visit{padding-top:calc(clamp(64px,8vw,112px) * var(--density,1));"
+                "padding-bottom:calc(clamp(72px,9vw,120px) * var(--density,1))}\n")
+    return css
+
+
+def concept_with_brief_palette(concept: dict, palette: dict, palette_reason: str,
+                               style_scores: dict) -> dict:
+    """고른 레이아웃의 중성 토큰(바탕·먹·선)은 그대로 두고, 포인트 컬러 계열만
+    온보딩의 브랜드 컬러(또는 스타일 진단에서 고른 팔레트)로 갈아 끼운다.
+    컨셉 CSS 안의 하드코드 색(밴드·질문 띠·오늘 진료칩·그림자)도 같은 색에서 파생시킨다."""
+    c = dict(concept)
+    t = dict(concept["tokens"])
+    accent, accent2 = palette["accent"], palette["accent2"]
+    deep, soft = palette["deep"], palette["soft"]
+    prgb, argb, drgb = hex_to_rgb(t["paper"]), hex_to_rgb(accent), hex_to_rgb(deep)
+    t.update({"accent": accent, "accent2": accent2, "deep": deep, "soft": soft})
+    # 사진 밴드 — 원래 어두운 밴드(B·C)만 깊은 포인트 컬러로. A의 밝은 밴드는 그대로 둔다.
+    if _is_dark(t["bandbg"]):
+        t["bandbg"] = deep
+        t["bandoverlay"] = (
+            f"linear-gradient(to top,rgba({drgb[0]},{drgb[1]},{drgb[2]},.94) 0%,"
+            f"rgba({drgb[0]},{drgb[1]},{drgb[2]},.62) 46%,"
+            f"rgba({argb[0]},{argb[1]},{argb[2]},.52) 100%)")
+    if "topstripbg" in t:          # B — 상단 띠·헤더 선
+        t["topstripbg"] = deep
+        t["topdot"] = accent2
+        t["topdotring"] = f"rgba({_rgb_csv(accent2)},.18)"
+        t["hdborder"] = f"rgba({argb[0]},{argb[1]},{argb[2]},.18)"
+    if "ask1" in t:                # B·C — 질문 띠·오늘 진료칩·그림자
+        t["ask1"] = rgb_to_hex(mix(prgb, argb, .08))
+        t["ask2"] = rgb_to_hex(mix(prgb, argb, .02))
+        t["ask3"] = rgb_to_hex(mix(prgb, argb, .13))
+        t["askborder"] = f"rgba({drgb[0]},{drgb[1]},{drgb[2]},.16)"
+        t["todaybg"] = soft
+        t["todayfg"] = deep
+        t["shadowrgb"] = f"{drgb[0]},{drgb[1]},{drgb[2]}"
+    if "figbg" in t:               # C — 밴드 사진 뒤 흰 테
+        t["figbg"] = deep
+    c["tokens"] = t
+    c["palette_reason"] = palette_reason
+    c["from_brief"] = True
+    extra = single_density_css(c.get("key", ""), style_scores or {})
+    if extra:
+        c["extra_css"] = extra
+    return c
+
+
 def split_two_lines(text: str, limit: int = 22) -> str:
     """긴 문장을 뜻이 끊기는 지점에서 두 줄로 나눈다(<br>)."""
     text = clean(text)
@@ -1365,7 +1633,7 @@ def build_model(brief: dict, enrich: dict, concept: dict | None = None, demo: bo
     if concept:
         t = concept["tokens"]
         palette = {"accent": t["accent"], "accent2": t["accent2"], "deep": t["deep"], "soft": t["soft"]}
-        palette_reason = f"{concept['name']} — 컨셉 고정 팔레트"
+        palette_reason = concept.get("palette_reason") or f"{concept['name']} — 컨셉 고정 팔레트"
     else:
         palette, palette_reason = choose_palette(brief, enrich)
 
@@ -1666,9 +1934,22 @@ def patch_motion(out: Path, m: dict) -> list[str]:
     """assets/motion.js 의 MOTION_CONFIG 숫자를 덮어쓴다.
 
     컨셉 시안: concept['motion'] 값 그대로(세 안의 움직임이 실제로 달라진다).
-    단일 시안: 온보딩 4단계 '움직임'을 정적(1~2)으로 고른 경우만 조용하게.
+    단일 모드(concept['from_brief']): 고른 레이아웃의 motion 을 쓰되,
+      온보딩 '움직임' 이 정적·차분(1~2)이면 등장 거리·간격을 줄여 조용하게 만든다.
     """
     target = dict(((m.get("concept") or {}).get("motion") or {}))
+    if target and (m.get("concept") or {}).get("from_brief"):
+        sd = (m.get("style_scores") or {}).get("staticDynamic")
+        if sd is not None and float(sd) <= 2:
+            target = dict(
+                target,
+                staggerMs=max(40, round(target["staggerMs"] * 0.7)),
+                revealDistance=max(6, round(target["revealDistance"] * 0.5)),
+                revealDuration=round(target["revealDuration"] * 0.9),
+                bandBg=max(2, round(target["bandBg"] * 0.5)),
+                bandText=max(2, round(target["bandText"] * 0.5)),
+                figure=max(2, round(target["figure"] * 0.5)),
+            )
     if not target:
         score = (m["style_scores"] or {}).get("staticDynamic") or 3
         if score <= 2:
@@ -3043,8 +3324,8 @@ A안만 `hero.enabled: false` 입니다 — 데스크톱에서도 히어로를 �
 | `trust.customer_concerns` | FAQ 질문 순서 |
 | `materials.partial.pricing·policies·process` | 소개 · 오시는 길 · FAQ |
 | `content.must_know` | FAQ 비용 답변 |
-| `design.tone` / `style_diagnosis` | 포인트 컬러 후보와 모션 강도 (3안 모드에서는 컨셉이 우선) |
-| `design.avoid` | 리포트에만 남김 (화면 자동 적용 없음) |
+| `design.tone` / `style_diagnosis` | 3안 모드: 컨셉이 우선. 단일 모드: `choose_layout_for_brief()` 가 레이아웃(A·B·C)·히어로 연출·타이포·모션을 고르고, `choose_palette()` 가 포인트 컬러 후보를 고릅니다. `spaceDense` 는 섹션 여백(`--density`), `staticDynamic` 1~2 는 모션 강도를 줄입니다 |
+| `design.avoid` | 단일 모드: '어둡·무거' 류 기피 문구가 있으면 어두운 B 레이아웃을 감점. 그 외에는 리포트에만 남김 |
 
 생성된 FAQ:
 
@@ -3073,7 +3354,7 @@ python3 generate_from_onboarding.py \\
   --out ../site-3way
 ```
 
-`--mode single` 로 부르면 예전처럼 한 벌만(`site-out/`) 만듭니다.
+`--mode single` 로 부르면 한 벌만(`site-out/`) 만듭니다. 이때도 온보딩의 스타일 진단 6축(`staticDynamic`·`monochromeColorful`·`simpleElaborate`·`spaceDense`·`textImage`·`fontModernEmotional`)과 분위기(`design.tone`)·기피(`design.avoid`)를 읽어 `choose_layout_for_brief()` 가 **A·B·C 중 레이아웃 하나를 골라**(동점이면 B → C → A, A는 TU치과 원본 뼈대라 기본값으로 밀지 않음) 그 뼈대·히어로 연출·타이포·모션으로 생성합니다. 포인트 컬러 계열 토큰은 고른 레이아웃의 중성 토큰 위에 브랜드 컬러(`brand_element_other` 의 `#RRGGBB` → 없으면 `choose_palette()`)로 갈아 끼우고, `spaceDense`(여백 중심 1~2 / 밀도 높음 4~5)면 `:root{{--density}}` 로 섹션 세로 여백을 조절합니다.
 
 `--demo on|off` 는 공개 데모 표시를 켜고 끕니다(기본 `auto` = three:on / single:off).
 켜면 모든 페이지에 `noindex`·`og:image`(`assets/img/og-preview.jpg`)가 들어가고,
@@ -3095,6 +3376,7 @@ python3 generate_from_onboarding.py \\
 | B·C 섹션 배치(카드 그리드·정보 카드) | `_layout_b()` · `_layout_c()` + `b-svc`·`b-info`·`c-svc`·`c-story-list` CSS |
 | 하위 페이지 머리 사진 | `PHEAD_PHOTOS` |
 | 모바일 첫 화면(H1·CTA) 위치 | `CONCEPT_CSS_A` 의 `@media (max-width:900px)` 블록 |
+| 단일 모드 레이아웃 자동 선택 | `choose_layout_for_brief()` · `layout_scores_for_brief()` · `concept_with_brief_palette()` · `single_density_css()` |
 | 움직임 줄이기 밴드 톤 | `CONCEPT_CSS_A` 의 `@media (prefers-reduced-motion: reduce)` |
 | 공유 이미지 | `write_og_image()` |
 
@@ -3125,6 +3407,7 @@ python3 generate_from_onboarding.py \\
 | 보고 싶은 것 | 위치 |
 | --- | --- |
 | 3안 정의(색·모션·카피 요약) | `CONCEPTS` (파일 위쪽) |
+| 단일 모드 레이아웃 자동 선택(점수 매핑) | `read_style_scores()` · `layout_scores_for_brief()` · `choose_layout_for_brief()` · `concept_with_brief_palette()` |
 | 컨셉별 CSS | `CONCEPT_CSS_TOKENS` · `CONCEPT_CSS_A/B/C` · `concept_css()` |
 | B·C 레이아웃 뼈대 | `restructure()` · `_layout_b()` · `_layout_c()` · `_b_hero()` · `_c_hero()` |
 | 색 치환 | `palette_from()` · `patch_colors()` |
@@ -3238,10 +3521,18 @@ def main() -> int:
     if args.mode == "single":
         out = Path(args.out) if args.out else here / "site-out"
         report_path = Path(args.report) if args.report else here / "generation-report.json"
-        m = build_model(brief, enrich, demo=demo)
+        # 단일 모드도 온보딩 스타일(6축·분위기·기피)으로 레이아웃·히어로 연출·타이포·모션을 고른다.
+        # 고른 레이아웃의 중성 토큰 위에 온보딩의 브랜드 컬러를 포인트 컬러로 갈아 끼운다.
+        concept, layout = choose_layout_for_brief(brief)
+        palette, palette_reason = choose_palette(brief, enrich)
+        concept = concept_with_brief_palette(concept, palette, palette_reason, read_style_scores(brief))
+        m = build_model(brief, enrich, concept, demo=demo)
+        print(f"· 레이아웃: {layout['name']} — {layout['reason']}")
+        print(f"· 연출    : {layout.get('hero_stage_name')} ({layout.get('hero_stage')})")
         print(f"· 색      : {m['palette']['accent']} ({m['palette_reason']})")
         print(f"· FAQ     : {len(m['faq'])}건")
         report = generate_site(template, out, m)
+        report["layout"] = layout
         report["brief"] = str(brief_path)
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"· 리포트 : {report_path}")
