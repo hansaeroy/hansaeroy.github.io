@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>하남미소치과의원 | 하남 미사 임플란트·교정·예방 치과</title>
-  <meta name="description" content="하남 미사 미사강변대로 210, 3층 하남미소치과의원. 상담 때 구강 사진을 같이 보며 어디가 어떻게 안 좋은지 하나씩 짚어 드립니다. 임플란트·교정·충치 치료·예방 스케일링.">
-  <meta property="og:title" content="하남미소치과의원 — 사진을 같이 봅니다">
-  <meta property="og:description" content="하남 미사 치과. 상담 때 구강 사진을 함께 보고, 치료 기간과 총액을 적어 드린 뒤에 결정하세요.">
+  <meta name="description" content="하남 미사 미사강변대로 210, 3층 하남미소치과의원. 임플란트 상담 때 구강 사진을 같이 보며 어디가 어떻게 안 좋은지 짚어 드리고, 기간과 비용을 적어 드립니다.">
+  <meta property="og:title" content="하남미소치과의원 — 임플란트, 미뤄 두셨다면 사진부터 같이 봅시다">
+  <meta property="og:description" content="하남 미사 치과. 구강 사진을 함께 보고 어디가 어떻게 안 좋은지 짚어 드린 뒤, 기간과 비용을 적어 드립니다.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#1E6B52">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/css/main.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -25,7 +25,7 @@
     <div class="site-header__inner">
       <a class="brand" href="#top" aria-label="하남미소치과의원, 맨 위로">
         <svg class="brand__mark" viewBox="0 0 32 36" aria-hidden="true" focusable="false">
-          <path d="M16 3.5C10.2 3.5 5.2 6.9 5.2 12.8c0 3.9 1.6 6.4 2.8 10 1 3.1 1.6 9.2 4.1 9.2 2.2 0 2.4-5.7 3.9-5.7s1.7 5.7 3.9 5.7c2.5 0 3.1-6.1 4.1-9.2 1.2-3.6 2.8-6.1 2.8-10C26.8 6.9 21.8 3.5 16 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M16 3.5C10.2 3.5 5.2 6.9 5.2 12.8c0 3.9 1.6 6.4 2.8 10 1 3.1 1.6 9.2 4.1 9.2 2.2 0 2.4-5.7 3.9-5.7s1.7 5.7 3.9 5.7c2.5 0 3.1-6.1 4.1-9.2 1.2-3.6 2.8-6.1 2.8-10C26.8 6.9 21.8 3.5 16 3.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
         </svg>
         <span class="brand__text">
           <span class="brand__ko">하남미소치과의원</span>
@@ -34,9 +34,9 @@
       </a>
 
       <nav class="site-nav" aria-label="주요 메뉴">
-        <a href="#concerns">상담 이야기</a>
         <a href="#method">상담 방식</a>
-        <a href="#treatments">진료 안내</a>
+        <a href="#treatments">진료</a>
+        <a href="#process">진료 순서</a>
         <a href="#pricing">비용</a>
         <a href="#visit">오시는 길</a>
       </nav>
@@ -48,159 +48,182 @@
         </button>
       </div>
     </div>
-    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+    <span class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></span>
 
     <div class="mobile-menu" id="mobileMenu" hidden>
-      <nav aria-label="모바일 메뉴">
-        <a href="#concerns">상담 이야기</a>
+      <nav class="mobile-menu__nav" aria-label="모바일 메뉴">
         <a href="#method">상담 방식</a>
-        <a href="#process">진행 순서</a>
-        <a href="#treatments">진료 안내</a>
+        <a href="#aftercare">치료 후</a>
+        <a href="#treatments">진료</a>
+        <a href="#process">진료 순서</a>
         <a href="#pricing">비용</a>
+        <a href="#faq">자주 묻는 질문</a>
         <a href="#visit">오시는 길</a>
       </nav>
       <div class="mobile-menu__foot">
-        <button type="button" class="btn btn--primary btn--wide js-kakao">카톡 상담</button>
+        <button type="button" class="btn btn--primary btn--lg btn--wide js-kakao">카톡 상담</button>
         <a class="mobile-menu__tel" href="tel:031-791-0000">031-791-0000</a>
+        <p class="mobile-menu__hours">평일 09:30–19:00 · 토요일 09:30–14:00<br>점심 13:00–14:00 · 일·공휴일 휴진</p>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- 01 · 첫 화면 -->
+    <!-- 첫 화면 · Shrinking Hero -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <figure class="hero__media">
-        <img src="assets/img/hero-consult-room.jpg" alt="큰 창으로 햇빛이 들어오는 하남미소치과의원 상담실과 진료실" width="1344" height="756" fetchpriority="high" decoding="async">
-      </figure>
-      <div class="hero__panel">
-        <p class="eyebrow hero-rise" style="--hd:.15s">하남 미사 · 미사강변대로 210, 3층</p>
-        <h1 class="hero__title" id="hero-title">
-          <span class="line"><span style="--i:0">사진을 같이 봅니다.</span></span>
-          <span class="line"><span style="--i:1">어디가 아픈지,</span></span>
-          <span class="line"><span style="--i:2">먼저 알려 드립니다.</span></span>
-        </h1>
-        <p class="hero__lead hero-rise" style="--hd:.7s">임플란트·교정이 필요하다는 말을 듣고 미뤄 두셨다면, 상담 때 구강 사진부터 같이 보세요. 어디가 어떻게 안 좋은지 하나씩 짚어 드리고, 치료 기간과 총액을 적어 드립니다.</p>
-        <div class="hero__actions hero-rise" style="--hd:.85s">
-          <button type="button" class="btn btn--primary btn--lg js-kakao">카톡 상담</button>
-          <a class="btn btn--ghost btn--lg" href="tel:031-791-0000">031-791-0000</a>
-        </div>
-        <p class="hero__hours hero-rise" style="--hd:1s">평일 09:30–19:00 · 토요일 09:30–14:00 · 점심 13:00–14:00 · 일·공휴일 휴진</p>
+      <div class="hero__stage">
+        <figure class="hero__card" id="heroCard">
+          <img class="hero__img" src="assets/img/hero-consult.jpg" alt="상담실에서 50대 환자분과 모니터에 띄운 구강 파노라마 사진을 함께 보고 있는 하남미소치과의원 원장" width="1344" height="756" fetchpriority="high" decoding="async">
+          <div class="hero__shade" aria-hidden="true"></div>
+
+          <div class="hero__content">
+            <p class="eyebrow eyebrow--light hero__eyebrow">하남 미사 · 미사역 4번 출구에서 도보 5분</p>
+            <h1 class="hero__title" id="hero-title">
+              <span class="line"><span class="line__in" style="--i:0">임플란트, <span class="nowrap">미뤄 두셨다면</span></span></span>
+              <span class="line"><span class="line__in" style="--i:1">사진부터 같이 봅시다</span></span>
+            </h1>
+            <p class="hero__lead">해야 한다는 말만 듣고 결정하지 못하셨다면, 구강 사진을 같이 보며 어디가 어떻게 안 좋은지 짚어 드립니다. 기간과 비용을 적어 드린 다음에 정하셔도 됩니다.</p>
+            <div class="hero__actions">
+              <button type="button" class="btn btn--primary btn--lg js-kakao">카톡 상담</button>
+              <a class="hero__tel" href="tel:031-791-0000">전화 031-791-0000</a>
+            </div>
+            <p class="hero__micro">상담만 받고 가셔도 됩니다 · <span class="nowrap">평일 09:30–19:00</span> · <span class="nowrap">토요일 09:30–14:00</span></p>
+          </div>
+
+          <div class="hero__badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120" focusable="false">
+              <defs>
+                <path id="badgeCircle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"></path>
+              </defs>
+              <text><textPath href="#badgeCircle">HANAM MISO DENTAL CLINIC · MISA 5 MIN · </textPath></text>
+            </svg>
+            <span class="hero__badge-core">5분</span>
+          </div>
+        </figure>
+        <p class="hero__caption">— 상담실에서 모니터로 구강 사진을 함께 봅니다.</p>
       </div>
     </section>
 
-    <ul class="facts container" aria-label="한눈에 보는 병원 정보">
-      <li><span class="facts__k">위치</span><span class="facts__v">미사역 4번 출구에서 도보 5분</span></li>
-      <li><span class="facts__k">주차</span><span class="facts__v">건물 지하 2층 15대 · 진료 시 2시간 무료</span></li>
-      <li><span class="facts__k">진료 시간</span><span class="facts__v">평일 09:30–19:00 · 토 09:30–14:00</span></li>
-    </ul>
+    <!-- 한눈에 -->
+    <section class="facts" aria-label="한눈에 보는 병원 정보">
+      <ul class="facts__list container">
+        <li><span class="facts__k">위치</span><span class="facts__v">미사역 4번 출구에서 도보 5분</span></li>
+        <li><span class="facts__k">진료 시간</span><span class="facts__v"><span class="nowrap">평일 09:30–19:00</span> · <span class="nowrap">토요일 09:30–14:00</span></span></li>
+        <li><span class="facts__k">주차</span><span class="facts__v"><span class="nowrap">건물 지하 2층 15대</span> · <span class="nowrap">진료 받으시면 2시간 무료</span></span></li>
+        <li><span class="facts__k">대표원장</span><span class="facts__v">이하은</span></li>
+      </ul>
+    </section>
 
-    <!-- 02 · 걱정 -->
-    <section class="section" id="concerns" aria-labelledby="concerns-title">
-      <div class="container">
-        <header class="sec-head" data-reveal>
-          <p class="label">상담 이야기</p>
-          <div>
-            <h2 id="concerns-title">치과를 미뤄 두셨다면,<br>먼저 이런 걱정을 하십니다.</h2>
-            <p class="lead">상담실에서 가장 자주 듣는 세 가지 질문입니다. 하나씩 답해 드립니다.</p>
-          </div>
+    <!-- 걱정 -->
+    <section class="section concerns" id="concerns" aria-labelledby="concerns-title">
+      <div class="container concerns__grid">
+        <header class="concerns__head sticky-col" data-reveal>
+          <p class="eyebrow">상담실에서 가장 많이 듣는 말</p>
+          <h2 id="concerns-title">치과 오시기 전,<br>이런 걱정 하시죠.</h2>
+          <p class="lead">오래 참고 계신 분들이 상담에서 가장 먼저 꺼내는 말입니다. 하나씩 답해 드립니다.</p>
         </header>
 
-        <ol class="concerns">
+        <ol class="concerns__list">
           <li class="concern" data-reveal>
-            <p class="concern__q">“임플란트 기간이 길어질까 봐”</p>
-            <p class="concern__a">임플란트는 3D CT로 뼈 상태를 먼저 확인한 뒤 식립합니다. 상담부터 보철이 끝날 때까지 걸리는 기간을 단계별로 적어 드리니, 언제쯤 마치는지 미리 가늠하실 수 있습니다.</p>
+            <p class="concern__k">기간</p>
+            <p class="concern__q">“임플란트, 기간이 길어질까 봐”</p>
+            <p class="concern__a">3D CT로 뼈 상태를 먼저 확인한 뒤 식립합니다. 상담부터 보철이 끝날 때까지 걸리는 기간을 단계별로 적어 드리니, 언제쯤 마치는지 미리 가늠하실 수 있습니다.</p>
           </li>
           <li class="concern" data-reveal>
+            <p class="concern__k">비용</p>
             <p class="concern__q">“비용이 계속 늘어날까 봐”</p>
             <p class="concern__a">비급여 항목은 홈페이지 금액표와 같은 기준 금액으로 안내합니다. 치료 전에 총액과 횟수를 적어 드리고, 그 내용대로 진행합니다.</p>
           </li>
           <li class="concern" data-reveal>
+            <p class="concern__k">통증</p>
             <p class="concern__q">“치료가 아파서 못 버틸까 봐”</p>
-            <p class="concern__a">치료 전에 사진을 같이 보며 어디까지 치료할지 먼저 말씀드립니다. 치료 후에는 주의사항과 다음 내원일, 언제부터 밥을 드셔도 되는지까지 문자로 보내 드립니다.</p>
+            <p class="concern__a">어디가 아픈지, 어디까지 치료할지 사진으로 같이 확인합니다. 모르는 채로 치료대에 눕지 않으시도록, 먼저 설명드립니다.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 03 · 상담 방식 (사진을 같이 봅니다) -->
-    <section class="method" id="method" aria-labelledby="method-title">
-      <div class="method__grid">
-        <figure class="method__media" data-parallax>
-          <img src="assets/img/photo-consult.jpg" alt="치과의사가 모니터에 띄운 구강 파노라마 사진을 환자와 함께 보며 설명하는 모습" width="1344" height="756" loading="lazy" decoding="async">
-        </figure>
+    <!-- 상담 방식 -->
+    <section class="section section--tilt method" id="method" aria-labelledby="method-title">
+      <div class="container method__grid">
         <div class="method__body">
           <header class="method__head" data-reveal>
-            <p class="label">상담 방식</p>
-            <h2 id="method-title">같은 화면을 놓고<br>이야기합니다.</h2>
-            <p class="lead">모니터에 띄운 구강 사진을 환자분과 함께 봅니다. 어디가 어떻게 안 좋은지, 지금 상태가 어떤지 하나씩 짚어 드립니다. 설명을 다 들으신 다음에 치료 계획을 정합니다.</p>
+            <p class="eyebrow">상담 방식</p>
+            <h2 id="method-title">같은 화면을 놓고,<br>이야기합니다.</h2>
+            <p class="lead">모니터에 띄운 구강 사진과 CT를 환자분과 함께 봅니다. 어디가 어떻게 안 좋은지, 지금 상태가 어떤지 하나씩 짚어 드립니다. 설명을 다 들으신 다음에 치료 계획을 정합니다.</p>
           </header>
-          <ol class="method__steps">
+
+          <ul class="method__list">
             <li data-reveal>
-              <strong>사진으로 확인</strong>
-              <span>구강 사진과 CT를 같이 봅니다. 말로만 듣던 상태를 눈으로 확인하시게 됩니다.</span>
+              <span class="method__k">사진</span>
+              <div>
+                <h3>같이 봅니다</h3>
+                <p>구강 사진과 3D CT를 모니터에 띄워 놓고 같이 봅니다. 말로만 듣던 상태를 눈으로 확인하시게 됩니다.</p>
+              </div>
             </li>
             <li data-reveal>
-              <strong>계획을 적어 드림</strong>
-              <span>치료 기간, 총액, 횟수를 적어 드립니다.</span>
+              <span class="method__k">설명</span>
+              <div>
+                <h3>하나씩 짚어 드립니다</h3>
+                <p>어디가 어떻게 안 좋은지, 왜 치료가 필요한지 순서대로 설명합니다.</p>
+              </div>
             </li>
             <li data-reveal>
-              <strong>결정은 그다음</strong>
-              <span>설명을 이해하신 뒤에 정하셔도 됩니다.</span>
+              <span class="method__k">기록</span>
+              <div>
+                <h3>적어 드립니다</h3>
+                <p>치료 기간, 총액, 횟수를 적어 드립니다. 설명을 이해하신 뒤에 정하셔도 됩니다.</p>
+              </div>
             </li>
-          </ol>
+          </ul>
+        </div>
+
+        <figure class="method__media" data-reveal>
+          <div class="frame" data-parallax>
+            <img src="assets/img/consult-photo.jpg" alt="모니터에 띄운 구강 파노라마 사진을 손으로 짚어 설명하는 하남미소치과의원 원장과 그 화면을 함께 보는 환자분" width="1248" height="832" loading="lazy" decoding="async">
+          </div>
+          <figcaption>— 상담실에서 모니터로 구강 사진을 함께 봅니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 치료 후 (문장 스크럽 · 딥그린 밴드) -->
+    <section class="after" id="aftercare" aria-labelledby="after-title">
+      <div class="after__sticky">
+        <div class="after__inner container">
+          <div class="after__copy">
+            <p class="eyebrow eyebrow--light">치료 후</p>
+            <h2 class="after__title" id="after-title">
+              <span class="after__line"><span>밥은 언제부터</span></span>
+              <span class="after__line"><span>먹어도 되는지,</span></span>
+              <span class="after__line"><span>다음엔 언제 오는지.</span></span>
+            </h2>
+            <p class="after__lead">임플란트 치료 후 주의사항과 다음 내원일은 문자로 보내 드립니다. 집에 가서도 다시 확인할 수 있게 적어 드립니다.</p>
+            <ul class="after__list">
+              <li>치료 후 주의사항</li>
+              <li>다음 내원일</li>
+              <li>식사 가능 시점</li>
+            </ul>
+          </div>
+
+          <figure class="after__media">
+            <div class="frame">
+              <img src="assets/img/after-meal.jpg" alt="햇빛 드는 창가 식탁에 차려진 따뜻한 집밥" width="1152" height="864" loading="lazy" decoding="async">
+            </div>
+            <figcaption>— 치료가 끝난 날, 집에서의 첫 식사.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- 04 · 진행 순서 -->
-    <section class="section section--tint process" id="process" aria-labelledby="process-title">
+    <!-- 진료 안내 -->
+    <section class="section treatments" id="treatments" aria-labelledby="treatments-title">
       <div class="container">
         <header class="sec-head" data-reveal>
-          <p class="label">진행 순서</p>
-          <div>
-            <h2 id="process-title">카카오톡 상담부터<br>정기검사까지, 다섯 단계</h2>
-            <p class="lead">각 단계에서 무엇을 하는지 미리 알려 드립니다. 다음 내원일도 매번 문자로 남습니다.</p>
-          </div>
-        </header>
-
-        <ol class="process__list" data-stagger>
-          <li class="process__step" data-reveal>
-            <span class="process__num" aria-hidden="true">1</span>
-            <h3>카카오톡 상담</h3>
-            <p>궁금한 점을 먼저 남겨 주세요. 내원 전에 안내할 수 있는 것부터 말씀드립니다.</p>
-          </li>
-          <li class="process__step" data-reveal>
-            <span class="process__num" aria-hidden="true">2</span>
-            <h3>구강검진 · CT 촬영</h3>
-            <p>사진과 CT로 어디가 어떻게 안 좋은지 확인합니다.</p>
-          </li>
-          <li class="process__step" data-reveal>
-            <span class="process__num" aria-hidden="true">3</span>
-            <h3>치료 계획 · 비용 설명</h3>
-            <p>같이 사진을 보며 기간, 총액, 횟수를 적어 드립니다. 결정은 그다음입니다.</p>
-          </li>
-          <li class="process__step" data-reveal>
-            <span class="process__num" aria-hidden="true">4</span>
-            <h3>치료</h3>
-            <p>정해진 순서대로 진행하고, 매번 다음 내원일을 알려 드립니다.</p>
-          </li>
-          <li class="process__step" data-reveal>
-            <span class="process__num" aria-hidden="true">5</span>
-            <h3>정기검사</h3>
-            <p>치료가 끝난 뒤에도 정기적으로 확인합니다. 스케일링은 6개월마다 안내드립니다.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 05 · 진료 안내 -->
-    <section class="section" id="treatments" aria-labelledby="treatments-title">
-      <div class="container">
-        <header class="sec-head" data-reveal>
-          <p class="label">진료 안내</p>
-          <div>
-            <h2 id="treatments-title">임플란트부터<br>예방 스케일링까지</h2>
-            <p class="lead">어르신부터 직장인까지 편하게 오실 수 있는 동네 치과입니다. 네 가지 진료를 봅니다.</p>
+          <p class="eyebrow">진료 안내</p>
+          <div class="sec-head__body">
+            <h2 id="treatments-title">임플란트, 교정,<br>충치, 스케일링.</h2>
+            <p class="lead">어르신부터 직장인까지 편하게 오실 수 있는 동네 치과입니다. 하는 진료는 이렇게 정해져 있습니다.</p>
           </div>
         </header>
 
@@ -213,7 +236,7 @@
           <li class="treat__row" data-reveal>
             <h3 class="treat__name">치아교정</h3>
             <p class="treat__desc">치아 모형으로 최종 위치를 먼저 보여 드립니다. 어디까지 움직일지 확인한 뒤 방법을 정합니다.</p>
-            <span class="treat__meta">치아 모형으로 확인</span>
+            <span class="treat__meta">치아 모형으로 먼저</span>
           </li>
           <li class="treat__row" data-reveal>
             <h3 class="treat__name">충치 치료</h3>
@@ -227,129 +250,191 @@
           </li>
         </ul>
 
-        <figure class="treat__photo" data-reveal>
-          <img src="assets/img/clinic-room.jpg" alt="창가로 자연광이 드는 하남미소치과의원 진료실" width="1152" height="864" loading="lazy" decoding="async">
+        <figure class="treat__band" data-reveal>
+          <div class="frame" data-parallax>
+            <img src="assets/img/clinic-room.jpg" alt="창가로 자연광이 드는 하남미소치과의원 진료실과 초록색 치과 체어" width="1152" height="864" loading="lazy" decoding="async">
+          </div>
+          <figcaption>— 창가 진료실. 초록 체어로 진료합니다.</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- 06 · 치료 후 (밥 · 다음 내원일) -->
-    <section class="aftercare" id="aftercare" aria-labelledby="after-title">
-      <figure class="aftercare__media" data-parallax>
-        <img src="assets/img/after-meal.jpg" alt="햇빛 드는 창가 식탁에 차려진 따뜻한 집밥" width="1152" height="864" loading="lazy" decoding="async">
-      </figure>
-      <div class="aftercare__panel">
-        <header data-reveal>
-          <p class="label">치료 후</p>
-          <h2 id="after-title">언제 밥을 먹어도 되는지,<br>다음 내원일은 언제인지.</h2>
-          <p class="aftercare__lead">임플란트 치료 후 주의사항과 다음 내원일은 문자로 보내 드립니다. 집에 가서도 다시 확인할 수 있게 적어 드립니다.</p>
-        </header>
-        <ul class="aftercare__list" data-reveal>
-          <li>치료 후 주의사항</li>
-          <li>다음 내원일</li>
-          <li>식사 가능 시점</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 07 · 비용 -->
-    <section class="section section--tint" id="pricing" aria-labelledby="pricing-title">
+    <!-- 진행 순서 (계단식 타임라인) -->
+    <section class="section section--light process" id="process" aria-labelledby="process-title">
       <div class="container">
         <header class="sec-head" data-reveal>
-          <p class="label">비용</p>
-          <div>
-            <h2 id="pricing-title">치료 전에,<br>총액과 횟수를 적어 드립니다.</h2>
-            <p class="lead">상담에서 치료 계획을 적어 드릴 때 금액도 함께 적습니다.</p>
+          <p class="eyebrow">진행 순서</p>
+          <div class="sec-head__body">
+            <h2 id="process-title">처음 오신 날의<br>진료 순서.</h2>
+            <p class="lead">각 단계에서 무엇을 하는지 미리 알려 드립니다. 다음 내원일도 매번 문자로 남습니다.</p>
           </div>
         </header>
 
-        <dl class="fee-table">
-          <div class="fee-table__row" data-reveal>
-            <dt>비급여 항목</dt>
-            <dd>홈페이지 금액표와 같은 기준 금액으로 안내합니다.</dd>
-          </div>
-          <div class="fee-table__row" data-reveal>
-            <dt>치료 전 안내</dt>
-            <dd>치료 전에 총액과 횟수를 적어 드립니다.</dd>
-          </div>
-          <div class="fee-table__row" data-reveal>
-            <dt>보험 적용</dt>
-            <dd>정기검진과 스케일링은 보험 적용입니다.</dd>
-          </div>
-        </dl>
-        <p class="fee-note" data-reveal>항목별 기준 금액표는 병원 확정 후 이 자리에 게재됩니다.</p>
+        <ol class="steps" data-stagger>
+          <li class="step" data-reveal>
+            <p class="step__k">상담</p>
+            <h3>카카오톡 상담</h3>
+            <p>궁금한 점을 먼저 남겨 주세요. 내원 전에 안내할 수 있는 것부터 말씀드립니다.</p>
+          </li>
+          <li class="step" data-reveal>
+            <p class="step__k">검진</p>
+            <h3>구강검진 · CT 촬영</h3>
+            <p>사진과 CT로 어디가 어떻게 안 좋은지 확인합니다. 첫 내원 시 신분증을 가져와 주세요.</p>
+          </li>
+          <li class="step" data-reveal>
+            <p class="step__k">설명</p>
+            <h3>치료 계획 · 비용 설명</h3>
+            <p>같이 사진을 보며 기간, 총액, 횟수를 적어 드립니다. 결정은 여기서 하셔도 되고, 집에서 하셔도 됩니다.</p>
+          </li>
+          <li class="step" data-reveal>
+            <p class="step__k">치료</p>
+            <h3>치료</h3>
+            <p>정해진 순서대로 진행하고, 매번 다음 내원일을 알려 드립니다.</p>
+          </li>
+          <li class="step" data-reveal>
+            <p class="step__k">검사</p>
+            <h3>정기검사</h3>
+            <p>치료가 끝난 뒤에도 정기적으로 확인합니다. 스케일링은 6개월마다 안내드립니다.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- 08 · 병원 소개 -->
+    <!-- 비용 -->
+    <section class="section section--tint pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="container pricing__grid">
+        <header class="pricing__head sticky-col" data-reveal>
+          <p class="eyebrow">비용</p>
+          <h2 id="pricing-title">치료 전에,<br>총액과 횟수를<br>적어 드립니다.</h2>
+          <p class="lead">상담에서 치료 계획을 적어 드릴 때 금액과 횟수도 함께 적습니다. 비급여 항목은 홈페이지 금액표와 같은 기준 금액으로 안내합니다.</p>
+        </header>
+
+        <div class="pricing__body">
+          <dl class="fee">
+            <div class="fee__row" data-reveal>
+              <dt>비급여 항목</dt>
+              <dd>홈페이지 금액표와 같은 기준 금액으로 안내합니다.</dd>
+            </div>
+            <div class="fee__row" data-reveal>
+              <dt>치료 전 안내</dt>
+              <dd>치료 전에 총액과 횟수를 적어 드립니다.</dd>
+            </div>
+            <div class="fee__row" data-reveal>
+              <dt>보험 적용</dt>
+              <dd>정기검진과 스케일링은 보험 적용입니다.</dd>
+            </div>
+          </dl>
+          <p class="fee__note" data-reveal>항목별 비급여 기준 금액표는 병원 확정 후 이 자리에 게재됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 병원 소개 -->
     <section class="section clinic" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <header class="sec-head" data-reveal>
-          <p class="label">하남미소치과의원</p>
-          <div>
-            <h2 id="about-title">어르신도 직장인도<br>편하게 오시는 동네 치과입니다.</h2>
-            <p class="lead">하남시 미사·풍산·덕풍동에서, 서울 강동·송파에서도 오십니다. 임플란트, 교정, 충치 치료, 예방 스케일링을 진료합니다.</p>
-          </div>
+      <div class="container clinic__grid">
+        <header class="clinic__head" data-reveal>
+          <p class="eyebrow">하남미소치과의원</p>
+          <h2 id="about-title">어르신도,<br>퇴근길 직장인도.</h2>
         </header>
-
-        <div class="clinic__director" data-reveal>
-          <p class="clinic__role">대표원장</p>
-          <p class="clinic__name">이하은</p>
-          <p class="clinic__en">Hanam Miso Dental Clinic</p>
+        <div class="clinic__body" data-reveal>
+          <p class="clinic__lead">하남시 미사·풍산·덕풍동에서, 서울 강동·송파에서도 오십니다.</p>
+          <p>어르신부터 직장인까지 편하게 오실 수 있는 동네 치과입니다. 임플란트는 3D CT로 뼈 상태를 확인한 뒤 식립하고, 교정은 치아 모형으로 최종 위치를 먼저 보여 드립니다. 예방 스케일링은 6개월마다 받으시도록 안내합니다.</p>
+          <div class="director">
+            <p class="director__role">대표원장</p>
+            <p class="director__name">이하은</p>
+            <p class="director__en">Hanam Miso Dental Clinic</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 09 · 오시는 길 -->
-    <section class="section section--tint" id="visit" aria-labelledby="visit-title">
-      <div class="container">
-        <header class="sec-head" data-reveal>
-          <p class="label">오시는 길</p>
-          <div>
-            <h2 id="visit-title">미사역 4번 출구에서<br>도보 5분입니다.</h2>
-          </div>
-        </header>
-
-        <div class="visit__grid">
-          <div class="visit__info" data-reveal>
-            <p class="visit__addr">경기 하남시 미사강변대로 210, 3층</p>
-            <p class="visit__area">하남시 미사·풍산·덕풍동과 서울 강동·송파에서 오십니다.</p>
-            <p class="visit__tel"><a href="tel:031-791-0000">031-791-0000</a></p>
-            <p class="visit__links">
-              <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%ED%95%98%EB%82%A8%EC%8B%9C%20%EB%AF%B8%EC%82%AC%EA%B0%95%EB%B3%80%EB%8C%80%EB%A1%9C%20210" target="_blank" rel="noopener">네이버 지도에서 보기</a>
-              <a href="https://booking.naver.com/booking/13/bizes/2000222" target="_blank" rel="noopener">네이버 예약</a>
-              <a href="https://blog.naver.com/hanam-miso-dental" target="_blank" rel="noopener">네이버 블로그</a>
-            </p>
-          </div>
-
-          <div class="visit__hours" data-reveal>
-            <h3>진료시간</h3>
-            <dl>
-              <div><dt>평일</dt><dd>09:30 – 19:00</dd></div>
-              <div><dt>토요일</dt><dd>09:30 – 14:00</dd></div>
-              <div><dt>점심시간</dt><dd>13:00 – 14:00</dd></div>
-              <div><dt>일요일 · 공휴일</dt><dd>휴진</dd></div>
-              <div><dt>주차</dt><dd>건물 지하 2층 15대, 진료 받으시면 2시간 무료</dd></div>
-            </dl>
-          </div>
+    <!-- 오시는 길 -->
+    <section class="section section--light visit" id="visit" aria-labelledby="visit-title">
+      <div class="container visit__grid">
+        <div class="visit__info" data-reveal>
+          <p class="eyebrow">오시는 길</p>
+          <h2 id="visit-title">미사역 4번 출구에서<br>도보 5분입니다.</h2>
+          <p class="visit__addr">경기 하남시 미사강변대로 210, 3층</p>
+          <p class="visit__tel"><a href="tel:031-791-0000">031-791-0000</a></p>
+          <p class="visit__links">
+            <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%ED%95%98%EB%82%A8%EC%8B%9C%20%EB%AF%B8%EC%82%AC%EA%B0%95%EB%B3%80%EB%8C%80%EB%A1%9C%20210" target="_blank" rel="noopener">네이버 지도</a>
+            <a href="https://booking.naver.com/booking/13/bizes/2000222" target="_blank" rel="noopener">네이버 예약</a>
+            <a href="https://blog.naver.com/hanam-miso-dental" target="_blank" rel="noopener">네이버 블로그</a>
+          </p>
+          <ul class="visit__notes">
+            <li>첫 내원 시 신분증을 가져와 주세요.</li>
+            <li>예약 변경은 하루 전까지 카카오톡으로 부탁드립니다.</li>
+          </ul>
         </div>
 
-        <ul class="visit__notes" data-reveal>
-          <li>첫 내원 시 신분증을 가져와 주세요.</li>
-          <li>예약 변경은 하루 전까지 카카오톡으로 부탁드립니다.</li>
-          <li>치료 후 주의사항과 다음 내원일은 문자로 안내드립니다.</li>
-        </ul>
+        <div class="visit__hours" data-reveal>
+          <h3>진료 시간</h3>
+          <dl>
+            <div><dt>평일</dt><dd>09:30 – 19:00</dd></div>
+            <div><dt>토요일</dt><dd>09:30 – 14:00</dd></div>
+            <div><dt>점심시간</dt><dd>13:00 – 14:00</dd></div>
+            <div><dt>일요일 · 공휴일</dt><dd>휴진</dd></div>
+            <div><dt>주차</dt><dd>건물 지하 2층 15대, 진료 받으시면 2시간 무료</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
-    <!-- 10 · 마무리 CTA -->
-    <section class="cta-band" aria-labelledby="cta-title">
-      <div class="container cta-band__inner">
-        <h2 id="cta-title" data-reveal>궁금한 점이 있으시면,<br>먼저 카카오톡으로 말 걸어 주세요.</h2>
-        <p data-reveal>상담 예약, 치료 기간, 비용 문의 모두 이곳으로 받습니다.</p>
-        <div class="cta-band__actions" data-reveal>
-          <button type="button" class="btn btn--primary btn--lg js-kakao">카톡 상담</button>
-          <a class="btn btn--ghost btn--lg" href="tel:031-791-0000">031-791-0000</a>
+    <!-- 자주 묻는 질문 -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <header class="faq__head sticky-col" data-reveal>
+          <p class="eyebrow">자주 묻는 질문</p>
+          <h2 id="faq-title">궁금한 건,<br>먼저 물어보세요.</h2>
+          <p class="lead">답은 상담 때 더 자세히 드립니다. 카톡으로 미리 물어보셔도 됩니다.</p>
+        </header>
+
+        <div class="faq__list" data-reveal>
+          <details class="qa">
+            <summary>상담만 받고 그냥 나와도 되나요?</summary>
+            <p class="qa__a">네. 상담과 구강검진, 치료 계획 설명까지가 첫 방문입니다. 설명을 들으신 뒤에 치료 시점을 정하시면 됩니다.</p>
+          </details>
+          <details class="qa">
+            <summary>임플란트는 얼마나 걸리나요?</summary>
+            <p class="qa__a">3D CT로 뼈 상태를 확인한 뒤 식립합니다. 상담부터 보철이 끝날 때까지 걸리는 기간은 단계별로 적어 드립니다.</p>
+          </details>
+          <details class="qa">
+            <summary>치료비가 중간에 더 나오지 않을까요?</summary>
+            <p class="qa__a">치료 전에 총액과 횟수를 적어 드립니다. 비급여 항목은 홈페이지 금액표와 같은 기준 금액으로 안내합니다.</p>
+          </details>
+          <details class="qa">
+            <summary>치료가 아프지 않을까요?</summary>
+            <p class="qa__a">아픈 정도는 치료 부위와 범위에 따라 다릅니다. 상담 때 어디가 불편한지 듣고, 치료 순서와 범위를 먼저 설명드립니다.</p>
+          </details>
+          <details class="qa">
+            <summary>토요일에도 진료하나요?</summary>
+            <p class="qa__a">토요일은 오전 9시 30분부터 오후 2시까지 진료합니다. 일요일과 공휴일은 휴진합니다.</p>
+          </details>
+          <details class="qa">
+            <summary>주차는 가능한가요?</summary>
+            <p class="qa__a">건물 지하 2층에 15대를 주차할 수 있고, 진료 받으시면 2시간 무료입니다.</p>
+          </details>
+          <details class="qa">
+            <summary>스케일링은 보험이 되나요?</summary>
+            <p class="qa__a">정기검진과 스케일링은 보험 적용입니다. 6개월마다 받으시도록 안내합니다.</p>
+          </details>
+          <details class="qa">
+            <summary>첫 방문 때 뭘 가져가야 하나요?</summary>
+            <p class="qa__a">신분증을 가져와 주세요. 예약 변경은 하루 전까지 카카오톡으로 부탁드립니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 마무리 CTA -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container cta__inner">
+        <p class="eyebrow eyebrow--light" data-reveal>카카오톡 상담</p>
+        <h2 id="cta-title" data-reveal>오시기 전에 궁금한 것,<br>카톡으로 먼저 물어보세요.</h2>
+        <p data-reveal>상담 예약, 치료 기간, 비용 문의 모두 이곳으로 받습니다. 평일 09:30–19:00 · 토요일 09:30–14:00</p>
+        <div class="cta__actions" data-reveal>
+          <button type="button" class="btn btn--light btn--lg js-kakao">카톡 상담</button>
+          <a class="cta__tel" href="tel:031-791-0000">전화 031-791-0000</a>
         </div>
       </div>
     </section>
@@ -366,7 +451,8 @@
       <div>
         <p>평일 09:30 – 19:00 · 토요일 09:30 – 14:00</p>
         <p>점심시간 13:00 – 14:00 · 일요일·공휴일 휴진</p>
-        <p><a href="https://blog.naver.com/hanam-miso-dental" target="_blank" rel="noopener">네이버 블로그</a></p>
+        <p>주차 건물 지하 2층 15대 · 진료 받으시면 2시간 무료</p>
+        <p><a href="https://booking.naver.com/booking/13/bizes/2000222" target="_blank" rel="noopener">네이버 예약</a> · <a href="https://blog.naver.com/hanam-miso-dental" target="_blank" rel="noopener">네이버 블로그</a></p>
       </div>
     </div>
     <div class="container site-footer__bottom">
