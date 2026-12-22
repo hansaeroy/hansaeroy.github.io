@@ -1,6 +1,25 @@
-# 하남미소치과의원 — 재제작 시안 v4 (`custom-hanam-miso/`)
+# 하남미소치과의원 — 재제작 시안 v6 멀티페이지 (`custom-hanam-miso/`)
 
-> **v5 변경 (2026-12-22) — 섹션 제목 질문형 + 약속 문장은 부제로**
+> **v6 변경 (2026-12-22) — 원페이지 → 5페이지 멀티페이지**
+> 온보딩에 원페이지 요청이 없었는데도 한 페이지로 나온 것을 확인하고, v5의 디자인 시스템·Shrinking Hero·모션·컬러·폰트·v5 질문형 카피를 그대로 유지한 채 5개 HTML로 분리했습니다.
+>
+> | 페이지 | 파일 | 핵심 구성 |
+> | --- | --- | --- |
+> | 메인 | `index.html` | Shrinking Hero + 28초 회전 배지 · 걱정(`#concerns`) · 치료 후 문장 스크럽(`#aftercare`) · 진료 과목 요약(→ `treatments.html`) · 상담/진행/비용 요약 3행(→ `about.html#method`, `about.html#process`, `pricing.html`) · 핵심 FAQ 3개(→ `pricing.html#faq`) · CTA |
+> | 진료 안내 | `treatments.html` | 서브 히어로 `어떤 치료를 받을 수 있나요?` · 임플란트/치아교정/충치 치료/예방 스케일링 상세(`#implant` `#ortho` `#cavity` `#scaling`) · 창가 진료실 컷 · 치료 후 관리(`#aftercare`, 문자 안내·다음 내원일) · CTA |
+> | 병원 소개 | `about.html` | 서브 히어로 `어르신도, 퇴근길 직장인도.` · 대표원장 이하은(경력·자격은 확인 후 추가 안내) · 상담 방식 `무엇을 확인하나요?` / `사진을 같이 보고, 서면으로 남깁니다.` · 진행 순서 `어떤 과정으로 진행되나요?` / `처음 오신 날의 진료 순서입니다.` · CTA |
+> | 비용 안내 | `pricing.html` | 서브 히어로 `치료비는 언제 알 수 있나요?` / `치료 전에, 총액과 횟수를 적어 드립니다.` · 비급여 항목·보험 적용·금액표(병원 확정 후 게재) · FAQ 전체 7문항 아코디언 · CTA |
+> | 오시는 길 | `visit.html` | 서브 히어로 `미사역 4번 출구에서 도보 5분입니다.` · 주소·전화·진료시간·주차·준비물·예약 변경 · 네이버 지도/예약/블로그(플레이스 링크 없음, 지도는 주소 검색으로 연결) · CTA |
+>
+> - 공통: 헤더 5메뉴(홈·진료 안내·병원 소개·비용 안내·오시는 길) · 현재 페이지 `aria-current="page"` 활성 표시 · 모바일 메뉴 · 푸터 페이지 링크 · `카톡 상담` 토스트 · 모든 링크 상대 경로
+> - CSS 추가: `.sub-hero` · 활성 네비 · `.text-link`/`.more-row` · `.guide__*` · `.td*` · `.afterguide__*` · `.intro__*`/`.director__note` · `.mapcard`/`.btn--outline` · `.related` · `.footer-nav` (기존 `main.css` 값 변경 없음)
+> - `assets/js/main.js` 무수정. 기존 이미지 4장 그대로 재사용(메인은 hero-consult·after-meal, 진료 안내는 clinic-room·after-meal, 병원 소개는 consult-photo).
+> - 검증: `verify_custom_hanam_miso_mp.py` — 5페이지 × PC/모바일, `verify-report-local-mp.json` · `verify-report-live-mp.json` (fail 0)
+> - 스크린샷: `shots/mp-home-pc.png` · `shots/mp-home-mobile.png` · `shots/mp-treatments-mobile.png` · `shots/mp-about-mobile.png` · `shots/mp-pricing-mobile.png` · `shots/mp-visit-mobile.png` (+ PC 전체 컷 `shots/mp-*-pc.png`, 홈 첫 화면 `shots/mp-home-*-viewport.png`)
+>
+---
+
+## v5 변경 (2026-12-22) — 섹션 제목 질문형 + 약속 문장은 부제로
 > 실제 치과 6곳(티유·성누가·다올·서울부부·강서예·웰치과) 공통 패턴인 `큰 제목(h2)은 환자 질문형 · 병원 약속은 제목 아래 한 줄 부제`로 3곳을 수정했습니다.
 >
 > | 섹션 | 큰 제목 (h2) | 부제 (`.head-sub`) |

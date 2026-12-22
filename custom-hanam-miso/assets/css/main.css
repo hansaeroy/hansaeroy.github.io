@@ -862,3 +862,229 @@ figcaption {
     .hero__title { font-size: clamp(42px, 10.6vw, 48px) !important; }
   }
 }
+
+/* =========================================================
+   멀티페이지 (v6) — 서브 히어로 · 활성 네비 · 안내 링크 · 공통 컴포넌트
+   ========================================================= */
+
+/* 현재 페이지 표시 */
+.site-nav a[aria-current="page"] { color: var(--green-ink); }
+.site-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.mobile-menu__nav a[aria-current="page"] { color: var(--green-ink); }
+.mobile-menu__nav a[aria-current="page"]::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  vertical-align: middle;
+}
+
+/* 서브 히어로 */
+.sub-hero {
+  background: var(--paper-light);
+  border-bottom: 1px solid var(--line);
+  padding-top: calc(var(--header-h) + clamp(64px, 8.4vw, 124px));
+  padding-bottom: clamp(56px, 7vw, 104px);
+}
+.sub-hero h1 {
+  margin-top: 20px;
+  font-size: clamp(36px, 5.2vw, 74px);
+  line-height: 1.13;
+  letter-spacing: -.045em;
+}
+.sub-hero__lead {
+  margin-top: clamp(20px, 2.4vw, 30px);
+  max-width: 640px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.78;
+  letter-spacing: -.016em;
+  color: var(--ink-2);
+}
+.sub-hero__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: clamp(28px, 3.2vw, 44px);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.sub-hero__jump a {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  transition: border-color .3s ease, color .3s ease;
+}
+.sub-hero__jump a:hover { border-color: var(--ink); color: var(--ink); }
+
+/* 본문 안의 텍스트 링크 */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--green-ink);
+  border-bottom: 1px solid rgba(30, 107, 82, .32);
+  transition: border-color .3s ease, gap .45s var(--ease);
+}
+.text-link:hover { border-color: var(--green-ink); gap: 13px; }
+.more-row { margin-top: clamp(26px, 3vw, 42px); }
+.faq__more { margin-top: clamp(24px, 2.8vw, 38px); }
+
+/* 메인 — 상담 방식·진행 순서·비용 요약 */
+.guide__list { border-top: 1px solid var(--ink); }
+.guide__row { border-bottom: 1px solid var(--line); }
+.guide__card {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 5fr) minmax(0, 3.6fr) auto;
+  gap: clamp(12px, 2.6vw, 44px);
+  align-items: baseline;
+  padding: clamp(26px, 3vw, 42px) 0;
+}
+.guide__label { font-size: 11.5px; font-weight: 600; letter-spacing: .16em; color: var(--green); }
+.guide__title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.32;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  transition: color .3s ease;
+}
+.guide__desc { font-size: 16px; line-height: 1.78; color: var(--ink-2); }
+.guide__go { font-size: 14px; font-weight: 600; color: var(--green-ink); white-space: nowrap; }
+.guide__card:hover .guide__title { color: var(--green-ink); }
+
+/* 진료 안내 — 항목별 상세 */
+.td { border-top: 1px solid var(--ink); padding: clamp(36px, 4.4vw, 64px) 0; scroll-margin-top: 96px; }
+.td:last-of-type { border-bottom: 1px solid var(--line); }
+.td__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3.6fr) minmax(0, 8fr);
+  gap: clamp(16px, 4vw, 64px);
+  align-items: start;
+}
+.td__name { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.24; letter-spacing: -.035em; }
+.td__text p { max-width: 620px; font-size: 16.5px; line-height: 1.86; }
+.td__text p + p { margin-top: 14px; }
+.td__more { margin-top: clamp(18px, 2vw, 26px); }
+
+/* 진료 안내 — 치료 후 */
+.afterguide__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6.4fr) minmax(0, 5.6fr);
+  gap: clamp(28px, 5vw, 84px);
+  align-items: center;
+}
+.afterguide__head h2 { max-width: 11em; }
+.afterguide__body {
+  margin-top: clamp(28px, 3.4vw, 48px);
+  padding-top: clamp(22px, 2.6vw, 34px);
+  border-top: 1px solid var(--ink);
+}
+.afterguide__body p.afterguide__text { max-width: 560px; font-size: 16.5px; line-height: 1.86; }
+.afterguide__body p.afterguide__text + p.afterguide__text { margin-top: 14px; }
+.afterguide__media { margin-top: clamp(20px, 4.4vw, 64px); }
+.afterguide__media .frame { aspect-ratio: 4 / 5; }
+.afterguide__media .frame img { transform: translate3d(0, 0, 0) scale(1.09); will-change: transform; }
+
+/* 병원 소개 — 병원·대표원장 */
+.intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6.6fr) minmax(0, 5.4fr);
+  gap: clamp(28px, 5vw, 84px);
+  align-items: end;
+}
+.intro__body h2 { max-width: 10em; }
+.intro__body p.intro__text { margin-top: 22px; max-width: 620px; font-size: 16.5px; line-height: 1.86; }
+.intro__body p.intro__text + p.intro__text { margin-top: 14px; }
+.intro__director { align-self: end; }
+.intro__director .director { margin-top: 0; border-top-color: var(--ink); }
+.director__note { margin-top: 18px; max-width: 340px; font-size: 14px; line-height: 1.78; color: var(--muted); }
+
+/* 오시는 길 — 주소 제목 크기 보정 */
+.visit__info h2 { margin-top: 18px; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.24; letter-spacing: -.035em; }
+.visit__info .visit__tel { margin-top: 14px; }
+
+/* 오시는 길 — 지도·예약 */
+.mapcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(28px, 3.4vw, 44px) 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.mapcard__addr {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(22px, 2.3vw, 32px);
+  line-height: 1.4;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.mapcard__note { margin-top: 10px; font-size: 14.5px; line-height: 1.75; color: var(--muted); }
+.mapcard__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn--outline { border: 1px solid var(--green); color: var(--green-ink); background: transparent; }
+.btn--outline:hover { background: var(--green); color: #fff; }
+
+/* 서브페이지 하단 다른 안내 */
+.related { background: var(--paper); border-top: 1px solid var(--line); padding-block: clamp(40px, 4.6vw, 68px); }
+.related__list { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px clamp(20px, 3vw, 40px); margin-top: 14px; }
+.related__list a {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(19px, 1.7vw, 24px);
+  letter-spacing: -.025em;
+  color: var(--ink);
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: color .3s ease, border-color .3s ease;
+}
+.related__list a:hover { color: var(--green-ink); border-color: var(--green-ink); }
+
+/* 푸터 페이지 링크 */
+.footer-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-size: 13.5px; }
+.footer-nav a { border-bottom: 0; color: rgba(234, 242, 236, .82); }
+.footer-nav a:hover { color: #fff; }
+
+@media (max-width: 960px) {
+  .td__grid,
+  .afterguide__grid,
+  .intro__grid,
+  .mapcard { grid-template-columns: minmax(0, 1fr); }
+  .intro__grid { align-items: start; }
+  .afterguide__media { max-width: 460px; }
+}
+
+@media (max-width: 760px) {
+  .sub-hero {
+    padding-top: calc(var(--header-h) + 52px);
+    padding-bottom: 48px;
+  }
+  .sub-hero h1 { margin-top: 14px; font-size: clamp(32px, 9.2vw, 44px); }
+  .sub-hero__lead { margin-top: 16px; font-size: 16px; line-height: 1.72; }
+  .sub-hero__jump { margin-top: 24px; gap: 8px 18px; font-size: 14px; }
+
+  .guide__card { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 24px 0; }
+  .guide__go { margin-top: 4px; }
+
+  .td { padding: 30px 0; }
+  .td__grid { gap: 14px; }
+  .td__text p { font-size: 16px; line-height: 1.8; }
+
+  .afterguide__media { margin-top: 8px; max-width: none; }
+  .afterguide__media .frame { aspect-ratio: 4 / 3; }
+
+  .mapcard { gap: 20px; }
+  .mapcard__actions .btn { width: 100%; }
+
+  .related__list { gap: 8px 20px; }
+  .related__list a { font-size: 20px; }
+}
+
