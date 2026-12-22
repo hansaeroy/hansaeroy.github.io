@@ -162,6 +162,16 @@ figcaption {
 .sec-head .eyebrow { margin-top: 14px; }
 .sec-head .lead { margin-top: 22px; max-width: 600px; }
 
+/* 큰 제목(질문형) 아래 한 줄 부제 — 병원의 약속 문장 자리 */
+.head-sub {
+  margin-top: clamp(16px, 1.7vw, 24px);
+  max-width: 34em;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.72;
+  letter-spacing: -.015em;
+  color: var(--ink-2);
+}
+
 .sticky-col {
   position: sticky;
   top: 112px;
