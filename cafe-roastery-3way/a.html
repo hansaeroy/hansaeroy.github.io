@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마당 로스터리 — 오늘 볶은 날짜를 적습니다 (A안 · 안심·신뢰형)</title>
 <meta name="description" content="서울 성수동 마당 로스터리 — 매일 아침 8시 직접 볶는 싱글 오리진 원두와 천연발효 사워도우. 오늘 볶은 날짜와 빵 굽는 시간표를 그대로 적습니다.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,6 +14,11 @@
 <link rel="stylesheet" href="assets/css/a.css">
 </head>
 <body>
+
+<div class="demo-ribbon" role="note">
+  <span class="demo-ribbon__tag">가상 시안 예시</span>
+  <span class="demo-ribbon__txt">실존하지 않는 가상 브랜드입니다 — 12월 23일 날짜·02-0000-0000 전화번호·연무장길 42 주소·가격은 모두 실제 영업 정보가 아닙니다.</span>
+</div>
 
 <div class="hero" id="top">
   <img class="hero__img" src="assets/img/a-hero.jpg" width="1152" height="864" alt="아침 햇살이 드는 로스터리 안, 붉은 구리 로스터기와 나무 카운터 위의 머그컵" fetchpriority="high">
@@ -82,20 +88,20 @@
         <figcaption>— 볶은 다음 날 아침, 봉투 라벨 위에 날짜를 적습니다.</figcaption>
       </figure>
       <div class="beans__body">
-        <h2 class="rv">오늘 출고되는 원두,<br>세 가지.</h2>
+        <h2 class="rv">오늘 출고되는 원두,<br>네 가지.</h2>
         <p class="lead rv">모두 12월 23일(수) 오전 8시에 볶았습니다. 봉투 뒷면 위쪽에 같은 날짜를 적어 보내 드립니다. 향이 가장 좋은 때는 볶은 지 사흘에서 보름 사이입니다.</p>
 
-        <ul class="beanlist">
-          <li class="rv">
+        <ul class="beanlist" data-render="a-beans">
+          <li class="rv" data-bean-id="guji">
             <div class="beanlist__top">
               <h3>에티오피아 구지 함벨라</h3>
               <span class="beanlist__price">200g 14,000원</span>
             </div>
             <p class="beanlist__meta">워시드 · 라이트 로스팅 · 고도 1,980m</p>
-            <p class="beanlist__note">복숭아, 자스민, 얼그레이. 식은 뒤에도 산미가 깔끔하게 남습니다.</p>
+            <p class="beanlist__note">복숭아, 자스민, 얼그레이. 식어도 산미가 깔끔하게 남습니다.</p>
             <p class="beanlist__date">볶은 날짜 2026.12.23</p>
           </li>
-          <li class="rv">
+          <li class="rv" data-bean-id="huila">
             <div class="beanlist__top">
               <h3>콜롬비아 우일라 핑크버번</h3>
               <span class="beanlist__price">200g 15,000원</span>
@@ -104,7 +110,16 @@
             <p class="beanlist__note">딸기, 카라멜, 카카오. 단맛이 앞에 오고 산미는 뒤에서 받칩니다.</p>
             <p class="beanlist__date">볶은 날짜 2026.12.23</p>
           </li>
-          <li class="rv">
+          <li class="rv" data-bean-id="seha">
+            <div class="beanlist__top">
+              <h3>브라질 세하도 옐로우버번</h3>
+              <span class="beanlist__price">200g 11,000원</span>
+            </div>
+            <p class="beanlist__meta">펄프드 내추럴 · 미디엄다크 로스팅 · 고도 1,100m</p>
+            <p class="beanlist__note">헤이즐넛, 밀크초콜릿, 통곡물. 산미가 적고 묵직해서 우유와 잘 어울립니다.</p>
+            <p class="beanlist__date">볶은 날짜 2026.12.23</p>
+          </li>
+          <li class="rv" data-bean-id="blend">
             <div class="beanlist__top">
               <h3>마당 블렌드</h3>
               <span class="beanlist__price">200g 12,000원</span>
@@ -124,7 +139,7 @@
     <div class="wrap log__grid">
       <div class="log__head rv">
         <h2>오늘 아침 여덟 시,<br>첫 판을 내렸습니다.</h2>
-        <p>하루 세 판, 15kg을 볶습니다. 판마다 투입량과 1차 크랙, 배출 온도와 시간을 적어 봉투 번호와 함께 남깁니다. 궁금한 판이 있으면 가게에 오셔서 번호를 말씀해 주세요.</p>
+        <p>하루 네 판, 19.5kg을 볶습니다. 판마다 투입량과 1차 크랙, 배출 온도와 시간을 적어 봉투 번호와 함께 남깁니다. 궁금한 판이 있으면 가게에 오셔서 번호를 말씀해 주세요.</p>
       </div>
       <div class="log__table rv">
         <table>
@@ -132,13 +147,14 @@
           <thead>
             <tr><th scope="col">원두</th><th scope="col">투입</th><th scope="col">1차 크랙</th><th scope="col">배출</th><th scope="col">시간</th></tr>
           </thead>
-          <tbody>
+          <tbody data-render="a-log">
             <tr><th scope="row">구지 함벨라</th><td>6.0kg · 07:58</td><td>08:07 · 201.2℃</td><td>08:10 · 205.4℃</td><td>11분 52초</td></tr>
-            <tr><th scope="row">우일라 핑크버번</th><td>4.5kg · 08:14</td><td>08:24 · 200.6℃</td><td>08:26 · 206.1℃</td><td>12분 20초</td></tr>
+            <tr><th scope="row">우일라 핀크버번</th><td>4.5kg · 08:14</td><td>08:24 · 200.6℃</td><td>08:26 · 206.1℃</td><td>12분 20초</td></tr>
             <tr><th scope="row">마당 블렌드</th><td>4.5kg · 08:31</td><td>08:41 · 201.9℃</td><td>08:44 · 209.2℃</td><td>13분 06초</td></tr>
+            <tr><th scope="row">세하도 옐로우버번</th><td>4.5kg · 08:48</td><td>08:58 · 202.4℃</td><td>09:00 · 211.0℃</td><td>12분 44초</td></tr>
           </tbody>
         </table>
-        <p class="log__foot">가장 최근 기록 세 판 · 로스팅 기록 1,462판 (2024년 3월부터)</p>
+        <p class="log__foot">가장 최근 기록 네 판 · 로스팅 기록 1,462판 (2024년 3월부터)</p>
       </div>
     </div>
   </section>
@@ -234,6 +250,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/js/data.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
 (function () {

@@ -58,6 +58,8 @@
           <div class="hero__veil" aria-hidden="true"></div>
         </div>
 
+        <p class="hero__demo" role="note"><b>가상 포트폴리오 예시</b><span>실존하지 않는 건축사무소입니다 · 상호·주소·전화·메일·작업은 모두 시안용 가상 정보</span></p>
+
         <p class="hero__word" id="heroWord" aria-hidden="true"><span>문</span><span>턱</span><span>건</span><span>축</span></p>
         <h1 class="sr-only">문턱건축 — 서울의 오래된 가게와 집을 고쳐 짓는 건축사무소</h1>
 
@@ -69,6 +71,10 @@
               <button type="button" class="hero__thumb" data-goto="2" aria-label="세 번째 작업 보기" aria-pressed="false"><img src="assets/img/hero-3.webp" alt=""></button>
             </div>
             <p class="hero__count"><b id="heroNum">01</b><span> / </span><span id="heroTot">03</span></p>
+            <button type="button" class="cycle-btn" id="heroToggle" aria-label="첫 화면 슬라이드 자동 넘김 일시정지" title="자동 넘김 일시정지">
+              <span class="cycle-btn__pause" aria-hidden="true"><i></i><i></i></span>
+              <span class="cycle-btn__play" aria-hidden="true"></span>
+            </button>
           </div>
 
           <div class="hero__right">
@@ -280,6 +286,7 @@
               <div class="voices__ctrl">
                 <button type="button" id="voicePrev" aria-label="이전 의뢰인 말">이전</button>
                 <button type="button" id="voiceNext" aria-label="다음 의뢰인 말">다음</button>
+                <button type="button" id="voiceToggle" class="voices__toggle" aria-label="의뢰인 말 자동 넘김 일시정지">일시정지</button>
               </div>
             </div>
 
@@ -312,32 +319,32 @@
           </div>
 
           <ol class="note__list col-5-12">
-            <li data-reveal="fade">
-              <a href="#note">
+            <li id="note-n1" data-reveal="fade">
+              <a href="#note-n1" class="note__link" data-note="n1" aria-haspopup="dialog">
                 <span class="note__date">2026.11</span>
-                <span class="note__cat">준공</span>
-                <h3>숭인동 목욕탕</h3>
-                <p>11월 둘째 주에 문을 열었습니다. 탕 바닥은 메우지 않았습니다.</p>
+                <span class="note__cat">준공 1년</span>
+                <h3>숭인동 목욕탕, 문을 연 지 1년</h3>
+                <p>지난해 11월 둘째 주에 문을 열었습니다. 탕 바닥은 메우지 않았습니다.</p>
               </a>
             </li>
-            <li data-reveal="fade">
-              <a href="#note">
+            <li id="note-n2" data-reveal="fade">
+              <a href="#note-n2" class="note__link" data-note="n2" aria-haspopup="dialog">
                 <span class="note__date">2026.09</span>
                 <span class="note__cat">현장</span>
                 <h3>봉제공장 기계 22대 옮기기</h3>
                 <p>밤 열 시부터 아침 여섯 시 사이에 조금씩 옮겼습니다.</p>
               </a>
             </li>
-            <li data-reveal="fade">
-              <a href="#note">
+            <li id="note-n3" data-reveal="fade">
+              <a href="#note-n3" class="note__link" data-note="n3" aria-haspopup="dialog">
                 <span class="note__date">2026.08</span>
                 <span class="note__cat">소개</span>
                 <h3>성북동 주택, 건축 잡지 8월호</h3>
                 <p>증축 과정을 여섯 쪽에 걸쳐 짧게 실었습니다.</p>
               </a>
             </li>
-            <li data-reveal="fade">
-              <a href="#note">
+            <li id="note-n4" data-reveal="fade">
+              <a href="#note-n4" class="note__link" data-note="n4" aria-haspopup="dialog">
                 <span class="note__date">2026.04</span>
                 <span class="note__cat">작업실</span>
                 <h3>도면을 거는 벽</h3>
@@ -382,8 +389,9 @@
           </div>
           <div class="ft__col col-8-9">
             <h4>소식</h4>
-            <a href="#contact">Instagram</a>
-            <a href="#contact">작업 노트 구독</a>
+            <a href="#" class="js-demo" data-demo="가상 포트폴리오 예시입니다 — 실제 Instagram 계정은 없습니다.">Instagram</a>
+            <a href="#" class="js-demo" data-demo="가상 포트폴리오 예시입니다 — 작업 노트 구독은 준비 중입니다.">작업 노트 구독</a>
+            <p class="dim">데모 — 실제 채널 없음</p>
           </div>
           <div class="ft__col col-10-12">
             <h4>오시는 길</h4>
@@ -392,7 +400,7 @@
           </div>
 
           <div class="ft__bottom col-1-12">
-            <p>© 2026 문턱건축</p>
+            <p>© 2026 문턱건축 · 가상 포트폴리오 예시</p>
             <p>김재훈 · 박소연</p>
             <a href="#top">맨 위로</a>
           </div>
@@ -402,7 +410,7 @@
   </div>
 
   <!-- ───────── 메뉴 ───────── -->
-  <div class="menu" id="menu" aria-hidden="true">
+  <div class="menu" id="menu" aria-hidden="true" inert>
     <div class="menu__in wrap">
       <nav class="menu__nav" aria-label="전체 메뉴">
         <a href="#work"><span class="n">01</span><span class="t">작업</span></a>
@@ -417,6 +425,18 @@
       </div>
     </div>
   </div>
+
+  <dialog class="note-dialog" id="noteDialog" aria-labelledby="noteDialogTitle" aria-describedby="noteDialogBody">
+    <div class="note-dialog__in">
+      <p class="note-dialog__meta"><span id="noteDialogDate"></span> · <span id="noteDialogCat"></span></p>
+      <h2 id="noteDialogTitle"></h2>
+      <div class="note-dialog__body" id="noteDialogBody"></div>
+      <p class="note-dialog__demo">가상 포트폴리오 예시 — 실제 작업 기록이 아닙니다.</p>
+      <button type="button" class="note-dialog__close" id="noteDialogClose" aria-label="작업 노트 닫기">닫기</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/main.js" defer></script>
 </body>

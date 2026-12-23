@@ -15,7 +15,7 @@
   --gutter:clamp(20px,5vw,72px);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--black);color:var(--white);font-family:var(--sans);font-size:16.5px;line-height:1.75;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;word-break:keep-all}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -49,6 +49,11 @@ a:focus-visible,.btn:focus-visible{outline:2px solid currentColor;outline-offset
 .site-head__logo{grid-column:2;font-family:var(--serif);font-size:clamp(15px,1.5vw,21px);font-weight:600;letter-spacing:.24em;text-decoration:none;color:var(--white);white-space:nowrap}
 .site-head__cta{grid-column:3;justify-self:end;font-size:13px;letter-spacing:.02em;text-decoration:none;color:var(--white);border:1px solid rgba(242,236,224,.5);padding:9px 16px;transition:background .25s,color .25s}
 .site-head__cta:hover{background:var(--bone-2);color:#17120E;border-color:var(--bone-2)}
+.site-head__menu{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:44px;height:44px;padding:0;border:1px solid rgba(242,236,224,.5);border-radius:0;background:transparent;color:var(--white);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.site-head__menu span{display:block;width:18px;height:1.5px;background:currentColor;transition:transform .3s ease}
+.site-head__menu:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.site-head.is-open .site-head__menu span:first-child{transform:translateY(3.25px) rotate(45deg)}
+.site-head.is-open .site-head__menu span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
 
 /* ---------- Shrinking Hero ---------- */
 .hero{position:relative;height:185svh;background:var(--black)}
@@ -145,11 +150,18 @@ a:focus-visible,.btn:focus-visible{outline:2px solid currentColor;outline-offset
   .space__info{max-width:560px}
 }
 @media (max-width:760px){
-  .site-head{grid-template-columns:auto 1fr auto;padding:16px 20px;gap:12px}
+  html{scroll-padding-top:84px}
+  .site-head{grid-template-columns:auto 1fr auto auto;padding:14px 20px;gap:10px;align-items:center}
   .site-head.is-solid{padding:12px 20px}
-  .site-head__nav{display:none}
+  .site-head.is-open{background:rgba(14,12,10,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:rgba(242,236,224,.12)}
   .site-head__logo{grid-column:1;justify-self:start;font-size:14px;letter-spacing:.16em}
-  .site-head__cta{grid-column:3;padding:8px 12px;font-size:12px}
+  .site-head__cta{grid-column:3;padding:9px 12px;font-size:12px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+  .site-head__menu{display:inline-flex;grid-column:4}
+  .site-head__nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px var(--gutter) 14px;background:rgba(14,12,10,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(242,236,224,.14);border-bottom:1px solid rgba(242,236,224,.2);font-size:16px;letter-spacing:.02em}
+  .site-head.is-open .site-head__nav{display:flex}
+  .site-head__nav a{display:flex;align-items:center;min-height:48px;padding:12px 0;border-bottom:1px solid rgba(242,236,224,.12);color:rgba(242,236,224,.92)}
+  .site-head__nav a:last-child{border-bottom:none}
+  .site-head__nav a::after{display:none}
   .hero{height:165svh}
   .hero__stage{min-height:560px}
   .hero__frame{border-radius:calc(20px * var(--p));transform:scale(calc(1 - .09 * var(--p)))}
@@ -171,6 +183,12 @@ a:focus-visible,.btn:focus-visible{outline:2px solid currentColor;outline-offset
 @media (max-width:420px){
   .hero__cta .btn,.closing__cta .btn{padding:15px 22px}
   .btn{padding:15px 22px}
+}
+@media (max-width:360px){
+  .site-head{padding:12px;gap:8px}
+  .site-head.is-solid{padding:10px 12px}
+  .site-head__logo{font-size:12px;letter-spacing:.06em}
+  .site-head__cta{padding:8px 8px;font-size:11.5px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

@@ -1,4 +1,4 @@
-/* 3안 전환 바 + 토스트 (허브·A·B·C 공통, 화면을 가리지 않는 작은 바로 아래 고정) */
+/* 3안 전환 바 + 토스트 + 가상 시안 표시 (허브·A·B·C 공통) */
 .plan-switch{
   position:fixed; left:50%; bottom:14px; transform:translateX(-50%);
   z-index:9000; display:flex; align-items:center; gap:2px;
@@ -9,6 +9,7 @@
   font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
   font-size:12px; letter-spacing:-.01em; line-height:1; white-space:nowrap;
   color:rgba(255,255,255,.72);
+  max-width:calc(100vw - 16px);
 }
 .plan-switch a{
   display:inline-flex; align-items:center; gap:4px;
@@ -40,11 +41,42 @@
 .toast.is-on{opacity:1; transform:translate(-50%,0)}
 @media (max-width:420px){ .toast{bottom:64px; font-size:13px; padding:11px 15px} }
 
-/* 스크롤 등장 (A·B 공통, C도 사용) */
-.rv{opacity:0; transform:translateY(24px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1)}
-.rv.is-in{opacity:1; transform:none}
+/* ---------- 가상 시안 예시 얇은 상단 띠 / 히어로 배지 ---------- */
+.demo-ribbon{
+  display:flex; align-items:center; justify-content:center; gap:8px 10px; flex-wrap:wrap;
+  padding:7px 16px;
+  background:#1F150F; color:rgba(244,236,221,.86);
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:11.5px; line-height:1.45; letter-spacing:.01em; text-align:center;
+}
+.demo-ribbon__tag{
+  flex:none; display:inline-block; padding:2px 7px; border-radius:2px;
+  background:#F2E8D5; color:#2A1C14; font-weight:700; font-size:11px; letter-spacing:.04em;
+}
+.demo-ribbon__txt{min-width:0}
+.demo-ribbon a{color:#F2E8D5}
+
+.demo-badge{
+  display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;
+  margin-bottom:18px; padding:5px 11px;
+  border:1px solid rgba(242,236,224,.42); border-radius:2px;
+  background:rgba(14,12,10,.5); color:rgba(246,239,225,.9);
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:11.5px; line-height:1.5; letter-spacing:.01em;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.demo-badge b{color:#F6EFE1; font-weight:700}
+
+/* ---------- 스크롤 등장 (.rv, A·B·C 공통) ----------
+   기본은 항상 보임(opacity:1). JS와 IntersectionObserver가 준비되어
+   html.io-ready가 붙은 뒤에만 화면 밖 .rv를 숨겼다가 들어올 때 보여 준다. */
+.rv{opacity:1; transform:none; transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1)}
+html.io-ready .rv{opacity:0; transform:translateY(24px)}
+html.io-ready .rv.is-in{opacity:1; transform:none}
+html.io-ready .rv:focus-within{opacity:1; transform:none}
 .rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}
 @media (prefers-reduced-motion: reduce){
-  .rv{opacity:1; transform:none; transition:none}
+  html.io-ready .rv,
+  .rv{opacity:1 !important; transform:none !important; transition:none !important}
   html{scroll-behavior:auto}
 }

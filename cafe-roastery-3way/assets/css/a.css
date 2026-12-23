@@ -16,6 +16,7 @@
   --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   --gutter:clamp(20px,5vw,64px);
   --pad:clamp(76px,9vw,132px);
+  --demo-ribbon-h:32px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
@@ -41,7 +42,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid curre
 .btn--ghost:hover span{transform:translateX(4px)}
 
 /* ---------- 히어로 (사진 한 장 + 좌측 세로 메뉴) ---------- */
-.hero{position:relative;height:100svh;min-height:680px;overflow:hidden;color:#fff;isolation:isolate}
+.hero{position:relative;height:calc(100svh - var(--demo-ribbon-h));min-height:680px;overflow:hidden;color:#fff;isolation:isolate}
 .hero__img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:56% 50%;animation:heroZoom 2.6s cubic-bezier(.16,1,.3,1) both}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
   linear-gradient(180deg,rgba(20,13,8,.52) 0%,rgba(20,13,8,.12) 32%,rgba(20,13,8,.08) 52%,rgba(20,13,8,.8) 100%),
@@ -187,6 +188,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid curre
   .foot__nav{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:8px 18px}
 }
 @media (max-width:760px){
+  :root{--demo-ribbon-h:50px}
   .subbar__nav{display:none}
   .facts__list{grid-template-columns:1fr 1fr;row-gap:22px}
   .facts__list li:nth-child(odd){padding-left:0;border-left:none}
@@ -194,6 +196,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid curre
   .facts__list li{padding-right:12px}
 }
 @media (max-width:600px){
+  :root{--demo-ribbon-h:68px}
   body{font-size:16px}
   .hero__copy h1{font-size:clamp(36px,10.4vw,48px);line-height:1.2}
   .hero__copy p br{display:none}

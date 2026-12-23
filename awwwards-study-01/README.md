@@ -19,9 +19,17 @@ Awwwards Site of the Day(2026-12-05) **PDA Architecture** (https://pda.archi/) �
 
 - 외부 JS 라이브러리 0 (관성 스크롤·슬라이드·리빌·패럴랙스·메뉴 모두 `assets/js/main.js` 바닐라).
 - 이미지 10장 전부 `images` 명령으로 생성, 글자 없음. WebP 합계 약 1.1MB. 히어로만 preload, 나머지 lazy.
-- `prefers-reduced-motion: reduce` 에서 자동 슬라이드·관성 스크롤·패럴랙스 정지, 모든 콘텐츠 즉시 표시.
+- `prefers-reduced-motion: reduce` 에서 자동 슬라이드·관심 스크롤·패럴랙스 정지, 모든 콘텐츠 즉시 표시.
 - PC 1440×900 / 모바일 390×844 가로 스크롤 0, 콘솔 에러 0, 깨진 이미지 0.
 - `<meta name="robots" content="noindex, nofollow">` — 가상 브랜드 연습 시안이므로 검색 노출을 막아 둠.
+
+## 2026-12-23 GPT 검수 결함 수정
+
+- **접힌 헤더 접근성**: 스크롤 90px 초과로 내비가 접히면 `.hdr__nav`에 `inert` + `aria-hidden="true"` + CSS `visibility:hidden`을 동기 적용하고, 상단 복귀·메뉴 열림/닫힘에 맞춰 해제. 메뉴 닫힘 상태의 `#menu`에도 `inert`.
+- **자동 순환 정지·재생**: 히어로 `#heroToggle`(44×44 원형), 의뢰인 말 `#voiceToggle`(`일시정지`/`재생`) 추가. 호버·키보드 포커스 시 자동 순환 정지, `prefers-reduced-motion`에서는 자동 순환 비활성(버튼도 disabled).
+- **가상 포트폴리오 표기·실수신 차단**: 첫 화면 상단 `.hero__demo` 라벨(`가상 포트폴리오 예시`), `mailto:`·`tel:` 클릭 시 실제 연결 대신 가상 안내 토스트(`#toast`), 푸터 Instagram·구독은 `js-demo` 데모 토스트로 처리.
+- **연도 불일치**: 숭인동 목욕탕(2025 준공) 노트를 `2026.11 · 준공 1년` 회고로 정리하고 모달 본문에 `2025년 11월` 명시.
+- **막다른 링크**: 작업 노트 4건을 각각의 `#note-n1~n4` 상세 모달(`<dialog id="noteDialog">`, Esc·배경 클릭·닫기 버튼, 포커스 복귀)로 연결.
 
 ## 파일
 

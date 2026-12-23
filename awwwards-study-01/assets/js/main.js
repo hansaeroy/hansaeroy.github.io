@@ -11,9 +11,23 @@
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var smoothOK = !reduced && finePointer;
 
-  /* ───────── 헤더: 스크롤 상태 + 밝기 전환 ───────── */
+  /* ───────── 헤더: 스크롤 상태 + 밝기 전환 + 접힌 내비 inert ───────── */
   var hdr = qs('#hdr');
+  var hdrNav = qs('.hdr__nav');
+  var hdrCta = qs('.hdr__cta');
   var hdrSections = qsa('[data-hdr]');
+  function setInert(el, on){
+    if (!el) return;
+    if (on){ el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); }
+    else { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); }
+  }
+  function syncHdrA11y(scrolled){
+    var menuOpen = body.classList.contains('menu-open');
+    // 접힌 내비는 화면에서 사라질 때 접근성 트리와 탭 순서에서도 함께 뺀다
+    var navHidden = scrolled || menuOpen;
+    if (hdrNav && (hdrNav.hasAttribute('inert') !== navHidden)) setInert(hdrNav, navHidden);
+    if (hdrCta && (hdrCta.hasAttribute('inert') !== menuOpen)) setInert(hdrCta, menuOpen);
+  }
   function updateHdr(){
     var line = 34, theme = 'light';
     for (var i = 0; i < hdrSections.length; i++){
@@ -21,7 +35,9 @@
       if (r.top <= line && r.bottom > line){ theme = hdrSections[i].getAttribute('data-hdr'); break; }
     }
     if (hdr.getAttribute('data-theme') !== theme) hdr.setAttribute('data-theme', theme);
-    hdr.classList.toggle('is-scrolled', window.scrollY > 90);
+    var scrolled = window.scrollY > 90;
+    hdr.classList.toggle('is-scrolled', scrolled);
+    syncHdrA11y(scrolled);
   }
 
   /* ───────── 관성 스크롤 (휠 입력을 부드럽게) ───────── */
@@ -64,9 +80,11 @@
   function setMenu(open){
     body.classList.toggle('menu-open', open);
     body.classList.toggle('is-locked', open);
+    setInert(menu, !open);
     menu.setAttribute('aria-hidden', open ? 'false' : 'true');
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    syncHdrA11y(window.scrollY > 90);
   }
   if (menuBtn && menu){
     menuBtn.addEventListener('click', function(){
@@ -77,10 +95,96 @@
     });
   }
 
+  /* ───────── 데모 안내(가상 연락처·채널) + 작업 노트 상세 모달 ───────── */
+  var toastEl = qs('#toast'), toastTimer = null;
+  function showToast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-on'); }, 3800);
+  }
+
+  var NOTES = {
+    n1: {
+      date: '2026.11', cat: '준공 1년', title: '숭인동 목욕탕, 문을 연 지 1년',
+      body: [
+        '2025년 11월 둘째 주에 문을 열었습니다. 탕은 메우지 않고 바닥만 올렸습니다.',
+        '원래 타일 벽과 천창은 그대로 두었습니다. 동네 사람들이 들어와 앉는 작업실로, 1년 동안 주말마다 사람이 오갔습니다.'
+      ]
+    },
+    n2: {
+      date: '2026.09', cat: '현장', title: '봉제공장 기계 22대 옮기기',
+      body: [
+        '기계 스무 대가 도는 동안 공사해야 했습니다. 소음과 먼지는 따로 막고, 창은 그대로 썼습니다.',
+        '밤 열 시부터 아침 여섯 시 사이에 하루 두 대씩, 11일 동안 조금씩 옮겼습니다.'
+      ]
+    },
+    n3: {
+      date: '2026.08', cat: '소개', title: '성북동 주택, 건축 잡지 8월호',
+      body: [
+        '증축 과정을 여섯 쪽에 걸쳐 짧게 실었습니다.',
+        '50년 된 기둥은 살리고, 지붕 아래 방 두 개를 더했습니다. 마당 한 평을 계단에 줬습니다.'
+      ]
+    },
+    n4: {
+      date: '2026.04', cat: '작업실', title: '도면을 거는 벽',
+      body: [
+        '말린 종이 도면을 펴서 걸어 두는 벽을 작업실에 만들었습니다.',
+        '도면을 책상 위에 펴 놓고 회의하는 대신, 벽에 걸어 두고 함께 봅니다.'
+      ]
+    }
+  };
+  var noteDialog = qs('#noteDialog'), noteClose = qs('#noteDialogClose'), lastNoteLink = null;
+  function openNote(key, trigger){
+    var n = NOTES[key];
+    if (!n || !noteDialog || typeof noteDialog.showModal !== 'function') return;
+    lastNoteLink = trigger || null;
+    qs('#noteDialogDate').textContent = n.date;
+    qs('#noteDialogCat').textContent = n.cat;
+    qs('#noteDialogTitle').textContent = n.title;
+    var bodyEl = qs('#noteDialogBody');
+    bodyEl.innerHTML = '';
+    n.body.forEach(function(t){ var p = doc.createElement('p'); p.textContent = t; bodyEl.appendChild(p); });
+    noteDialog.showModal();
+  }
+  if (noteDialog){
+    if (noteClose) noteClose.addEventListener('click', function(){ noteDialog.close(); });
+    noteDialog.addEventListener('click', function(e){ if (e.target === noteDialog) noteDialog.close(); });
+    noteDialog.addEventListener('close', function(){ if (lastNoteLink && lastNoteLink.focus) lastNoteLink.focus(); });
+  }
+
+  qsa('a[href^="mailto:"], a[href^="tel:"]').forEach(function(a){
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!a.hasAttribute('aria-label')) a.setAttribute('aria-label', txt + ' — 가상 예시, 실제 연결 안 됨');
+  });
+
+  doc.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0){
+      e.preventDefault();
+      showToast('가상 포트폴리오 예시입니다 — 실제 ' + (href.indexOf('mailto:') === 0 ? '메일 주소' : '전화번호') + '가 아니라 연결되지 않습니다.');
+      return;
+    }
+    if (a.classList.contains('js-demo')){
+      e.preventDefault();
+      showToast(a.getAttribute('data-demo') || '가상 포트폴리오 예시입니다 — 실제 연결이 없는 데모 링크입니다.');
+      return;
+    }
+    if (a.classList.contains('note__link')){
+      e.preventDefault();
+      openNote(a.getAttribute('data-note'), a);
+      return;
+    }
+  });
+
   /* ───────── 앵커 이동 ───────── */
   doc.addEventListener('click', function(e){
     var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a) return;
+    if (a.classList.contains('note__link')) return; // 작업 노트는 상세 모달로
     var id = a.getAttribute('href');
     if (!id || id === '#') return;
     if (id === '#note' && a.closest('.note__list')) return; // 노트 행은 제자리 링크
@@ -105,7 +209,11 @@
   var heroWord = qs('#heroWord');
   var HERO_DUR = 9000;
   var heroCaps = ['01 — 창신동 모퉁이 가게', '02 — 숭인동 목욕탕', '03 — 성북동 목조주택'];
-  var hi = 0, heroTimer = null, heroVisible = true, heroPaused = false;
+  var hi = 0, heroTimer = null, heroVisible = true;
+  var heroUserPaused = false, heroHeld = false, heroHoldOverride = false;
+  var heroToggle = qs('#heroToggle');
+  function heroIsHeld(){ return heroHeld && !heroHoldOverride; }
+  function heroIsStopped(){ return reduced || !heroVisible || doc.hidden || heroUserPaused || heroIsHeld(); }
 
   function pad2(n){ return n < 10 ? '0' + n : '' + n; }
   function heroBarStart(){
@@ -126,8 +234,27 @@
   }
   function heroSchedule(){
     clearTimeout(heroTimer);
-    if (reduced || !heroVisible || heroPaused || doc.hidden) return;
+    if (heroIsStopped()) return;
     heroTimer = setTimeout(function(){ heroGo(hi + 1); }, HERO_DUR);
+  }
+  function heroSync(){
+    clearTimeout(heroTimer);
+    if (heroIsStopped()){ heroBarStop(); return; }
+    heroBarStart();
+    heroSchedule();
+  }
+  function heroToggleUi(){
+    if (!heroToggle) return;
+    heroToggle.classList.toggle('is-paused', heroUserPaused);
+    if (reduced){
+      heroToggle.disabled = true;
+      heroToggle.setAttribute('aria-label', '모션 최소화 설정에서는 첫 화면 자동 넘김이 꺼져 있습니다');
+      heroToggle.removeAttribute('title');
+      return;
+    }
+    heroToggle.disabled = false;
+    heroToggle.setAttribute('aria-label', heroUserPaused ? '첫 화면 슬라이드 자동 넘김 다시 시작' : '첫 화면 슬라이드 자동 넘김 일시정지');
+    heroToggle.setAttribute('title', heroUserPaused ? '자동 넘김 다시 시작' : '자동 넘김 일시정지');
   }
   function heroGo(i){
     if (slides.length < 2) return;
@@ -151,8 +278,7 @@
       void heroWord.offsetWidth;
       heroWord.classList.add('is-swap');
     }
-    heroBarStart();
-    heroSchedule();
+    heroSync();
   }
   if (hero && slides.length){
     heroThumbs.forEach(function(t){
@@ -165,18 +291,40 @@
     });
     doc.addEventListener('visibilitychange', function(){
       if (doc.hidden){ clearTimeout(heroTimer); heroBarStop(); }
-      else if (!reduced && heroVisible && !heroPaused){ heroBarStart(); heroSchedule(); }
+      else heroSync();
     });
     if ('IntersectionObserver' in window){
       new IntersectionObserver(function(entries){
-        var en = entries[0];
-        heroVisible = en.isIntersecting;
-        if (heroVisible){ heroBarStart(); heroSchedule(); }
-        else { clearTimeout(heroTimer); heroBarStop(); }
+        heroVisible = entries[0].isIntersecting;
+        heroSync();
       }, { threshold: 0.18 }).observe(hero);
     }
-    heroBarStart();
-    heroSchedule();
+    // 마우스 호버·키보드 포커스 시 자동 순환 일시정지 (토글 버튼 자체는 예외)
+    hero.addEventListener('pointerenter', function(e){
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      heroHeld = true; heroHoldOverride = false; heroSync();
+    });
+    hero.addEventListener('pointerleave', function(){
+      heroHeld = false; heroHoldOverride = false; heroSync();
+    });
+    hero.addEventListener('focusin', function(e){
+      if (heroToggle && heroToggle.contains(e.target)) return;
+      heroHeld = true; heroHoldOverride = false; heroSync();
+    });
+    hero.addEventListener('focusout', function(e){
+      if (hero.contains(e.relatedTarget)) return;
+      heroHeld = false; heroHoldOverride = false; heroSync();
+    });
+    if (heroToggle){
+      heroToggle.addEventListener('click', function(){
+        heroUserPaused = !heroUserPaused;
+        if (!heroUserPaused) heroHoldOverride = true;
+        heroToggleUi();
+        heroSync();
+      });
+      heroToggleUi();
+    }
+    heroSync();
   }
 
   /* ───────── 등장 리빌 (줄 마스크 · 클립 · 페이드) ───────── */
@@ -280,6 +428,11 @@
   var vPrev = qs('#voicePrev'), vNext = qs('#voiceNext');
   var VOICE_DUR = 10000;
   var vi = 0, vTimer = null, vVisible = true;
+  var voiceUserPaused = false, voiceHeld = false, voiceHoldOverride = false;
+  var vToggle = qs('#voiceToggle');
+  var voicesSec = qs('.voices');
+  function voiceIsHeld(){ return voiceHeld && !voiceHoldOverride; }
+  function voiceIsStopped(){ return reduced || !vVisible || doc.hidden || voiceUserPaused || voiceIsHeld(); }
   function voiceBarStart(){
     if (!vBar) return;
     if (reduced){ vBar.style.transform = 'scaleX(0)'; return; }
@@ -297,8 +450,26 @@
   }
   function voiceSchedule(){
     clearTimeout(vTimer);
-    if (reduced || !vVisible || doc.hidden) return;
+    if (voiceIsStopped()) return;
     vTimer = setTimeout(function(){ voiceGo(vi + 1); }, VOICE_DUR);
+  }
+  function voiceSync(){
+    clearTimeout(vTimer);
+    if (voiceIsStopped()){ voiceBarStop(); return; }
+    voiceBarStart();
+    voiceSchedule();
+  }
+  function voiceToggleUi(){
+    if (!vToggle) return;
+    if (reduced){
+      vToggle.disabled = true;
+      vToggle.textContent = '자동 넘김 꺼짐';
+      vToggle.setAttribute('aria-label', '모션 최소화 설정에서는 의뢰인 말 자동 넘김이 꺼져 있습니다');
+      return;
+    }
+    vToggle.disabled = false;
+    vToggle.textContent = voiceUserPaused ? '재생' : '일시정지';
+    vToggle.setAttribute('aria-label', voiceUserPaused ? '의뢰인 말 자동 넘김 재생' : '의뢰인 말 자동 넘김 일시정지');
   }
   function voiceGo(i){
     if (vqs.length < 2) return;
@@ -314,8 +485,7 @@
         vNum.classList.remove('is-out');
       }, reduced ? 0 : 240);
     }
-    voiceBarStart();
-    voiceSchedule();
+    voiceSync();
   }
   if (vqs.length){
     if (vPrev) vPrev.addEventListener('click', function(){ voiceGo(vi - 1); });
@@ -323,10 +493,36 @@
     if ('IntersectionObserver' in window){
       new IntersectionObserver(function(entries){
         vVisible = entries[0].isIntersecting;
-        if (vVisible){ voiceBarStart(); voiceSchedule(); } else { clearTimeout(vTimer); voiceBarStop(); }
-      }, { threshold: 0.25 }).observe(qs('.voices'));
+        voiceSync();
+      }, { threshold: 0.25 }).observe(voicesSec);
     }
-    voiceBarStart();
-    voiceSchedule();
+    if (voicesSec){
+      // 호버·포커스 시 자동 순환 일시정지 (토글 버튼 자체는 예외)
+      voicesSec.addEventListener('pointerenter', function(e){
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        voiceHeld = true; voiceHoldOverride = false; voiceSync();
+      });
+      voicesSec.addEventListener('pointerleave', function(){
+        voiceHeld = false; voiceHoldOverride = false; voiceSync();
+      });
+      voicesSec.addEventListener('focusin', function(e){
+        if (vToggle && vToggle.contains(e.target)) return;
+        voiceHeld = true; voiceHoldOverride = false; voiceSync();
+      });
+      voicesSec.addEventListener('focusout', function(e){
+        if (voicesSec.contains(e.relatedTarget)) return;
+        voiceHeld = false; voiceHoldOverride = false; voiceSync();
+      });
+    }
+    if (vToggle){
+      vToggle.addEventListener('click', function(){
+        voiceUserPaused = !voiceUserPaused;
+        if (!voiceUserPaused) voiceHoldOverride = true;
+        voiceToggleUi();
+        voiceSync();
+      });
+      voiceToggleUi();
+    }
+    voiceSync();
   }
 })();

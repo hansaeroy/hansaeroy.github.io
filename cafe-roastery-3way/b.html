@@ -5,26 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마당 로스터리 — 어떤 원두가 내 입에 맞나요? (B안 · 정보·비교형)</title>
 <meta name="description" content="마당 로스터리 원두 4종 비교표, 로스팅·출고 일정, 가격, 빵 시간표, 구독 조건, 도매 납품 절차를 한눈에 정리했습니다.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/switcher.css">
 <link rel="stylesheet" href="assets/css/b.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "당일 매장에서 원두를 살 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 매장 원두는 오전 9시부터 그날 볶은 것부터 꺼내 둡니다. 200g부터 살 수 있고, 오전 11시 전에 주문하시면 14시에 바로 출고돼요."}},
-    {"@type": "Question", "name": "갈아서 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "요청하시면 드립·모카포트·에스프레소용으로 갈아 드립니다. 다만 갈고 나면 향이 빨리 날아가 원두로 받으시길 권해요."}},
-    {"@type": "Question", "name": "산미가 부담스러운데 어떤 원두가 좋을까요?", "acceptedAnswer": {"@type": "Answer", "text": "브라질 세하도나 마당 블렌드로 시작해 보세요. 산미가 5단계 중 1~2단계라 부담이 적습니다."}},
-    {"@type": "Question", "name": "세금계산서 발행이 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "사업자 납품은 매월 1일에 한꺼번에 발행하고, 개인 구매는 현금영수증만 끊어 드립니다."}},
-    {"@type": "Question", "name": "배송은 얼마나 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "출고 다음 날 도착해요(수도권 기준). 지방은 하루 더 걸리고, 제주·도서산간은 배송비 2,000원이 추가됩니다."}},
-    {"@type": "Question", "name": "교환·환불은 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "받은 날부터 7일 안에, 봉투를 열지 않은 경우만 바꿔 드립니다. 로스팅 날짜가 잘못 적혀 있으면 바로 새로 보내 드립니다."}}
-  ]
-}
-</script>
 </head>
 <body>
+
+<div class="demo-ribbon" role="note">
+  <span class="demo-ribbon__tag">가상 시안 예시</span>
+  <span class="demo-ribbon__txt">실존하지 않는 가상 브랜드입니다 — 12월 23일 날짜·02-0000-0000 전화번호·연무장길 42 주소·가격은 모두 실제 영업 정보가 아닙니다.</span>
+</div>
 
 <div class="topbar">
   <div class="topbar__in">
@@ -84,13 +76,45 @@
     </div>
   </section>
 
-  <section class="guide" aria-label="취향 빠른 안내">
+  <section class="guide" id="guide" aria-labelledby="guideTitle">
     <div class="wrap guide__in">
-      <p class="guide__q">세 가지 중 하나만 고르세요.</p>
-      <ul class="guide__list">
-        <li><span>산미가 당길 때</span><a href="#compare">에티오피아 구지 함벨라 <span aria-hidden="true">→</span></a></li>
-        <li><span>고소하고 묵직할 때</span><a href="#compare">브라질 세하도 <span aria-hidden="true">→</span></a></li>
-        <li><span>우유를 넣거나 처음일 때</span><a href="#compare">마당 블렌드 <span aria-hidden="true">→</span></a></li>
+      <div class="guide__head">
+        <p class="guide__q" id="guideTitle">세 가지만 답해 주세요.</p>
+        <p class="guide__sub">고르시면 아래 비교표에서 맞는 원두를 짚어 드립니다.</p>
+      </div>
+      <form class="quiz" id="beanQuiz" aria-label="원두 취향 3문항">
+        <fieldset class="quiz__q">
+          <legend>1. 어떤 맛이 끌리나요?</legend>
+          <span class="quiz__opts">
+            <label class="quiz__opt"><input type="radio" name="q1" value="fruit" checked><span>산미·과일</span></label>
+            <label class="quiz__opt"><input type="radio" name="q1" value="nutty"><span>고소·단맛</span></label>
+          </span>
+        </fieldset>
+        <fieldset class="quiz__q">
+          <legend>2. 어떻게 드시나요?</legend>
+          <span class="quiz__opts">
+            <label class="quiz__opt"><input type="radio" name="q2" value="black" checked><span>블랙으로</span></label>
+            <label class="quiz__opt"><input type="radio" name="q2" value="milk"><span>우유를 넣어서</span></label>
+          </span>
+        </fieldset>
+        <fieldset class="quiz__q">
+          <legend>3. 진하기는?</legend>
+          <span class="quiz__opts">
+            <label class="quiz__opt"><input type="radio" name="q3" value="light" checked><span>가볍게</span></label>
+            <label class="quiz__opt"><input type="radio" name="q3" value="bold"><span>묵직하게</span></label>
+          </span>
+        </fieldset>
+        <button type="submit" class="btn btn--fill quiz__btn">맞는 원두 찾기</button>
+        <p class="quiz__result" id="quizResult" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="wrap guide__links">
+      <p class="guide__qt">바로 찾으시면</p>
+      <ul class="guide__list" data-render="b-guide">
+        <li><span>산미가 당길 때</span><a href="#bean-1">에티오피아 구지 함벨라 <span aria-hidden="true">→</span></a></li>
+        <li><span>고소하고 묵직할 때</span><a href="#bean-3">브라질 세하도 <span aria-hidden="true">→</span></a></li>
+        <li><span>우유를 넣거나 처음일 때</span><a href="#bean-4">마당 블렌드 <span aria-hidden="true">→</span></a></li>
+        <li><span>산미와 단맛 둘 다 원할 때</span><a href="#bean-2">우일라 핀크버번 <span aria-hidden="true">→</span></a></li>
       </ul>
     </div>
   </section>
@@ -98,7 +122,7 @@
   <section class="sec" id="compare">
     <div class="wrap">
       <div class="sec__head">
-        <h2>어떤 원두가 내 입에 맞나요?</h2>
+        <h2>원두 4종 맛·가격 비교</h2>
         <p>네 가지 원두를 같은 기준으로 적었습니다. 산미와 바디감은 1부터 5까지, 배전도는 로스팅을 마친 온도입니다.</p>
       </div>
 
@@ -107,56 +131,56 @@
           <caption class="sr-only">원두별 산지·가공·산미·바디감·배전도·향미·가격 비교표</caption>
           <thead>
             <tr>
-              <th scope="col">원두</th>
-              <th scope="col">산지 · 가공</th>
-              <th scope="col">산미</th>
-              <th scope="col">바디감</th>
-              <th scope="col">배전도</th>
-              <th scope="col">향미</th>
-              <th scope="col">200g</th>
-              <th scope="col">1kg</th>
+              <th scope="col" id="cmp-h-bean">원두</th>
+              <th scope="col" id="cmp-h-origin">산지 · 가공</th>
+              <th scope="col" id="cmp-h-acid">산미</th>
+              <th scope="col" id="cmp-h-body">바디감</th>
+              <th scope="col" id="cmp-h-roast">배전도</th>
+              <th scope="col" id="cmp-h-notes">향미</th>
+              <th scope="col" id="cmp-h-200">200g</th>
+              <th scope="col" id="cmp-h-1000">1kg</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <th scope="row" data-label="원두"><strong>에티오피아 구지 함벨라</strong><span>싱글 오리진</span></th>
-              <td data-label="산지 · 가공">구지 · 워시드 · 1,980m</td>
-              <td data-label="산미"><span class="meter" role="img" aria-label="산미 5단계 중 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>4</b></td>
-              <td data-label="바디감"><span class="meter" role="img" aria-label="바디감 5단계 중 2"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2</b></td>
-              <td data-label="배전도">라이트 · 198℃</td>
-              <td data-label="향미">복숭아 · 자스민 · 얼그레이</td>
-              <td data-label="200g" class="num">14,000원</td>
-              <td data-label="1kg" class="num">58,000원</td>
+          <tbody data-render="b-compare">
+            <tr id="bean-1" data-bean-id="guji">
+              <th scope="row" id="cmp-r1" headers="cmp-h-bean" data-label="원두"><strong>에티오피아 구지 함벨라</strong><span>싱글 오리진</span></th>
+              <td data-label="산지 · 가공" headers="cmp-h-origin cmp-r1">구지 · 워시드 · 1,980m</td>
+              <td data-label="산미" headers="cmp-h-acid cmp-r1"><span class="meter" role="img" aria-label="산미 5단계 중 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>4</b></td>
+              <td data-label="바디감" headers="cmp-h-body cmp-r1"><span class="meter" role="img" aria-label="바디감 5단계 중 2"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2</b></td>
+              <td data-label="배전도" headers="cmp-h-roast cmp-r1">라이트 · 198℃</td>
+              <td data-label="향미" headers="cmp-h-notes cmp-r1">복숭아 · 자스민 · 얼그레이</td>
+              <td data-label="200g" headers="cmp-h-200 cmp-r1" class="num">14,000원</td>
+              <td data-label="1kg" headers="cmp-h-1000 cmp-r1" class="num">58,000원</td>
             </tr>
-            <tr>
-              <th scope="row" data-label="원두"><strong>콜롬비아 우일라 핑크버번</strong><span>싱글 오리진</span></th>
-              <td data-label="산지 · 가공">우일라 · 내추럴 · 1,750m</td>
-              <td data-label="산미"><span class="meter" role="img" aria-label="산미 5단계 중 3"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>3</b></td>
-              <td data-label="바디감"><span class="meter" role="img" aria-label="바디감 5단계 중 3"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>3</b></td>
-              <td data-label="배전도">미디엄 · 204℃</td>
-              <td data-label="향미">딸기 · 카라멜 · 카카오</td>
-              <td data-label="200g" class="num">15,000원</td>
-              <td data-label="1kg" class="num">62,000원</td>
+            <tr id="bean-2" data-bean-id="huila">
+              <th scope="row" id="cmp-r2" headers="cmp-h-bean" data-label="원두"><strong>콜롬비아 우일라 핑크버번</strong><span>싱글 오리진</span></th>
+              <td data-label="산지 · 가공" headers="cmp-h-origin cmp-r2">우일라 · 내추럴 · 1,750m</td>
+              <td data-label="산미" headers="cmp-h-acid cmp-r2"><span class="meter" role="img" aria-label="산미 5단계 중 3"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>3</b></td>
+              <td data-label="바디감" headers="cmp-h-body cmp-r2"><span class="meter" role="img" aria-label="바디감 5단계 중 3"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>3</b></td>
+              <td data-label="배전도" headers="cmp-h-roast cmp-r2">미디엄 · 204℃</td>
+              <td data-label="향미" headers="cmp-h-notes cmp-r2">딸기 · 카라멜 · 카카오</td>
+              <td data-label="200g" headers="cmp-h-200 cmp-r2" class="num">15,000원</td>
+              <td data-label="1kg" headers="cmp-h-1000 cmp-r2" class="num">62,000원</td>
             </tr>
-            <tr>
-              <th scope="row" data-label="원두"><strong>브라질 세하도 옐로우버번</strong><span>싱글 오리진</span></th>
-              <td data-label="산지 · 가공">세하도 · 펄프드 내추럴 · 1,100m</td>
-              <td data-label="산미"><span class="meter" role="img" aria-label="산미 5단계 중 1"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1</b></td>
-              <td data-label="바디감"><span class="meter" role="img" aria-label="바디감 5단계 중 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>4</b></td>
-              <td data-label="배전도">미디엄다크 · 211℃</td>
-              <td data-label="향미">헤이즐넛 · 밀크초콜릿 · 통곡물</td>
-              <td data-label="200g" class="num">11,000원</td>
-              <td data-label="1kg" class="num">44,000원</td>
+            <tr id="bean-3" data-bean-id="seha">
+              <th scope="row" id="cmp-r3" headers="cmp-h-bean" data-label="원두"><strong>브라질 세하도 옐로우버번</strong><span>싱글 오리진</span></th>
+              <td data-label="산지 · 가공" headers="cmp-h-origin cmp-r3">세하도 · 펄프드 내추럴 · 1,100m</td>
+              <td data-label="산미" headers="cmp-h-acid cmp-r3"><span class="meter" role="img" aria-label="산미 5단계 중 1"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1</b></td>
+              <td data-label="바디감" headers="cmp-h-body cmp-r3"><span class="meter" role="img" aria-label="바디감 5단계 중 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>4</b></td>
+              <td data-label="배전도" headers="cmp-h-roast cmp-r3">미디엄다크 · 211℃</td>
+              <td data-label="향미" headers="cmp-h-notes cmp-r3">헤이즐넛 · 밀크초콜릿 · 통곡물</td>
+              <td data-label="200g" headers="cmp-h-200 cmp-r3" class="num">11,000원</td>
+              <td data-label="1kg" headers="cmp-h-1000 cmp-r3" class="num">44,000원</td>
             </tr>
-            <tr>
-              <th scope="row" data-label="원두"><strong>마당 블렌드</strong><span>시그니처 블렌드</span></th>
-              <td data-label="산지 · 가공">브라질 60 · 콜롬비아 30 · 에티오피아 10</td>
-              <td data-label="산미"><span class="meter" role="img" aria-label="산미 5단계 중 2"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2</b></td>
-              <td data-label="바디감"><span class="meter" role="img" aria-label="바디감 5단계 중 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>4</b></td>
-              <td data-label="배전도">미디엄 · 209℃</td>
-              <td data-label="향미">구운 아몬드 · 흑설탕 · 오렌지 껍질</td>
-              <td data-label="200g" class="num">12,000원</td>
-              <td data-label="1kg" class="num">48,000원</td>
+            <tr id="bean-4" data-bean-id="blend">
+              <th scope="row" id="cmp-r4" headers="cmp-h-bean" data-label="원두"><strong>마당 블렌드</strong><span>시그니처 블렌드</span></th>
+              <td data-label="산지 · 가공" headers="cmp-h-origin cmp-r4">브라질 60 · 콜롬비아 30 · 에티오피아 10</td>
+              <td data-label="산미" headers="cmp-h-acid cmp-r4"><span class="meter" role="img" aria-label="산미 5단계 중 2"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2</b></td>
+              <td data-label="바디감" headers="cmp-h-body cmp-r4"><span class="meter" role="img" aria-label="바디감 5단계 중 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>4</b></td>
+              <td data-label="배전도" headers="cmp-h-roast cmp-r4">미디엄다크 · 209℃</td>
+              <td data-label="향미" headers="cmp-h-notes cmp-r4">구운 아몬드 · 흑설탕 · 오렌지 껍질</td>
+              <td data-label="200g" headers="cmp-h-200 cmp-r4" class="num">12,000원</td>
+              <td data-label="1kg" headers="cmp-h-1000 cmp-r4" class="num">48,000원</td>
             </tr>
           </tbody>
         </table>
@@ -179,10 +203,10 @@
       <div class="sched-wrap">
         <table class="sched">
           <caption class="sr-only">주문 시각별 로스팅·출고·도착 일정</caption>
-          <thead><tr><th scope="col">주문</th><th scope="col">로스팅</th><th scope="col">출고</th><th scope="col">도착 (수도권)</th></tr></thead>
+          <thead><tr><th scope="col" id="sched-h-order">주문</th><th scope="col" id="sched-h-roast">로스팅</th><th scope="col" id="sched-h-ship">출고</th><th scope="col" id="sched-h-arrive">도착 (수도권)</th></tr></thead>
           <tbody>
-            <tr><th scope="row" data-label="주문">오늘 11:00 전</th><td data-label="로스팅">오늘 08:00</td><td data-label="출고">오늘 14:00</td><td data-label="도착 (수도권)"><strong>내일</strong></td></tr>
-            <tr><th scope="row" data-label="주문">오늘 11:00 후</th><td data-label="로스팅">내일 08:00</td><td data-label="출고">내일 14:00</td><td data-label="도착 (수도권)"><strong>모레</strong></td></tr>
+            <tr><th scope="row" id="sched-r1" headers="sched-h-order" data-label="주문">오늘 11:00 전</th><td data-label="로스팅" headers="sched-h-roast sched-r1">오늘 08:00</td><td data-label="출고" headers="sched-h-ship sched-r1">오늘 14:00</td><td data-label="도착 (수도권)" headers="sched-h-arrive sched-r1"><strong>내일</strong></td></tr>
+            <tr><th scope="row" id="sched-r2" headers="sched-h-order" data-label="주문">오늘 11:00 후</th><td data-label="로스팅" headers="sched-h-roast sched-r2">내일 08:00</td><td data-label="출고" headers="sched-h-ship sched-r2">내일 14:00</td><td data-label="도착 (수도권)" headers="sched-h-arrive sched-r2"><strong>모레</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -371,6 +395,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/js/data.js"></script>
 <script src="assets/js/common.js"></script>
 </body>
 </html>

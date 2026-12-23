@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마당 로스터리 — 아침 여덟 시, 원두가 갓 익는다 (C안 · 인상·브랜드형)</title>
-<meta name="description" content="서울 성수동 마당 로스터리 — 매일 아침 여덟 시, 그날 팔 만큼만 볶는 싱글 오리진 원두와 천연발효 소금빵. 연무장길 42, 1층.">
+<meta name="description" content="서울 성수동 마당 로스터리 — 매일 아침 여덟 시, 그날 팔 만큼만 볶는 싱글 오리진과 시그니처 블렌드 원두, 천연발효 소금빵. 연무장길 42, 1층.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +18,7 @@
 <body>
 
 <header class="site-head" id="siteHead">
-  <nav class="site-head__nav" aria-label="C안 주요 메뉴">
+  <nav class="site-head__nav" id="siteNav" aria-label="C안 주요 메뉴">
     <a href="#story">이야기</a>
     <a href="#beans">원두</a>
     <a href="#space">공간</a>
@@ -25,6 +26,7 @@
   </nav>
   <a class="site-head__logo" href="c.html" aria-label="마당 로스터리 C안 처음으로">MADANG ROASTERY</a>
   <a class="site-head__cta" href="#" data-toast="시안용 안내입니다 — 실제 오픈 시 원두 스토어로 이어집니다.">원두 스토어</a>
+  <button class="site-head__menu" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="메뉴 열기"><span></span><span></span></button>
 </header>
 
 <main>
@@ -40,6 +42,7 @@
       </div>
 
       <div class="hero__copy">
+        <p class="demo-badge" role="note"><b>가상 시안 예시</b><span>실존하지 않는 가상 브랜드입니다 · 날짜·전화·주소·가격은 실제 영업 정보가 아닙니다</span></p>
         <p class="hero__eyebrow">서울 성수동 · 연무장길 42</p>
         <h1><span class="hero__line"><span>아침 여덟 시,</span></span><span class="hero__line"><span>원두가 갓 익는다.</span></span></h1>
         <div class="hero__cta">
@@ -55,12 +58,13 @@
   <section class="statement" id="story">
     <div class="wrap statement__in">
       <h2 class="statement__h">
-        <span class="rv-line"><span>향은 하루면</span></span>
-        <span class="rv-line"><span>날아갑니다.</span></span>
+        <span class="rv-line"><span>봉투마다</span></span>
+        <span class="rv-line"><span>볶은 날짜를</span></span>
+        <span class="rv-line"><span>적습니다.</span></span>
       </h2>
       <div class="statement__body rv">
-        <p>그래서 볶은 날을 크게 적습니다. 매일 아침 여덟 시, 그날 팔 만큼만 볶고 그날 다 나갑니다.</p>
-        <p>성수동 연무장길의 작은 로스터리. 싱글 오리진 세 가지와 천연발효 사워도우를 굽습니다.</p>
+        <p>매일 아침 여덟 시, 그날 팔 만큼만 볶아 그날 봉투에 날짜를 적어 나갑니다. 볶은 지 사흘에서 보름 사이가 향이 가장 좋습니다.</p>
+        <p>성수동 연무장길의 작은 로스터리. 싱글 오리진 세 가지와 시그니처 블렌드 한 가지, 그리고 천연발효 사워도우를 굽습니다.</p>
       </div>
     </div>
   </section>
@@ -77,8 +81,8 @@
     <div class="wrap beans__grid">
       <div class="beans__head">
         <p class="kicker">이번 주 원두</p>
-        <h2 class="rv-line"><span>세 가지.</span></h2>
-        <p class="beans__lead rv">12월 23일 아침 여덟 시에 볶았습니다. 200g 12,000원부터, 봉투마다 볶은 날을 적습니다.</p>
+        <h2 class="rv-line"><span>네 가지.</span></h2>
+        <p class="beans__lead rv">12월 23일 아침 여덟 시에 볶았습니다. 200g 11,000원부터, 봉투마다 볶은 날을 적습니다.</p>
         <a class="btn btn--line" href="#" data-toast="시안용 안내입니다 — 실제 오픈 시 원두 스토어로 이어집니다.">원두 스토어</a>
         <figure class="beans__thumb rv">
           <img src="assets/img/c-beans.jpg" width="1344" height="756" loading="lazy" alt="식힘대 안에서 윤기가 도는 갓 볶은 원두의 클로즈업">
@@ -86,8 +90,8 @@
         </figure>
       </div>
 
-      <ol class="beans__list">
-        <li class="rv">
+      <ol class="beans__list" data-render="c-beans">
+        <li class="rv" data-bean-id="guji">
           <a class="beans__link" href="#" data-toast="시안용 안내입니다 — 실제 오픈 시 [구지 함벨라] 상품 페이지로 이어집니다.">
             <span class="beans__row">
               <span class="beans__txt">
@@ -99,7 +103,7 @@
             </span>
           </a>
         </li>
-        <li class="rv">
+        <li class="rv" data-bean-id="huila">
           <a class="beans__link" href="#" data-toast="시안용 안내입니다 — 실제 오픈 시 [우일라 핑크버번] 상품 페이지로 이어집니다.">
             <span class="beans__row">
               <span class="beans__txt">
@@ -111,7 +115,19 @@
             </span>
           </a>
         </li>
-        <li class="rv">
+        <li class="rv" data-bean-id="seha">
+          <a class="beans__link" href="#" data-toast="시안용 안내입니다 — 실제 오픈 시 [브라질 세하도] 상품 페이지로 이어집니다.">
+            <span class="beans__row">
+              <span class="beans__txt">
+                <h3>브라질 세하도</h3>
+                <span class="beans__meta">브라질 · 펄프드 내추럴 · 미디엄다크</span>
+                <span class="beans__note">헤이즐넛, 밀크초콜릿, 통곡물. 산미가 적고 묵직해서 우유와 잘 어울립니다.</span>
+              </span>
+              <span class="beans__price">200g 11,000원</span>
+            </span>
+          </a>
+        </li>
+        <li class="rv" data-bean-id="blend">
           <a class="beans__link" href="#" data-toast="시안용 안내입니다 — 실제 오픈 시 [마당 블렌드] 상품 페이지로 이어집니다.">
             <span class="beans__row">
               <span class="beans__txt">
@@ -191,11 +207,34 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/js/data.js"></script>
 <script src="assets/js/common.js"></script>
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var head = document.getElementById('siteHead');
+  var menuBtn = document.getElementById('menuToggle');
+  var siteNav = document.getElementById('siteNav');
+
+  // 모바일 메뉴 (760px 이하): 버튼으로 열고 Esc·링크 선택 시 닫는다
+  function setMenu(open) {
+    head.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  }
+  if (menuBtn && siteNav) {
+    menuBtn.addEventListener('click', function () {
+      setMenu(!head.classList.contains('is-open'));
+    });
+    siteNav.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && head.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
+    });
+    var mq = window.matchMedia('(min-width: 761px)');
+    if (mq.addEventListener) mq.addEventListener('change', function (ev) { if (ev.matches) setMenu(false); });
+  }
   var hero = document.querySelector('.hero');
   var stage = document.querySelector('.hero__stage');
   var ticking = false;
