@@ -70,7 +70,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid curre
 .hero__copy h1{font-family:var(--serif);font-size:clamp(40px,5.4vw,84px);font-weight:600;line-height:1.15;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 2px 30px rgba(15,9,5,.25)}
 .hero__copy p{margin-top:22px;font-size:clamp(15px,1.15vw,17.5px);line-height:1.72;color:rgba(255,255,255,.88);max-width:500px}
 .hero__cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:30px}
-.hero__addr{position:absolute;right:clamp(20px,3.4vw,52px);bottom:38px;font-size:12px;letter-spacing:.05em;color:rgba(255,255,255,.72);z-index:2}
+.hero__addr{position:absolute;right:clamp(20px,3.4vw,52px);bottom:68px;font-size:12px;letter-spacing:.05em;color:rgba(255,255,255,.72);z-index:2}
 
 /* ---------- 스크롤 뒤 따라오는 띠 ---------- */
 .subbar{position:sticky;top:0;z-index:200;background:rgba(247,242,231,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}

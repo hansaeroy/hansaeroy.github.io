@@ -31,6 +31,11 @@ Awwwards Site of the Day(2026-12-05) **PDA Architecture** (https://pda.archi/) �
 - **연도 불일치**: 숭인동 목욕탕(2025 준공) 노트를 `2026.11 · 준공 1년` 회고로 정리하고 모달 본문에 `2025년 11월` 명시.
 - **막다른 링크**: 작업 노트 4건을 각각의 `#note-n1~n4` 상세 모달(`<dialog id="noteDialog">`, Esc·배경 클릭·닫기 버튼, 포커스 복귀)로 연결.
 
+## 2026-12-23 재검수 남은 결함 수정
+
+- **메뉴 포커스 트랩**: 메뉴(`#menu`)가 열리면 본문 `<main>`·스킵 링크·헤더 로고에 `inert` + `aria-hidden="true"`를 적용하고(접힌 내비·CTA도 함께), 포커스를 첫 메뉴 링크로 옮긴다. 열려 있는 동안 `Tab`/`Shift+Tab`은 `#menu` 안에서만 돌고, `Escape`로 닫으면 `inert`를 풀고 메뉴 버튼(`#menuBtn`)으로 포커스를 되돌린다.
+- **실제 tel:/mailto: 링크 제거**: HTML에서 `href="tel:..."`·`href="mailto:..."`를 모두 없애고 `<button type="button" class="js-demo-contact">` 데모 트리거로 바꿨다(클릭 시 가상 안내 토스트). JS를 끄거나 링크 메뉴로 열어도 OS 앱이 뜨지 않는다.
+
 ## 파일
 
 ```

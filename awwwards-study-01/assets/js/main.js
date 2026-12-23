@@ -77,21 +77,48 @@
 
   /* ───────── 메뉴 (페이지를 아래로 밀어 내리는 패널) ───────── */
   var menuBtn = qs('#menuBtn'), menu = qs('#menu');
-  function setMenu(open){
+  var mainEl = qs('#main'), skipLink = qs('.skip'), hdrLogo = qs('.hdr__logo');
+  function menuFocusables(){
+    return qsa('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', menu).filter(function(el){
+      return el.getClientRects().length > 0;
+    });
+  }
+  function setMenu(open, restoreFocus){
+    var wasOpen = body.classList.contains('menu-open');
     body.classList.toggle('menu-open', open);
     body.classList.toggle('is-locked', open);
     setInert(menu, !open);
     menu.setAttribute('aria-hidden', open ? 'false' : 'true');
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    // 메뉴가 열려 있는 동안에는 본문(<main>)·스킵 링크·헤더 로고를 접근성 트리와 탭 순서에서 뺀다
+    setInert(mainEl, open);
+    setInert(skipLink, open);
+    setInert(hdrLogo, open);
     syncHdrA11y(window.scrollY > 90);
+    if (open && !wasOpen){
+      var first = menuFocusables()[0];
+      if (first) first.focus();
+    }
+    if (!open && wasOpen && restoreFocus && menuBtn && menuBtn.getClientRects().length){
+      menuBtn.focus();
+    }
   }
   if (menuBtn && menu){
     menuBtn.addEventListener('click', function(){
-      setMenu(!body.classList.contains('menu-open'));
+      var open = !body.classList.contains('menu-open');
+      setMenu(open, false);
     });
     doc.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false);
+      if (!body.classList.contains('menu-open')) return;
+      if (e.key === 'Escape'){ setMenu(false, true); return; }
+      if (e.key !== 'Tab') return;
+      var f = menuFocusables();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1], active = doc.activeElement;
+      if (!menu.contains(active)){ e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+      if (e.shiftKey && active === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && active === last){ e.preventDefault(); first.focus(); }
     });
   }
 
@@ -154,20 +181,21 @@
     noteDialog.addEventListener('close', function(){ if (lastNoteLink && lastNoteLink.focus) lastNoteLink.focus(); });
   }
 
-  qsa('a[href^="mailto:"], a[href^="tel:"]').forEach(function(a){
-    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim();
-    if (!a.hasAttribute('aria-label')) a.setAttribute('aria-label', txt + ' — 가상 예시, 실제 연결 안 됨');
+  // 가상 연락처(전화·메일) 버튼에 가상 예시 표기를 넣는다 — 실제 tel:/mailto: 링크는 HTML에 두지 않는다
+  qsa('.js-demo-contact').forEach(function(btn){
+    var txt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!btn.hasAttribute('aria-label')) btn.setAttribute('aria-label', txt + ' — 가상 예시, 실제 연결 안 됨');
   });
 
   doc.addEventListener('click', function(e){
-    var a = e.target.closest ? e.target.closest('a') : null;
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0){
+    var contactBtn = e.target.closest ? e.target.closest('.js-demo-contact') : null;
+    if (contactBtn){
       e.preventDefault();
-      showToast('가상 포트폴리오 예시입니다 — 실제 ' + (href.indexOf('mailto:') === 0 ? '메일 주소' : '전화번호') + '가 아니라 연결되지 않습니다.');
+      showToast(contactBtn.getAttribute('data-demo') || '가상 포트폴리오 예시입니다 — 실제 연락처가 아니라 연결되지 않습니다.');
       return;
     }
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
     if (a.classList.contains('js-demo')){
       e.preventDefault();
       showToast(a.getAttribute('data-demo') || '가상 포트폴리오 예시입니다 — 실제 연결이 없는 데모 링크입니다.');

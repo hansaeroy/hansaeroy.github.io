@@ -20,7 +20,7 @@
 
 <div class="topbar">
   <div class="topbar__in">
-    <p class="topbar__tick"><span class="live" aria-hidden="true"></span>오늘 로스팅 12월 23일(수) 오전 8시</p>
+    <p class="topbar__tick"><span class="live" aria-hidden="true"></span>오늘 로스팅 12월 23일(수) 오전 8시부터</p>
     <p class="topbar__ship">오늘 11:00 전 주문 → <strong>오늘 14:00 출고</strong> · 수도권 내일 도착</p>
     <a class="topbar__tel" href="tel:02-0000-0000">02-0000-0000</a>
   </div>
@@ -58,7 +58,7 @@
       <div class="hero__copy">
         <p class="hero__kicker">마당 로스터리 · 서울 성수</p>
         <h1>어떤 원두가<br>내 입에 맞나요?</h1>
-        <p class="hero__sub">산미·바디감·배전도를 1부터 5까지 적어 두었습니다. 아래 비교표에서 골라 보시고, 세 가지만 답해 주시면 맞는 원두를 바로 알려 드립니다.</p>
+        <p class="hero__sub">산미·바디감은 1~5, 배전도와 배출 온도를 적어 두었습니다. 아래 비교표에서 골라 보시고, 세 가지만 답해 주시면 맞는 원두를 바로 알려 드립니다.</p>
         <div class="hero__cta">
           <a class="btn btn--fill" href="#compare">원두 취향 비교하기</a>
           <a class="btn btn--out" href="#wholesale">납품 샘플 신청</a>
@@ -114,7 +114,7 @@
         <li><span>산미가 당길 때</span><a href="#bean-1">에티오피아 구지 함벨라 <span aria-hidden="true">→</span></a></li>
         <li><span>고소하고 묵직할 때</span><a href="#bean-3">브라질 세하도 <span aria-hidden="true">→</span></a></li>
         <li><span>우유를 넣거나 처음일 때</span><a href="#bean-4">마당 블렌드 <span aria-hidden="true">→</span></a></li>
-        <li><span>산미와 단맛 둘 다 원할 때</span><a href="#bean-2">우일라 핀크버번 <span aria-hidden="true">→</span></a></li>
+        <li><span>산미와 단맛 둘 다 원할 때</span><a href="#bean-2">우일라 핑크버번 <span aria-hidden="true">→</span></a></li>
       </ul>
     </div>
   </section>
@@ -123,7 +123,7 @@
     <div class="wrap">
       <div class="sec__head">
         <h2>원두 4종 맛·가격 비교</h2>
-        <p>네 가지 원두를 같은 기준으로 적었습니다. 산미와 바디감은 1부터 5까지, 배전도는 로스팅을 마친 온도입니다.</p>
+        <p>네 가지 원두를 같은 기준으로 적었습니다. 산미와 바디감은 1부터 5까지, 배전도와 배출 온도는 로스팅을 마친 단계와 온도를 함께 적었습니다.</p>
       </div>
 
       <div class="cmp-wrap">
@@ -197,7 +197,7 @@
     <div class="wrap">
       <div class="sec__head">
         <h2>언제 볶아서 보내나요?</h2>
-        <p>매일 아침 8시에 그날 팔 만큼만 볶습니다. 미리 볶아 쌓아 두지 않습니다.</p>
+        <p>매일 아침 8시부터 그날 팔 만큼만 볶습니다. 미리 볶아 쌓아 두지 않습니다.</p>
       </div>
 
       <div class="sched-wrap">
@@ -205,16 +205,16 @@
           <caption class="sr-only">주문 시각별 로스팅·출고·도착 일정</caption>
           <thead><tr><th scope="col" id="sched-h-order">주문</th><th scope="col" id="sched-h-roast">로스팅</th><th scope="col" id="sched-h-ship">출고</th><th scope="col" id="sched-h-arrive">도착 (수도권)</th></tr></thead>
           <tbody>
-            <tr><th scope="row" id="sched-r1" headers="sched-h-order" data-label="주문">오늘 11:00 전</th><td data-label="로스팅" headers="sched-h-roast sched-r1">오늘 08:00</td><td data-label="출고" headers="sched-h-ship sched-r1">오늘 14:00</td><td data-label="도착 (수도권)" headers="sched-h-arrive sched-r1"><strong>내일</strong></td></tr>
-            <tr><th scope="row" id="sched-r2" headers="sched-h-order" data-label="주문">오늘 11:00 후</th><td data-label="로스팅" headers="sched-h-roast sched-r2">내일 08:00</td><td data-label="출고" headers="sched-h-ship sched-r2">내일 14:00</td><td data-label="도착 (수도권)" headers="sched-h-arrive sched-r2"><strong>모레</strong></td></tr>
+            <tr><th scope="row" id="sched-r1" headers="sched-h-order" data-label="주문">오늘 11:00 전</th><td data-label="로스팅" headers="sched-h-roast sched-r1">오늘 <span data-op="roastStart">08:00</span>부터</td><td data-label="출고" headers="sched-h-ship sched-r1">오늘 14:00</td><td data-label="도착 (수도권)" headers="sched-h-arrive sched-r1"><strong>내일</strong></td></tr>
+            <tr><th scope="row" id="sched-r2" headers="sched-h-order" data-label="주문">오늘 11:00 후</th><td data-label="로스팅" headers="sched-h-roast sched-r2">내일 <span data-op="roastStart">08:00</span>부터</td><td data-label="출고" headers="sched-h-ship sched-r2">내일 14:00</td><td data-label="도착 (수도권)" headers="sched-h-arrive sched-r2"><strong>모레</strong></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">지방은 하루 더 걸리고, 제주·도서산간은 배송비 2,000원이 추가됩니다. 일요일에도 오전 8시에 볶습니다.</p>
+      <p class="note">지방은 하루 더 걸리고, 제주·도서산간은 배송비 2,000원이 추가됩니다. 일요일에도 오전 8시부터 볶습니다.</p>
 
       <dl class="facts2">
         <div><dt>볶은 날짜는 어디에 있나요?</dt><dd>봉투 뒷면 라벨 위쪽 왼쪽에 찍어 보냅니다. 라벨에는 산지와 배전도도 함께 적습니다.</dd></div>
-        <div><dt>언제까지 마시나요?</dt><dd>볶은 지 3일에서 14일 사이가 가장 좋습니다. 그 사이에 드시고, 남으면 지퍼를 닫아 서늘한 곳에 두세요.</dd></div>
+        <div><dt>언제까지 마시나요?</dt><dd>볶은 지 <span data-op="bestWindow">3일~보름</span> 사이가 가장 좋습니다. 그 사이에 드시고, 남으면 지퍼를 닫아 서늘한 곳에 두세요.</dd></div>
         <div><dt>냉장고에 넣어도 되나요?</dt><dd>권하지 않습니다. 꺼내고 넣을 때 온도 차로 물방울이 생기고, 냉장고 냄새가 옮습니다.</dd></div>
         <div><dt>갈아서 받을 수 있나요?</dt><dd>요청하시면 드립·모카포트·에스프레소용으로 갈아 드립니다. 다만 향이 빨리 날아가 원두로 받으시길 권해요.</dd></div>
       </dl>
@@ -266,7 +266,7 @@
             </tbody>
           </table>
         </div>
-        <p class="note">소금빵은 한 판에 36개씩, 하루 네 번 굽습니다. 17:00 판이 마지막입니다.</p>
+        <p class="note">소금빵은 한 판에 36개씩, <span data-op="saltBreadCount">하루 네 번</span> 굽습니다. <span data-op="saltBreadLast">17:00</span> 판이 마지막입니다.</p>
       </div>
       <figure class="bake__fig">
         <img src="assets/img/b-bread.jpg" width="1152" height="864" loading="lazy" alt="흰 유산지 위에 놓인 갓 구운 소금빵 다섯 개">
@@ -367,7 +367,7 @@
     </div>
     <dl class="foot__info">
       <div><dt>전화</dt><dd><a href="tel:02-0000-0000">02-0000-0000</a></dd></div>
-      <div><dt>로스팅</dt><dd>매일 08:00 · 11:00 주문 마감 · 14:00 출고</dd></div>
+      <div><dt>로스팅</dt><dd>매일 08:00부터 · 11:00 주문 마감 · 14:00 출고</dd></div>
       <div><dt>오시는 길</dt><dd>성수역 4번 출구 도보 6분 · 건물 뒤 주차 3대</dd></div>
     </dl>
     <nav class="foot__nav" aria-label="B안 바닥 메뉴">
@@ -386,11 +386,14 @@
   </div>
 </footer>
 
-<nav class="plan-switch" aria-label="메인 3안 전환">
-  <a href="a.html"><b>A</b> <span>안심</span></a>
-  <a href="b.html" aria-current="page"><b>B</b> <span>정보</span></a>
-  <a href="c.html"><b>C</b> <span>브랜드</span></a>
-  <a href="index.html">비교 홈</a>
+<nav class="plan-switch plan-switch--corner" aria-label="메인 3안 전환">
+  <div class="plan-switch__links" id="planSwitchLinks">
+    <a href="a.html"><b>A</b> <span>안심</span></a>
+    <a href="b.html" aria-current="page"><b>B</b> <span>정보</span></a>
+    <a href="c.html"><b>C</b> <span>브랜드</span></a>
+    <a href="index.html">비교 홈</a>
+  </div>
+  <button type="button" class="plan-switch__toggle" aria-expanded="false" aria-controls="planSwitchLinks" aria-label="다른 시안 보기" title="다른 시안 보기"><span aria-hidden="true">A·B·C</span></button>
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

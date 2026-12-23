@@ -136,6 +136,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pill:hover{background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 1px var(--paper)}
 .pill--light{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px rgba(236,234,229,.5);height:44px;padding:0 24px}
 .pill--light:hover{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--paper)}
+.js-demo-contact{cursor:pointer}
 
 /* 미디어 프레임: 안쪽 .media__move 가 패럴랙스, img 가 줌 인 */
 .media{
@@ -243,7 +244,8 @@ body.menu-open .menu__nav .t{transform:none}
 .menu__nav a:hover .t{transform:translateX(14px);transition-duration:.55s;transition-delay:0s}
 .menu__meta{grid-column:8/13;display:flex;flex-direction:column;gap:22px;padding-bottom:6px;font-size:15px;line-height:1.55}
 .menu__meta span{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.09em;color:var(--on-dark-dim);margin-bottom:6px}
-.menu__meta a:hover{color:var(--accent)}
+.menu__meta a:hover,.menu__meta .menu__demo-link:hover{color:var(--accent)}
+.menu__meta .menu__demo-link{display:inline;text-align:left;cursor:pointer}
 
 .page{transition:transform 1s var(--ease-io);will-change:transform;position:relative;background:var(--paper)}
 body.menu-open .page{transform:translateY(220px)}
@@ -525,9 +527,9 @@ body.menu-open .page{transform:translateY(220px)}
 .ft__big{font-size:clamp(28px,3.5vw,52px);line-height:1.24;max-width:15em}
 .ft__col{padding-top:4px}
 .ft__col h4{font-size:11px;font-weight:600;letter-spacing:.09em;color:var(--on-dark-dim);margin-bottom:18px}
-.ft__col p,.ft__col a,.ft__col li{font-size:15px;line-height:1.6}
-.ft__col a{display:block;width:max-content;max-width:100%;position:relative}
-.ft__col a:hover{color:var(--accent)}
+.ft__col p,.ft__col a,.ft__col li,.ft__col button{font-size:15px;line-height:1.6}
+.ft__col a,.ft__col .ft__demo-link{display:block;width:max-content;max-width:100%;position:relative;text-align:left}
+.ft__col a:hover,.ft__col .ft__demo-link:hover{color:var(--accent)}
 .ft__col .dim{color:var(--on-dark-dim);margin-top:6px}
 .ft__bottom{
   display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;

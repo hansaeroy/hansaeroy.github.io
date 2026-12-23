@@ -26,6 +26,48 @@
   .plan-switch a{padding:7px 9px; gap:3px}
 }
 
+/* ---------- 개별 안 페이지(a/b/c) 전환 바: 기본은 본문 끝, 넓은 화면에서는 접힌 작은 토글 ---------
+   고정된 긴 바가 추천 링크·비교표 행을 가리지 않도록,
+   - 1400px 미만: 페이지 맨 아래 흐름에 놓인 평범한 바(겹침 0)
+   - 1400px 이상 + JS: 본문 wrap 바깥 우하단 여백의 작은 토글(접힘). 누르면 위로 펼침
+   - JS 없음: 어느 폭에서도 맨 아래 펼친 바로 보임 */
+.plan-switch--corner{
+  position:static; left:auto; transform:none;
+  width:max-content; max-width:calc(100vw - 24px);
+  margin:18px auto 26px;
+  justify-content:center;
+}
+.plan-switch--corner .plan-switch__links{display:flex; align-items:center; gap:2px}
+.plan-switch--corner .plan-switch__toggle{
+  display:none; align-items:center; justify-content:center;
+  width:44px; min-width:44px; height:44px; padding:0; border:0; border-radius:999px;
+  background:rgba(22,19,16,.82); color:#F4EFE6;
+  font-family:inherit; font-size:10px; font-weight:700; letter-spacing:.02em; line-height:1;
+  cursor:pointer; box-shadow:0 6px 24px rgba(0,0,0,.22);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+}
+.plan-switch--corner .plan-switch__toggle:hover,
+.plan-switch--corner .plan-switch__toggle:focus-visible{background:rgba(22,19,16,.95); color:#fff; outline:2px solid #F2E8D5; outline-offset:2px}
+
+@media (min-width:1400px){
+  html.switcher-js .plan-switch--corner{
+    position:fixed; left:auto; right:10px; bottom:12px; transform:none;
+    margin:0; padding:0; flex-direction:column; align-items:flex-end; gap:8px;
+    max-width:calc(100vw - 20px);
+    background:transparent; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  html.switcher-js .plan-switch--corner .plan-switch__toggle{display:inline-flex}
+  html.switcher-js .plan-switch--corner .plan-switch__links{
+    display:none; flex-direction:column; align-items:stretch; gap:2px;
+    padding:4px; border-radius:14px; background:rgba(22,19,16,.9);
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    box-shadow:0 6px 24px rgba(0,0,0,.22);
+  }
+  html.switcher-js .plan-switch--corner.is-open .plan-switch__links{display:flex}
+  html.switcher-js .plan-switch--corner a{padding:9px 14px}
+  html.switcher-js .plan-switch--corner a:not([aria-current="page"]) span{opacity:.85}
+}
+
 .toast{
   position:fixed; left:50%; bottom:72px; z-index:9500;
   transform:translate(-50%,14px);

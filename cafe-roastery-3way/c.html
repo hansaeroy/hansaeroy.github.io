@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마당 로스터리 — 아침 여덟 시, 원두가 갓 익는다 (C안 · 인상·브랜드형)</title>
-<meta name="description" content="서울 성수동 마당 로스터리 — 매일 아침 여덟 시, 그날 팔 만큼만 볶는 싱글 오리진과 시그니처 블렌드 원두, 천연발효 소금빵. 연무장길 42, 1층.">
+<meta name="description" content="서울 성수동 마당 로스터리 — 매일 아침 여덟 시부터, 그날 팔 만큼만 볶는 싱글 오리진과 시그니처 블렌드 원두, 천연발효 소금빵. 연무장길 42, 1층.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +63,7 @@
         <span class="rv-line"><span>적습니다.</span></span>
       </h2>
       <div class="statement__body rv">
-        <p>매일 아침 여덟 시, 그날 팔 만큼만 볶아 그날 봉투에 날짜를 적어 나갑니다. 볶은 지 사흘에서 보름 사이가 향이 가장 좋습니다.</p>
+        <p>매일 아침 <span data-op="roastStartKo">여덟 시부터</span>, 그날 팔 만큼만 볶아 그날 봉투에 날짜를 적어 나갑니다. 볶은 지 <span data-op="bestWindow">3일~보름</span> 사이가 향이 가장 좋습니다.</p>
         <p>성수동 연무장길의 작은 로스터리. 싱글 오리진 세 가지와 시그니처 블렌드 한 가지, 그리고 천연발효 사워도우를 굽습니다.</p>
       </div>
     </div>
@@ -82,7 +82,7 @@
       <div class="beans__head">
         <p class="kicker">이번 주 원두</p>
         <h2 class="rv-line"><span>네 가지.</span></h2>
-        <p class="beans__lead rv">12월 23일 아침 여덟 시에 볶았습니다. 200g 11,000원부터, 봉투마다 볶은 날을 적습니다.</p>
+        <p class="beans__lead rv">12월 23일 아침 <span data-op="roastPhraseKo">여덟 시부터 볶기 시작</span>했습니다. 200g 11,000원부터, 봉투마다 볶은 날을 적습니다.</p>
         <a class="btn btn--line" href="#" data-toast="시안용 안내입니다 — 실제 오픈 시 원두 스토어로 이어집니다.">원두 스토어</a>
         <figure class="beans__thumb rv">
           <img src="assets/img/c-beans.jpg" width="1344" height="756" loading="lazy" alt="식힘대 안에서 윤기가 도는 갓 볶은 원두의 클로즈업">
@@ -147,7 +147,7 @@
     <img src="assets/img/c-bread.jpg" width="1152" height="864" loading="lazy" alt="어두운 천 위에 놓인 밀가루 묻은 천연발효 사워도우와 소금빵" data-parallax>
     <figcaption class="band__cap">
       <span class="band__big">열 시 반,<br>첫 소금빵.</span>
-      <span class="band__small">소금빵 10:30 · 13:00 · 15:30 · 17:00 — 사워도우 11:00</span>
+      <span class="band__small">소금빵 <span data-op="saltBreadTimesText">10:30 · 13:00 · 15:30 · 17:00</span> — 사워도우 11:00</span>
     </figcaption>
   </figure>
 
@@ -198,11 +198,14 @@
   </div>
 </footer>
 
-<nav class="plan-switch" aria-label="메인 3안 전환">
-  <a href="a.html"><b>A</b> <span>안심</span></a>
-  <a href="b.html"><b>B</b> <span>정보</span></a>
-  <a href="c.html" aria-current="page"><b>C</b> <span>브랜드</span></a>
-  <a href="index.html">비교 홈</a>
+<nav class="plan-switch plan-switch--corner" aria-label="메인 3안 전환">
+  <div class="plan-switch__links" id="planSwitchLinks">
+    <a href="a.html"><b>A</b> <span>안심</span></a>
+    <a href="b.html"><b>B</b> <span>정보</span></a>
+    <a href="c.html" aria-current="page"><b>C</b> <span>브랜드</span></a>
+    <a href="index.html">비교 홈</a>
+  </div>
+  <button type="button" class="plan-switch__toggle" aria-expanded="false" aria-controls="planSwitchLinks" aria-label="다른 시안 보기" title="다른 시안 보기"><span aria-hidden="true">A·B·C</span></button>
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
