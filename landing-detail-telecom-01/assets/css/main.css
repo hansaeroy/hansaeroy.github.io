@@ -182,8 +182,7 @@ section[id], [id^="pkg-"], #top { scroll-margin-top: 16px; }
   box-shadow: 0 34px 80px rgba(2, 6, 30, .5); transform: rotate(-2.2deg);
   border-bottom: 6px solid var(--yellow);
 }
-.receipt__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; font-size: 12px; font-weight: 700; color: #6a7494; }
-.receipt__no { font-family: var(--font-d); letter-spacing: .04em; color: #8b94b3; white-space: nowrap; }
+.receipt__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; min-height: 18px; font-size: 12px; font-weight: 700; color: #6a7494; }
 .receipt__label { margin: 0; font-family: var(--font-d); font-weight: 800; font-size: 17px; color: var(--ink); }
 .receipt__total { display: flex; align-items: baseline; gap: 5px; margin: 2px 0 8px; }
 .receipt__total strong {
