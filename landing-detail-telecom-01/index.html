@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>속시원통신 (가상 시안) — 인터넷·TV·가전렌탈 최대 지원 혜택 비교</title>
+<meta name="description" content="인터넷·TV·가전렌탈 요금과 사은품, 설치일을 한 화면에서 비교하는 상세페이지형 랜딩 가상 시안입니다.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1230">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Freesentation/paperlogy@main/Paperlogy.css">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<div class="ribbon" role="note">
+  <span class="ribbon__tag" data-bind="demo.ribbon">가상 시안 예시</span>
+  <span class="ribbon__txt" data-bind="demo.bannerText">가상 시안 예시 — 실존하지 않는 가상 브랜드이고, 요금·혜택·후기·일정은 모두 실제 정보가 아닙니다.</span>
+</div>
+
+<noscript>
+  <p class="noscript">이 가상 시안은 JavaScript로 요금과 목록을 불러옵니다. 스크립트를 켜면 패키지·계산기·후기가 모두 보입니다.</p>
+</noscript>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true">
+    <span class="hero__glow hero__glow--1"></span>
+    <span class="hero__glow hero__glow--2"></span>
+    <span class="hero__grid-lines"></span>
+  </div>
+
+  <div class="wrap">
+    <div class="topnav">
+      <a class="logo" href="#top" aria-label="속시원통신 처음으로">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c4.4 0 8-3.6 8-8"/><path d="M8 20c5.5 0 10-4.5 10-10"/><circle cx="19" cy="6" r="1.6" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="logo__txt">속시원통신<small data-bind="brand.nameEn">SUKSIWON TELECOM</small></span>
+      </a>
+      <nav class="topnav__menu" aria-label="주요 섹션">
+        <a href="#calc">혜택 계산</a>
+        <a href="#install">설치 일정</a>
+        <a href="#rental">가전렌탈</a>
+        <a href="#reviews">후기</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <button class="btn btn--yellow btn--sm js-goto" type="button" data-goto="#apply">1분 상담 신청</button>
+    </div>
+
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="badge badge--demo"><span class="badge__dot" aria-hidden="true"></span><span data-bind="demo.heroBadge">가상 시안 예시 · 2026.12 기준</span></p>
+        <p class="hero__eyebrow" data-bind="hero.eyebrow">인터넷 · TV · 가전렌탈, 따로 가입하면 손해</p>
+        <h1 class="hero__title">인터넷 옮길 때<br><em>사은품만</em> 보고<br>바꾸면 손해</h1>
+        <p class="hero__sub" data-bind="hero.sub">매달 내는 요금, 사은품, 설치비, 렌탈료까지 한 장에 놓고 비교합니다. 상담 한 번으로 가상 3사 조건을 나란히 보여드립니다.</p>
+        <div class="hero__cta">
+          <button class="btn btn--yellow btn--lg js-goto" id="hero-cta" type="button" data-goto="#apply">1분 상담 신청하기 <span aria-hidden="true">→</span></button>
+          <a class="btn btn--ghost btn--lg" href="#calc">내 요금 먼저 계산</a>
+        </div>
+        <ul class="hero__trust" id="hero-trust"></ul>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__waves" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="hero__receiptwrap">
+          <div class="receipt">
+            <div class="receipt__top">
+              <span class="receipt__brand">속시원통신 견적서 (가상)</span>
+              <span class="receipt__no">NO. 2026-12</span>
+            </div>
+            <p class="receipt__label" data-bind="hero.benefitLabel">최대 지원 혜택</p>
+            <p class="receipt__total"><strong data-count="hero.total"></strong><span>원</span></p>
+            <p class="receipt__basis" data-bind="hero.benefitBasis">1G 인터넷 + TV + 가전렌탈(정수기) · 36개월 약정 기준</p>
+            <dl class="receipt__list" id="hero-breakdown"></dl>
+            <div class="receipt__foot">
+              <span>36개월 요금 할인 포함</span>
+              <span>가상 예시 · 실제 청구서 아님</span>
+            </div>
+          </div>
+          <div class="sticker" aria-hidden="true"><span>최대</span><strong>지원</strong></div>
+        </div>
+        <span class="coin coin--1" aria-hidden="true"></span>
+        <span class="coin coin--2" aria-hidden="true"></span>
+        <span class="coin coin--3" aria-hidden="true"></span>
+        <span class="coin coin--4" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= EMPATHY ================= -->
+  <section class="sec sec--empathy" id="empathy" aria-labelledby="empathy-title">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <p class="kicker">이런 적 있으시죠?</p>
+        <h2 id="empathy-title">통신 요금은 <em>그냥 두는 동안</em> 더 샙니다</h2>
+        <p class="lead">바꾸는 순간보다, 약정이 끝난 걸 모르고 지나가는 3년이 더 아깝습니다.</p>
+      </div>
+      <div class="empathy__grid" id="empathy-cards"></div>
+    </div>
+  </section>
+
+  <!-- ================= COMPARE ================= -->
+  <section class="sec sec--compare" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <p class="kicker">비교표</p>
+        <h2 id="compare-title">어디서 가입하느냐보다, <em>무엇을 비교하느냐</em></h2>
+        <p class="lead">같은 돈을 내도 어떤 항목까지 확인했는지에 따라 3년 뒤 총액이 달라집니다.</p>
+      </div>
+      <div class="table-wrap rv" role="region" aria-label="가입 채널별 비교표" tabindex="0">
+        <table class="cmp" id="compare-table">
+          <caption>일반 가입·비교 사이트와 속시원통신(가상) 비교</caption>
+          <thead>
+            <tr id="cmp-head-row"></tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+      <p class="fine fine--swipe" aria-hidden="true">← 좌우로 밀면 비교표 전체가 보입니다 →</p>
+      <p class="fine" data-bind="compare.note">표 안의 조건과 금액은 가상 시안 예시 기준입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= PACKAGES ================= -->
+  <section class="sec sec--packages" id="packages" aria-labelledby="packages-title">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <p class="kicker">추천 패키지 3종</p>
+        <h2 id="packages-title">내 상황에 맞는 <em>패키지 3가지</em></h2>
+        <p class="lead">모든 금액은 36개월 약정·가상 시안 기준입니다. 세 번째 카드는 정수기 렌탈까지 묶은 조합입니다.</p>
+      </div>
+      <div class="pkg__grid" id="package-cards"></div>
+    </div>
+  </section>
+
+  <!-- ================= POINT 01 · CALCULATOR ================= -->
+  <section class="sec sec--calc" id="calc" aria-labelledby="calc-title">
+    <div class="wrap">
+      <div class="sec__head sec__head--left rv">
+        <p class="kicker">POINT 01 · 요금 계산기</p>
+        <h2 id="calc-title">월 요금과 혜택, <em>30초</em>면 계산됩니다</h2>
+        <p class="lead">통신사·속도·결합만 고르면 예상 금액이 바로 바뀝니다. 기본값은 가장 혜택이 큰 조합으로 맞춰 두었습니다.</p>
+      </div>
+      <div class="calc rv">
+        <form class="calc__form" id="calc-form" novalidate>
+          <div class="field">
+            <label for="calc-carrier">통신사</label>
+            <select id="calc-carrier" name="carrier"></select>
+          </div>
+          <div class="field">
+            <label for="calc-speed">인터넷 속도</label>
+            <select id="calc-speed" name="speed"></select>
+          </div>
+          <div class="field">
+            <label for="calc-bundle">결합 선택</label>
+            <select id="calc-bundle" name="bundle"></select>
+          </div>
+          <p class="calc__hint" id="calc-hint" aria-live="polite"></p>
+          <ul class="calc__notes" id="calc-notes"></ul>
+        </form>
+        <div class="calc__result" id="calc-result" aria-live="polite">
+          <p class="calc__result-label">월 예상 요금</p>
+          <p class="calc__monthly"><strong id="calc-monthly"></strong><span>원/월</span></p>
+          <div class="calc__benefit">
+            <span>예상 지원 혜택</span>
+            <strong id="calc-benefit"></strong>
+          </div>
+          <dl class="calc__break" id="calc-break"></dl>
+          <p class="calc__note">36개월 약정 기준 · 가상 시안 예시이며 실제 요금이 아닙니다.</p>
+          <button class="btn btn--yellow btn--block" id="calc-apply" type="button">이 조건으로 상담 신청</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= POINT 02 · INSTALL DATE ================= -->
+  <section class="sec sec--install" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="sec__head sec__head--left rv">
+        <p class="kicker">POINT 02 · 설치 일정</p>
+        <h2 id="install-title">설치 받고 싶은 날짜를 <em>직접 고르세요</em></h2>
+        <p class="lead">달력에서 날짜를 누르면 그날 가능한 시간대가 나옵니다. 이사·입주일에 맞춰 잡아 보세요.</p>
+      </div>
+      <div class="install rv">
+        <div class="cal" aria-label="설치 희망 날짜 달력">
+          <div class="cal__head">
+            <button class="cal__nav" type="button" id="cal-prev" aria-label="이전 달">‹</button>
+            <p class="cal__title" id="cal-title" aria-live="polite"></p>
+            <button class="cal__nav" type="button" id="cal-next" aria-label="다음 달">›</button>
+          </div>
+          <div class="cal__week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="cal__grid" id="cal-grid" role="group" aria-label="설치 희망 날짜 선택"></div>
+          <div class="cal__legend" id="cal-legend"></div>
+        </div>
+        <div class="slots">
+          <h3 class="slots__title">가능한 시간대</h3>
+          <p class="slots__empty" id="slots-empty" data-bind="install.emptyText">날짜를 고르면 그날 가능한 시간대가 나옵니다.</p>
+          <div class="slots__list" id="cal-slots" role="group" aria-label="설치 시간대 선택"></div>
+          <div class="slots__summary">
+            <span class="slots__summary-label">선택한 일정</span>
+            <strong id="cal-summary" aria-live="polite">아직 선택하지 않았습니다</strong>
+          </div>
+          <button class="btn btn--primary btn--block" id="install-apply" type="button">이 일정으로 신청하기</button>
+        </div>
+      </div>
+      <p class="fine" data-bind="install.note">평일 09:00~19:00 · 토요일 09:00~15:00까지 기사님이 방문합니다. 일요일·공휴일 제외(가상 기준).</p>
+    </div>
+  </section>
+
+  <!-- ================= POINT 03 · RENTAL TABS ================= -->
+  <section class="sec sec--rental" id="rental" aria-labelledby="rental-title">
+    <div class="wrap">
+      <div class="sec__head sec__head--left rv">
+        <p class="kicker">POINT 03 · 가전렌탈 결합</p>
+        <h2 id="rental-title">정수기·공기청정기·비데·안마의자, <em>골라서 결합</em></h2>
+        <p class="lead">렌탈만 따로 하지 말고 인터넷·TV와 같은 상담에서 묶으면 결합 지원금이 따로 붙습니다. 탭을 바꿔가며 렌탈료를 확인하세요.</p>
+      </div>
+      <div class="rental rv">
+        <div class="rental__tabs" id="rental-tabs" role="tablist" aria-label="가전렌탈 종류"></div>
+        <div class="rental__panels" id="rental-panels"></div>
+      </div>
+      <p class="fine" data-bind="rental.note">렌탈 약정 5년 · 의무 사용 36개월 · 제품명과 사양은 가상 예시입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= POINT 04 · TIMELINE ================= -->
+  <section class="sec sec--timeline" id="timeline" aria-labelledby="timeline-title">
+    <div class="wrap">
+      <div class="sec__head sec__head--left rv">
+        <p class="kicker">POINT 04 · 진행 순서</p>
+        <h2 id="timeline-title">신청하면 <em>이 순서</em>로 진행됩니다</h2>
+        <p class="lead" id="timeline-lead" data-bind="timeline.lead">접수부터 혜택 입금까지 보통 3~5일 걸립니다(가상 기준).</p>
+      </div>
+      <ol class="timeline" id="timeline-list"></ol>
+    </div>
+  </section>
+
+  <!-- ================= OPERATIONS ================= -->
+  <section class="sec sec--ops" id="operations" aria-labelledby="ops-title">
+    <div class="wrap">
+      <div class="sec__head sec__head--left rv">
+        <p class="kicker">운영 안내</p>
+        <h2 id="ops-title">가입 전에 꼭 확인할 <em>7가지</em></h2>
+        <p class="lead">숫자는 상담할 때 말로만 넘기지 말고, 화면에 그대로 적어 두세요.</p>
+      </div>
+      <div class="ops" id="ops-grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS ================= -->
+  <section class="sec sec--reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <p class="kicker kicker--dark">가상 후기 예시</p>
+        <h2 id="reviews-title">먼저 바꾼 분들이 남긴 후기</h2>
+        <p class="lead" id="reviews-lead" data-bind="reviews.lead">아래 후기는 가상 시안을 위한 예시이며 실제 이용 후기가 아닙니다.</p>
+      </div>
+    </div>
+    <div class="marquee rv" id="marquee" role="region" aria-label="가상 후기 카드 목록">
+      <div class="marquee__track" id="reviews-track"></div>
+    </div>
+    <div class="wrap">
+      <div class="marquee__ctrl">
+        <button class="pausebtn" type="button" id="marquee-toggle" aria-pressed="false">
+          <span class="pausebtn__icon" aria-hidden="true">Ⅱ</span>
+          <span class="pausebtn__txt">자동 넘김 멈춤</span>
+        </button>
+        <span class="marquee__hint">가상 예시 후기 · 실제 이용 후기가 아닙니다</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APPLY FORM ================= -->
+  <section class="sec sec--apply" id="apply" aria-labelledby="apply-title">
+    <div class="wrap wrap--narrow">
+      <div class="sec__head sec__head--dark rv">
+        <p class="kicker kicker--dark">상담 신청</p>
+        <h2 id="apply-title">1분이면 끝, <em>상담 신청</em></h2>
+        <p class="lead">이름·연락처·상품만 남겨주세요. 해피콜 때 요금과 사은품을 정리해 드립니다.</p>
+      </div>
+      <div class="applyform rv">
+        <p class="applyform__demo" role="note"><span>가상 시안 예시</span> 입력한 내용은 어디에도 저장·전송되지 않습니다.</p>
+
+        <form id="apply-form" novalidate>
+          <div class="field">
+            <label for="apply-name">이름</label>
+            <input id="apply-name" name="name" type="text" autocomplete="name" placeholder="홍길동" required aria-describedby="apply-name-err">
+            <p class="err" id="apply-name-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="apply-phone">연락처</label>
+            <input id="apply-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required aria-describedby="apply-phone-err">
+            <p class="err" id="apply-phone-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="apply-product">상품 선택</label>
+            <select id="apply-product" name="product" required aria-describedby="apply-product-err"></select>
+            <p class="err" id="apply-product-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="apply-date">희망 설치일 <span class="opt">(선택)</span></label>
+            <input id="apply-date" name="date" type="text" readonly placeholder="위 설치 일정에서 날짜와 시간대를 고르면 채워집니다">
+          </div>
+          <div class="field">
+            <label for="apply-memo">요청 사항 <span class="opt">(선택)</span></label>
+            <textarea id="apply-memo" name="memo" rows="3" placeholder="예: 이사하는 날 오전에 설치받고 싶어요"></textarea>
+          </div>
+          <div class="field field--check">
+            <input id="apply-consent" name="consent" type="checkbox" required aria-describedby="apply-consent-err apply-privacy">
+            <label for="apply-consent" id="apply-consent-label">위 개인정보 안내를 확인했고, 가상 시안으로 실제 수집·전송이 없다는 점에 동의합니다 (필수)</label>
+            <div class="privacy" id="apply-privacy"></div>
+            <p class="err" id="apply-consent-err" role="alert"></p>
+          </div>
+          <button class="btn btn--yellow btn--lg btn--block" type="submit" id="apply-submit">상담 신청하기 (데모)</button>
+        </form>
+
+        <div class="applydone" id="apply-done" role="status" hidden>
+          <p class="applydone__badge">가상 시안 예시</p>
+          <h3 class="applydone__title" id="apply-done-title">가상 시안 예시 — 실제 접수되지 않았습니다</h3>
+          <p class="applydone__body">입력하신 내용은 화면에만 표시되고 어디에도 저장되지 않았습니다. 실제 서비스라면 이 화면에서 상담 접수가 완료됩니다.</p>
+          <div class="applydone__summary" id="apply-done-summary"></div>
+          <button class="btn btn--primary btn--block" type="button" id="apply-reset">다시 작성하기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="sec sec--faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap wrap--narrow">
+      <div class="sec__head rv">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <p class="lead">가입 전에 가장 많이 나오는 질문 7가지만 골랐습니다.</p>
+      </div>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="logo logo--footer" href="#top" aria-label="속시원통신 처음으로">
+          <span class="logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c4.4 0 8-3.6 8-8"/><path d="M8 20c5.5 0 10-4.5 10-10"/><circle cx="19" cy="6" r="1.6" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="logo__txt">속시원통신<small data-bind="brand.nameEn">SUKSIWON TELECOM</small></span>
+        </a>
+        <p class="footer__tag" data-bind="brand.tagline">요금·사은품·설치일을 한 장에 놓고 비교합니다.</p>
+      </div>
+      <div class="footer__contact">
+        <button class="btn btn--outline btn--sm js-demo-contact" type="button"><span data-bind="footer.contactLabel">전화 상담</span> <span data-bind="contact.phone"></span> <span data-bind="footer.phoneSuffix">(가상)</span></button>
+        <span class="footer__line"><b>주소</b> <span data-bind="contact.address"></span></span>
+        <span class="footer__line"><b>이메일</b> <span data-bind="contact.email"></span></span>
+        <span class="footer__line"><b>상담 시간</b> <span data-bind="ops.consult_hours.value"></span></span>
+      </div>
+    </div>
+    <ul class="footer__legal" id="footer-legal"></ul>
+    <p class="footer__copy" data-bind="footer.copy">© 2026 속시원통신 (가상 시안 예시). 실제 회사·상품·요금과 무관합니다.</p>
+  </div>
+</footer>
+
+<!-- ================= STICKY CTA ================= -->
+<div class="stickycta" id="sticky-cta" aria-hidden="true" inert>
+  <div class="stickycta__inner">
+    <p class="stickycta__txt">
+      <span class="stickycta__pre">가상 · 최대</span>
+      <strong id="sticky-total"></strong>
+      <span>혜택</span>
+    </p>
+    <button class="btn btn--navy js-goto" type="button" data-goto="#apply" aria-label="1분 상담 신청">
+      <span class="stickycta__btnlong">1분 상담 신청</span>
+      <span class="stickycta__btnshort">신청하기</span>
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
