@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마메든LAB 본진 시안 — A안 · B안</title>
+<meta name="description" content="마메든LAB 본진 시안 A안(진단서 한 장)과 B안(SUMMIT 뼈대 다크) 임시 미리보기.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F2EA">
+<link rel="preload" href="a/assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Pretendard Variable";
+    src: url("a/assets/PretendardVariable.woff2") format("woff2-variations");
+    font-weight: 45 920;
+    font-display: swap;
+  }
+  :root { --ink: #1A1E17; --muted: #5B5F52; --line: rgba(26, 30, 23, .14); }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #F6F5F0;
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    word-break: keep-all;
+    line-height: 1.6;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 20px 64px; }
+  .kicker { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+  h1 { margin: 0 0 10px; font-size: clamp(26px, 6vw, 36px); font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+  .lead { margin: 0 0 32px; font-size: 16px; color: var(--muted); }
+  .list { display: grid; gap: 14px; }
+  a.card {
+    display: block;
+    padding: 24px 22px 22px;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease;
+  }
+  a.card:hover, a.card:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(26,30,23,.10); }
+  a.card:focus-visible { outline: 2px solid #768C62; outline-offset: 3px; }
+  .tag { display: block; font-size: 13px; font-weight: 600; letter-spacing: .06em; opacity: .72; margin-bottom: 6px; }
+  .name { display: block; font-size: 22px; font-weight: 800; line-height: 1.3; margin-bottom: 6px; letter-spacing: -.01em; }
+  .desc { display: block; font-size: 15px; line-height: 1.55; opacity: .78; }
+  .go { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+  a.cream { background: #F3F2EA; color: #1A1E17; border-color: rgba(26,30,23,.18); }
+  a.cream .go { color: #4E6B3D; }
+  a.summit { background: #121510; color: #F2F0EA; border-color: #121510; }
+  a.summit .go { color: #8BA375; }
+  footer { margin-top: 34px; font-size: 13px; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) {
+    a.card { transition: none; }
+    a.card:hover, a.card:focus-visible { transform: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">마메든LAB 본진 시안 · 임시 미리보기</p>
+  <h1>A안과 B안을 각각 열어 내려 보세요.</h1>
+  <p class="lead">휴대폰에서 두 링크를 각각 열어 끝까지 스크롤해 주세요. 임시 링크입니다.</p>
+
+  <div class="list">
+    <a class="card cream" href="a/">
+      <span class="tag">A안</span>
+      <span class="name">진단서 한 장</span>
+      <span class="desc">크림 바탕 · 종이 진단서 구조</span>
+      <span class="go">A안 열기 →</span>
+    </a>
+    <a class="card summit" href="b/">
+      <span class="tag">B안</span>
+      <span class="name">SUMMIT 뼈대 다크</span>
+      <span class="desc">단일 다크 바탕 · 풀블리드 · 3겹 모션</span>
+      <span class="go">B안 열기 →</span>
+    </a>
+  </div>
+
+  <footer>마메든LAB · mamedenlab@gmail.com</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마메든LAB — 세 곳 다, 지금 일하고 있습니다.</title>
+  <meta name="description" content="홈페이지를 진단하고 만듭니다. 손님이 멈추는 자리 셋을 먼저 짚고, 첫 문장부터 다시 씁니다. 마메든LAB · 경기 하남.">
+  <meta name="theme-color" content="#121510">
+  <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <!-- 스크롤하면 나타나는 상단 메뉴 -->
+  <header class="header" id="header">
+    <div class="header__in">
+      <a class="brand" href="#top" aria-label="마메든LAB, 맨 위로">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>마메든LAB</span>
+      </a>
+      <div class="header__right">
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="#sites">사이트</a>
+          <a href="#order">순서</a>
+          <a href="#price">금액</a>
+          <a href="#contact">연락</a>
+        </nav>
+        <a class="btn btn--sm" href="https://onboarding-urd.vercel.app/quote" target="_blank" rel="noopener">진단서 받기</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ① 히어로 — 배경 / 거대한 글자 / 앞쪽 스크린샷 레이어 -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__bar">
+        <span class="hero__bar-brand"><i class="brand__mark" aria-hidden="true"></i>마메든LAB</span>
+        <span class="hero__bar-mid">홈페이지 진단 · 제작</span>
+        <span class="hero__bar-right">경기 하남 · 평일 10:00–18:00</span>
+      </div>
+
+      <div class="hero__copy">
+        <h1 class="hero__title">
+          <span class="ln">세 곳 다, 지금</span>
+          <span class="ln">일하고 있습니다.</span>
+        </h1>
+        <p class="hero__sub">홈페이지를 진단하고 만듭니다. 손님이 멈추는 자리 셋을 먼저 짚고, 첫 문장부터 다시 씁니다.</p>
+        <div class="hero__cta">
+          <a class="btn" href="https://onboarding-urd.vercel.app/quote" target="_blank" rel="noopener">
+            내 사이트 진단서 받기
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+          </a>
+          <a class="ulink" href="#sites">운영 사이트 보기 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="hero__deck" role="group" aria-label="운영 중인 사이트 셋">
+        <div class="hero__strip">
+          <a class="shot shot--a" data-depth="1" href="https://piora.co.kr/" target="_blank" rel="noopener" aria-label="연세피어라치과 홈페이지 열기">
+            <span class="shot__in"><img src="assets/site-piora.jpg" alt="연세피어라치과 홈페이지 첫 화면 — 진료실 사진 위에 병원 이름과 예약 버튼" width="800" height="500"></span>
+          </a>
+          <a class="shot shot--b" data-depth="0.7" href="https://cleanfriendcs.com/" target="_blank" rel="noopener" aria-label="청소프랜드 홈페이지 열기">
+            <span class="shot__in"><img src="assets/site-cleanfriend.jpg" alt="청소프랜드 홈페이지 첫 화면 — 행주를 쥔 손 사진 위에 무료 견적 버튼" width="800" height="500"></span>
+          </a>
+          <a class="shot shot--c" data-depth="0.45" href="https://hklee-piano.imweb.me/" target="_blank" rel="noopener" aria-label="이혜경 피아노 홈페이지 열기">
+            <span class="shot__in"><img src="assets/site-hklee.jpg" alt="이혜경 피아노 홈페이지 첫 화면 — 피아노 앞에 앉은 피아니스트와 이름" width="800" height="500"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 소개 + 숫자 넷 -->
+    <section class="plain numbers" id="numbers">
+      <div class="wrap">
+        <hr class="plain__rule" aria-hidden="true">
+        <h2 class="plain__title rv">
+          <span class="ln ln--d">지금 일하고 있는 곳은</span>
+          <span class="ln ln--m">지금 일하고</span>
+          <span class="ln ln--m">있는 곳은</span>
+          <span class="ln">몇 곳일까요?</span>
+        </h2>
+        <p class="plain__lead rv" style="--d:.08s">연세피어라치과, 청소프랜드, 이혜경 피아노. 셋 다 실제 주소로 운영 중이고, 지금도 손님이 오갑니다. 그 밖의 숫자는 손에 있는 것만 적었습니다.</p>
+
+        <ul class="stats">
+          <li class="stat rv" style="--d:0s">
+            <p class="stat__num">3</p>
+            <p class="stat__label">운영 중인 실제 사이트</p>
+          </li>
+          <li class="stat rv" style="--d:.08s">
+            <p class="stat__num">40</p>
+            <p class="stat__label">업종별 카피 자료실</p>
+          </li>
+          <li class="stat rv" style="--d:.16s">
+            <p class="stat__num">80만~</p>
+            <p class="stat__label">공개 견적 시작가 · 부가세 별도</p>
+          </li>
+          <li class="stat rv" style="--d:.24s">
+            <p class="stat__num">1인</p>
+            <p class="stat__label">상담부터 오픈 후 관리까지</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ③ 운영 중인 실제 사이트 셋 — 풀블리드 쇼케이스 -->
+    <section class="sites" id="sites" aria-label="운영 중인 실제 사이트 셋">
+      <article class="show show--1" id="piora">
+        <div class="show__media">
+          <div class="show__img">
+            <a href="https://piora.co.kr/" target="_blank" rel="noopener" aria-label="연세피어라치과 홈페이지 열기">
+              <img src="assets/site-piora.jpg" alt="연세피어라치과 홈페이지 첫 화면 — 진료실 사진 위에 병원 이름과 예약 버튼" width="800" height="500" loading="lazy">
+            </a>
+          </div>
+        </div>
+        <div class="show__scrim" aria-hidden="true"></div>
+        <div class="show__clump">
+          <h2 class="show__title rv">연세피어라<br>치과</h2>
+          <p class="show__meta rv" style="--d:.06s"><i class="brand__mark" aria-hidden="true"></i>운영 중 · piora.co.kr · 식스샵프로</p>
+          <p class="show__desc rv" style="--d:.12s">병원 이름과 진료 원칙을 첫 화면에 세우고, 예약 버튼을 오른쪽 위에 고정했습니다.</p>
+          <a class="ulink rv" style="--d:.18s" href="https://piora.co.kr/" target="_blank" rel="noopener">piora.co.kr 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="show show--2 show--r" id="cleanfriend">
+        <div class="show__media">
+          <div class="show__img">
+            <a href="https://cleanfriendcs.com/" target="_blank" rel="noopener" aria-label="청소프랜드 홈페이지 열기">
+              <img src="assets/site-cleanfriend.jpg" alt="청소프랜드 홈페이지 첫 화면 — 행주를 쥔 손 사진 위에 무료 견적 버튼" width="800" height="500" loading="lazy">
+            </a>
+          </div>
+        </div>
+        <div class="show__scrim" aria-hidden="true"></div>
+        <div class="show__clump">
+          <h2 class="show__title rv">청소프랜드</h2>
+          <p class="show__meta rv" style="--d:.06s"><i class="brand__mark" aria-hidden="true"></i>운영 중 · cleanfriendcs.com</p>
+          <p class="show__desc rv" style="--d:.12s">무엇을 하는 곳인지부터 보여 줍니다. 첫 문장 옆에 무료 견적 버튼을 두었습니다.</p>
+          <a class="ulink rv" style="--d:.18s" href="https://cleanfriendcs.com/" target="_blank" rel="noopener">cleanfriendcs.com 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="show show--3" id="hklee">
+        <div class="show__media">
+          <div class="show__img">
+            <a href="https://hklee-piano.imweb.me/" target="_blank" rel="noopener" aria-label="이혜경 피아노 홈페이지 열기">
+              <img src="assets/site-hklee.jpg" alt="이혜경 피아노 홈페이지 첫 화면 — 피아노 앞에 앉은 피아니스트와 이름" width="800" height="500" loading="lazy">
+            </a>
+          </div>
+        </div>
+        <div class="show__scrim" aria-hidden="true"></div>
+        <div class="show__clump">
+          <h2 class="show__title rv">이혜경<br>피아노</h2>
+          <p class="show__meta rv" style="--d:.06s"><i class="brand__mark" aria-hidden="true"></i>운영 중 · hklee-piano.imweb.me · 아임웹</p>
+          <p class="show__desc rv" style="--d:.12s">이력보다 소리 먼저. 첫 화면의 문을 열면 곡을 골라 그 자리에서 들을 수 있습니다.</p>
+          <a class="ulink rv" style="--d:.18s" href="https://hklee-piano.imweb.me/" target="_blank" rel="noopener">hklee-piano.imweb.me 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ④ 진행 순서 -->
+    <section class="plain order" id="order">
+      <div class="wrap">
+        <hr class="plain__rule" aria-hidden="true">
+        <h2 class="plain__title rv">
+          <span class="ln">주소를 보내면</span>
+          <span class="ln ln--d">무슨 일이 일어날까요?</span>
+          <span class="ln ln--m">무슨 일이</span>
+          <span class="ln ln--m">일어날까요?</span>
+        </h2>
+        <p class="plain__lead rv" style="--d:.08s">손님이 묻는 말을 찾아 문장으로 만들고, 그다음에 화면을 짓습니다. 상담부터 오픈 뒤 수정까지 한 사람이 합니다.</p>
+
+        <ol class="olist">
+          <li class="orow rv">
+            <p class="orow__no">01</p>
+            <div class="orow__main">
+              <h3>주소 접수</h3>
+              <p>사이트 주소와 하시는 일 한 줄이면 됩니다. 사진이나 소개 글은 없어도 됩니다.</p>
+            </div>
+            <p class="orow__tag">1분</p>
+          </li>
+          <li class="orow rv" style="--d:.06s">
+            <p class="orow__no">02</p>
+            <div class="orow__main">
+              <h3>진단서 한 장</h3>
+              <p>손님이 멈추는 자리 셋과 고칠 순서를 종이 한 장에 적어 보냅니다.</p>
+            </div>
+            <p class="orow__tag">계약 전 무료</p>
+          </li>
+          <li class="orow rv" style="--d:.12s">
+            <p class="orow__no">03</p>
+            <div class="orow__main">
+              <h3>문장 다시 쓰기</h3>
+              <p>손님이 실제로 묻는 말로 첫 문장을 씁니다. 업종별 카피 자료실 40곳에서 출발합니다.</p>
+            </div>
+            <p class="orow__tag">40개 업종</p>
+          </li>
+          <li class="orow rv" style="--d:.18s">
+            <p class="orow__no">04</p>
+            <div class="orow__main">
+              <h3>화면 짓고 오픈</h3>
+              <p>문장을 확정한 뒤에 화면을 짓습니다. 오픈 뒤 1개월까지 무상으로 고칩니다.</p>
+            </div>
+            <p class="orow__tag">2~6주</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ⑤ 공개 가격·기간 -->
+    <section class="plain price" id="price">
+      <div class="wrap">
+        <hr class="plain__rule" aria-hidden="true">
+        <h2 class="plain__title rv">
+          <span class="ln">값은 얼마고,</span>
+          <span class="ln">며칠 걸릴까요?</span>
+        </h2>
+        <p class="plain__lead rv" style="--d:.08s">부가세 별도입니다. 견적서에 없는 금액은 나중에 청구하지 않습니다.</p>
+
+        <ol class="plist">
+          <li class="prow rv">
+            <div class="prow__main">
+              <h3>원페이지</h3>
+              <p class="prow__desc">한 장 안에 무엇을, 얼마에, 예약까지 담습니다.</p>
+            </div>
+            <p class="prow__amount">80만 원</p>
+            <p class="prow__term">2~3주</p>
+          </li>
+          <li class="prow rv" style="--d:.06s">
+            <div class="prow__main">
+              <h3>브랜드</h3>
+              <p class="prow__desc">5~7페이지. 소개와 시술, 사례를 페이지로 나눕니다.</p>
+            </div>
+            <p class="prow__amount">150만 원</p>
+            <p class="prow__term">3~4주</p>
+          </li>
+          <li class="prow rv" style="--d:.12s">
+            <div class="prow__main">
+              <h3>리뉴얼·커머스</h3>
+              <p class="prow__desc">오래된 사이트를 다시 짓거나, 상품 판매를 붙입니다.</p>
+            </div>
+            <p class="prow__amount">250만 원</p>
+            <p class="prow__term">4~6주</p>
+          </li>
+        </ol>
+
+        <div class="incl">
+          <h3 class="incl__title rv">모든 견적에 들어가는 것</h3>
+          <ul class="incl__list">
+            <li class="rv">착수금 반, 잔금 반</li>
+            <li class="rv" style="--d:.05s">시안 1개</li>
+            <li class="rv" style="--d:.1s">무상 수정 2회</li>
+            <li class="rv" style="--d:.15s">오픈 후 1개월 무상</li>
+            <li class="rv" style="--d:.2s">1인 전담, 하청 없음</li>
+            <li class="rv" style="--d:.25s">계정은 사장님 명의</li>
+          </ul>
+          <p class="incl__note rv">범위 밖의 일은 금액을 먼저 여쭙고 진행합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑥ 마지막 장면 — 연락 -->
+    <section class="contact" id="contact">
+      <div class="contact__bg" aria-hidden="true">
+        <p class="contact__word">마메든LAB</p>
+      </div>
+      <div class="wrap contact__in">
+        <h2 class="contact__title rv">
+          <span class="ln">주소 하나만</span>
+          <span class="ln ln--d">보내주실 수 있나요?</span>
+          <span class="ln ln--m">보내주실 수</span>
+          <span class="ln ln--m">있나요?</span>
+        </h2>
+        <p class="contact__lead rv" style="--d:.08s">손님이 멈추는 자리 셋과 고칠 순서를 진단서 한 장으로 보내 드립니다. 계약하지 않아도 가져가시면 됩니다.</p>
+        <div class="contact__cta rv" style="--d:.14s">
+          <a class="btn" href="https://onboarding-urd.vercel.app/quote" target="_blank" rel="noopener">
+            내 사이트 진단서 받기
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+          </a>
+          <a class="ulink" href="mailto:mamedenlab@gmail.com">mamedenlab@gmail.com</a>
+        </div>
+
+        <dl class="contact__meta rv" style="--d:.2s">
+          <div><dt>전화</dt><dd><a href="tel:+821043405430">010-4340-5430</a></dd></div>
+          <div><dt>시간</dt><dd>평일 10:00–18:00</dd></div>
+          <div><dt>지역</dt><dd>경기 하남 · 서울/수도권</dd></div>
+        </dl>
+      </div>
+
+      <footer class="foot">
+        <div class="wrap foot__in">
+          <p>© 2026 마메든LAB · 이름은 '마음에 든'에서 왔습니다.</p>
+          <p>홈페이지 진단 · 제작 · 서울/수도권 방문 상담</p>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
