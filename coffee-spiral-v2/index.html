@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>coffee-recipe — 한 잔의 시간을 찾다.</title>
+<meta name="description" content="유튜브와 로스터리 가이드에 흩어진 V60 핸드드립 레시피를 모아, 단계별 추출 타이머까지 한곳에서. coffee-recipe 시네마틱 스크롤 데모 v2 — 릴레이 멀티 컷.">
+<meta name="theme-color" content="#0d0a08">
+<noscript><style>#loader{display:none}.cap{display:none}.scrollcue{display:none}.rail{display:none}.grain{display:none}</style></noscript>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0a08'/%3E%3Cpath d='M16 5c5 5.4 8 9.1 8 13a8 8 0 1 1-16 0c0-3.9 3-7.6 8-13Z' fill='%23d99a54'/%3E%3C/svg%3E">
+<style>
+  @font-face{
+    font-family:'Pretendard Variable';
+    font-weight:45 920;
+    font-style:normal;
+    font-display:swap;
+    src:url('assets/fonts/PretendardVariable.woff2') format('woff2-variations');
+  }
+  :root{
+    --bg:#0d0a08;
+    --ink:#f3ede4;
+    --amber:#d99a54;
+    --amber-soft:#e8b578;
+    --muted:rgba(243,237,228,.60);
+    --faint:rgba(243,237,228,.36);
+    --line:rgba(243,237,228,.14);
+    --line-strong:rgba(243,237,228,.24);
+    --font:'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --pad:clamp(20px,5.6vw,104px);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--font);
+    font-weight:400;line-height:1.6;letter-spacing:-0.01em;
+    overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  body.lock{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img,canvas{display:block}
+  ol,ul{list-style:none}
+  ::selection{background:rgba(217,154,84,.35);color:#fff}
+
+  /* ───────── top bar ───────── */
+  .topbar{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px var(--pad);
+    transition:background .4s ease,border-color .4s ease,backdrop-filter .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  .topbar.solid{
+    background:rgba(13,10,8,.82);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom-color:var(--line);
+  }
+  .brand{display:inline-flex;align-items:baseline;gap:8px;font-weight:760;font-size:19px;letter-spacing:-0.025em;line-height:1}
+  .brand i{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block;transform:translateY(-1px)}
+  .topnav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500;color:var(--muted)}
+  .topnav a{padding:10px 2px;transition:color .25s ease}
+  .topnav a:hover,.topnav a:focus-visible{color:var(--amber-soft)}
+  .topnav .nav-tag{font-size:11px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+
+  /* ───────── film stage ───────── */
+  #film{position:relative;height:640vh;background:var(--bg)}
+  .stage{
+    position:sticky;top:0;z-index:1;
+    height:100vh;height:100svh;
+    width:100%;overflow:hidden;background:var(--bg);
+  }
+  .cam{position:absolute;inset:0;transform-origin:50% 48%;will-change:transform}
+  .stage img.poster{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+    user-select:none;pointer-events:none;
+  }
+  #filmCanvas{
+    position:absolute;inset:0;width:100%;height:100%;
+    opacity:0;transition:opacity .5s ease;
+  }
+  #filmCanvas.on{opacity:1}
+  .scrim{position:absolute;inset:0;pointer-events:none;z-index:2}
+  .scrim--bottom{background:linear-gradient(to top,rgba(13,10,8,.95) 0%,rgba(13,10,8,.76) 17%,rgba(13,10,8,.34) 36%,rgba(13,10,8,0) 54%)}
+  .scrim--right{background:linear-gradient(to left,rgba(13,10,8,.82) 0%,rgba(13,10,8,.56) 22%,rgba(13,10,8,.18) 40%,rgba(13,10,8,0) 54%)}
+  .scrim--top{background:linear-gradient(to bottom,rgba(13,10,8,.78) 0%,rgba(13,10,8,.22) 9%,rgba(13,10,8,0) 17%)}
+  .dim{position:absolute;inset:0;background:#0d0a08;opacity:0;pointer-events:none;z-index:2}
+  .grain{
+    position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.055;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:180px 180px;
+  }
+
+  /* ───────── captions ───────── */
+  .cap{
+    position:absolute;z-index:4;opacity:0;visibility:hidden;pointer-events:none;
+    max-width:min(720px,90vw);text-shadow:0 1px 26px rgba(0,0,0,.34);
+    will-change:opacity,transform;
+  }
+  .cap .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--amber);
+    text-transform:uppercase;margin-bottom:20px;
+  }
+  .cap .eyebrow::before{content:"";width:26px;height:1px;background:var(--amber);opacity:.8}
+
+  /* act 01 — hero */
+  #scene0{left:var(--pad);bottom:clamp(104px,15vh,168px)}
+  #scene0 h1{
+    font-size:clamp(48px,7.6vw,124px);font-weight:840;line-height:1.02;letter-spacing:-0.038em;
+    text-wrap:balance;
+  }
+  #scene0 h1 span{display:block}
+  #scene0 .hero-sub{
+    margin-top:22px;font-size:clamp(15px,1.35vw,19px);color:var(--muted);
+    font-weight:420;line-height:1.62;max-width:34em;word-break:keep-all;
+  }
+  #scene0 .eyebrow,#scene0 h1,#scene0 .hero-sub{will-change:opacity,transform;opacity:0;visibility:hidden}
+  #depthStack [data-in]{opacity:0;visibility:hidden}
+  .scrollcue{
+    position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:.24em;color:var(--faint);text-transform:uppercase;
+    pointer-events:none;
+  }
+  .scrollcue i{display:block;width:1px;height:44px;background:linear-gradient(to bottom,rgba(217,154,84,0),var(--amber));transform-origin:top;animation:cue 2.4s cubic-bezier(.6,0,.3,1) infinite}
+  @keyframes cue{0%{transform:scaleY(0);opacity:0}30%{opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+  /* act 02 — extraction trio (each line lands on its own beat) */
+  .depth-stack{
+    position:absolute;z-index:4;right:calc(var(--pad) + clamp(56px,6.6vw,104px));top:50%;transform:translateY(-50%);
+    width:min(430px,31vw);pointer-events:none;
+  }
+  .depth-stack .depth-veil{
+    position:absolute;z-index:-1;inset:-70px -76px -70px -104px;
+    background:radial-gradient(ellipse 72% 76% at 64% 50%,rgba(13,10,8,.86) 0%,rgba(13,10,8,.66) 40%,rgba(13,10,8,.30) 68%,rgba(13,10,8,0) 94%);
+    pointer-events:none;
+  }
+  .depth-stack .depth-title{
+    font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--amber);text-transform:uppercase;
+    display:flex;align-items:center;gap:12px;margin-bottom:30px;
+    will-change:opacity,transform;
+  }
+  .depth-stack .depth-title::before{content:"";width:26px;height:1px;background:var(--amber);opacity:.8}
+  .depth-block{padding:20px 0;border-top:1px solid rgba(243,237,228,.16);will-change:opacity,transform}
+  .depth-block:first-of-type{padding-top:0;border-top:0}
+  .depth-block em{
+    display:block;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.18em;
+    color:var(--amber);margin-bottom:8px;text-transform:uppercase;
+  }
+  .depth-block strong{
+    display:block;font-size:clamp(32px,3.3vw,54px);font-weight:780;line-height:1.06;
+    letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:var(--ink);
+  }
+  .depth-block span{display:block;margin-top:8px;font-size:15px;color:var(--muted);word-break:keep-all}
+  .depth-foot{margin-top:22px;font-size:12.5px;color:var(--faint);letter-spacing:.02em;will-change:opacity,transform}
+  .depth-foot b{color:var(--amber);font-weight:500}
+
+  /* act 03 — landing line (sits in the dark right-hand space beside the cup) */
+  #scene3{
+    right:calc(var(--pad) + clamp(40px,4.6vw,76px));top:clamp(108px,17vh,196px);
+    width:min(430px,31vw);max-width:none;
+  }
+  #scene3 .eyebrow{margin-bottom:18px}
+  #scene3 h2{
+    font-size:clamp(30px,3.15vw,52px);font-weight:840;line-height:1.14;letter-spacing:-0.034em;
+    text-wrap:balance;
+  }
+  #scene3 h2 em{font-style:normal;color:#f6c68a}
+  #scene3 .land-sub{
+    margin-top:16px;font-size:clamp(14px,1.12vw,17px);color:var(--muted);
+    font-weight:420;line-height:1.66;word-break:keep-all;
+  }
+
+  /* frame loader */
+  #loader{
+    position:absolute;right:var(--pad);bottom:26px;z-index:6;
+    display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+    font-size:11px;letter-spacing:.12em;color:var(--faint);font-variant-numeric:tabular-nums;
+    transition:opacity .6s ease;pointer-events:none;
+  }
+  #loader[hidden]{display:none}
+  #loader.done{opacity:0}
+  #loader .track{width:92px;height:1px;background:rgba(243,237,228,.16);overflow:hidden}
+  #loader .track b{display:block;height:100%;width:0%;background:var(--amber);transition:width .18s linear}
+
+  /* ───────── chapter rail ───────── */
+  .rail{
+    position:fixed;right:clamp(14px,2.2vw,34px);top:50%;transform:translateY(-50%);z-index:60;
+    display:flex;flex-direction:column;align-items:flex-end;gap:0;
+    transition:opacity .45s ease,visibility .45s ease,transform .45s ease;
+  }
+  .rail.off{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-50%) translateX(10px)}
+  .rail-item{
+    display:flex;align-items:center;gap:10px;
+    padding:9px 0 9px 14px;
+    font-size:12px;font-weight:520;letter-spacing:.04em;color:var(--faint);
+    transition:color .3s ease;
+  }
+  .rail-item em{font-style:normal;font-size:10px;font-weight:640;letter-spacing:.14em;font-variant-numeric:tabular-nums;opacity:.75;transition:color .3s ease,opacity .3s ease}
+  .rail-item span{white-space:nowrap}
+  .rail-item i{display:block;width:14px;height:1px;background:rgba(243,237,228,.24);transition:width .45s cubic-bezier(.16,1,.3,1),background .3s ease}
+  .rail-item:hover,.rail-item:focus-visible{color:var(--ink)}
+  .rail-item:focus-visible{outline:1px solid rgba(217,154,84,.7);outline-offset:2px}
+  .rail-item.on{color:var(--ink)}
+  .rail-item.on em{color:var(--amber);opacity:1}
+  .rail-item.on i{width:30px;background:var(--amber)}
+
+  /* ───────── recipes section — lands on the same dark ground ───────── */
+  .recipes{
+    position:relative;z-index:5;margin-top:-140vh;
+    background:linear-gradient(180deg,rgba(13,10,8,0) 0px,rgba(13,10,8,.42) 15vh,rgba(13,10,8,.84) 42vh,#0d0a08 74vh);
+    padding:clamp(88px,11vw,148px) 0 clamp(64px,8vw,104px);
+  }
+  .wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+  .sec-head{max-width:820px;margin-bottom:clamp(40px,5vw,68px)}
+  .sec-eyebrow{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--amber);text-transform:uppercase;margin-bottom:18px}
+  .sec-head h2{font-size:clamp(34px,4.5vw,68px);font-weight:840;line-height:1.08;letter-spacing:-0.034em}
+  .sec-sub{margin-top:18px;font-size:clamp(15px,1.2vw,17px);color:var(--muted);max-width:38em;word-break:keep-all}
+
+  .recipe-list{border-bottom:1px solid var(--line)}
+  .recipe-row{
+    display:grid;width:100%;text-align:left;
+    grid-template-columns:96px minmax(0,1fr) minmax(0,1.35fr) 100px;
+    gap:clamp(16px,2.4vw,40px);align-items:center;
+    padding:clamp(24px,2.4vw,36px) 4px;border-top:1px solid var(--line);
+    position:relative;transition:background .35s ease;min-height:112px;
+  }
+  .recipe-row::before{
+    content:"";position:absolute;inset:0 -12px;z-index:-1;
+    background:linear-gradient(90deg,rgba(217,154,84,.09),rgba(217,154,84,0) 58%);
+    opacity:0;transition:opacity .35s ease;
+  }
+  .recipe-row:hover::before,.recipe-row:focus-visible::before{opacity:1}
+  .recipe-row:focus-visible{outline:1px solid rgba(217,154,84,.7);outline-offset:-1px}
+  .r-id{font-size:12.5px;font-weight:600;letter-spacing:.1em;color:var(--amber);font-variant-numeric:tabular-nums}
+  .r-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .r-creator{font-size:12px;letter-spacing:.06em;color:var(--muted)}
+  .r-creator b{color:var(--amber-soft);font-weight:550}
+  .r-title{font-size:clamp(20px,1.9vw,28px);font-weight:740;letter-spacing:-0.025em;line-height:1.25;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  .recipe-row:hover .r-title{transform:translateX(6px)}
+  .r-en{font-size:12.5px;color:var(--faint);letter-spacing:.01em}
+  .r-data{display:grid;grid-template-columns:1.5fr .9fr .65fr .55fr;gap:clamp(10px,1.4vw,24px)}
+  .r-data p{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .r-data em{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+  .r-data span{font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .r-cta{
+    justify-self:end;display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;
+    transition:color .3s ease;white-space:nowrap;
+  }
+  .r-cta svg{width:14px;height:14px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+  .recipe-row:hover .r-cta,.recipe-row:focus-visible .r-cta{color:var(--amber-soft)}
+  .recipe-row:hover .r-cta svg{transform:translateX(4px)}
+
+  /* ───────── notes ───────── */
+  .notes{margin-top:clamp(80px,9vw,130px);border-top:1px solid var(--line);padding-top:clamp(44px,5vw,64px);
+    display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(36px,5vw,84px)}
+  .notes h3{font-size:12px;font-weight:650;letter-spacing:.2em;color:var(--amber);text-transform:uppercase;margin-bottom:22px}
+  .notes ul{display:flex;flex-direction:column;gap:14px}
+  .notes li{font-size:14px;line-height:1.72;color:var(--muted);word-break:keep-all}
+  .notes li strong{color:var(--ink);font-weight:600}
+  .notes li a{color:var(--amber-soft);text-decoration:underline;text-decoration-color:rgba(217,154,84,.4);text-underline-offset:3px;overflow-wrap:anywhere}
+  .notes li a:hover{text-decoration-color:var(--amber)}
+  .notes li code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink);background:rgba(243,237,228,.07);padding:1px 6px;border-radius:2px}
+  .notes .memo-embed{margin-top:22px;padding:18px 20px;border-left:2px solid var(--amber);background:rgba(217,154,84,.06);font-size:13.5px;line-height:1.7;color:var(--muted);word-break:keep-all}
+  .notes .memo-embed b{display:block;font-size:11px;letter-spacing:.18em;color:var(--amber);font-weight:650;margin-bottom:8px;text-transform:uppercase}
+
+  .foot{margin-top:clamp(56px,7vw,96px);padding-top:26px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:12px;color:var(--faint);letter-spacing:.02em}
+
+  /* ───────── timer drawer ───────── */
+  .drawer-root{position:fixed;inset:0;z-index:90;visibility:hidden;pointer-events:none}
+  .drawer-root.open{visibility:visible;pointer-events:auto}
+  .drawer-scrim{position:absolute;inset:0;background:rgba(5,3,2,.68);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+    opacity:0;transition:opacity .4s ease}
+  .drawer-root.open .drawer-scrim{opacity:1}
+  .drawer-panel{
+    position:absolute;top:0;right:0;height:100%;height:100svh;width:min(500px,100vw);
+    background:#120d0a;border-left:1px solid rgba(217,154,84,.26);
+    padding:clamp(24px,3.2vw,40px) clamp(22px,3vw,36px) 36px;
+    overflow-y:auto;overscroll-behavior:contain;
+    transform:translateX(103%);transition:transform .55s cubic-bezier(.16,1,.3,1);
+    box-shadow:-30px 0 60px rgba(0,0,0,.45);
+  }
+  .drawer-root.open .drawer-panel{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+  .drawer-eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.14em;color:var(--amber);text-transform:uppercase;margin-bottom:10px;line-height:1.5}
+  .drawer-head h3{font-size:clamp(24px,2.3vw,31px);font-weight:800;letter-spacing:-0.03em;line-height:1.2}
+  .drawer-en{margin-top:6px;font-size:13px;color:var(--faint)}
+  .drawer-close{
+    flex:none;width:42px;height:42px;margin:-6px -8px 0 0;
+    display:grid;place-items:center;color:var(--muted);border-radius:2px;
+    transition:color .25s ease,background .25s ease;
+  }
+  .drawer-close:hover,.drawer-close:focus-visible{color:var(--ink);background:rgba(243,237,228,.08)}
+  .drawer-close svg{width:18px;height:18px}
+
+  .d-params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:24px 0 0;padding:20px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .d-params div{min-width:0}
+  .d-params dt{font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;margin-bottom:4px}
+  .d-params dd{font-size:14px;font-weight:500;line-height:1.45;color:var(--ink);word-break:keep-all}
+
+  .d-timer{padding:24px 0 8px}
+  .t-row{display:flex;align-items:baseline;gap:12px}
+  .t-clock{font-size:clamp(54px,7vw,72px);font-weight:820;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .t-target{font-size:16px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+  .t-bar{height:3px;background:rgba(243,237,228,.14);margin:18px 0 16px;overflow:hidden}
+  .t-bar i{display:block;height:100%;width:0%;background:var(--amber);transition:width .12s linear}
+  .t-cue{font-size:15.5px;font-weight:600;line-height:1.5;color:var(--ink);word-break:keep-all}
+  .t-cue.is-done{color:var(--amber-soft)}
+  .t-next{margin-top:5px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:20px}
+  .t-actions{display:flex;gap:10px;margin-top:20px}
+  .btn{min-height:48px;padding:0 24px;border-radius:3px;font-size:14.5px;font-weight:650;letter-spacing:.01em;transition:background .25s ease,color .25s ease,border-color .25s ease}
+  .btn-primary{background:var(--amber);color:#150d07;border:1px solid var(--amber)}
+  .btn-primary:hover,.btn-primary:focus-visible{background:var(--amber-soft);border-color:var(--amber-soft)}
+  .btn-ghost{border:1px solid var(--line-strong);color:var(--muted)}
+  .btn-ghost:hover,.btn-ghost:focus-visible{color:var(--ink);border-color:var(--faint)}
+
+  .d-steps{margin-top:26px;border-top:1px solid var(--line-strong)}
+  .d-steps li{border-bottom:1px solid rgba(243,237,228,.08);border-left:2px solid transparent;transition:background .3s ease,border-color .3s ease,color .3s ease}
+  .d-steps .step-btn{
+    display:grid;grid-template-columns:52px 58px 1fr;align-items:baseline;gap:6px 12px;
+    width:100%;text-align:left;padding:13px 10px 13px 12px;
+    font-size:13.5px;color:var(--muted);cursor:pointer;
+  }
+  .d-steps .step-btn:hover{color:var(--ink)}
+  .d-steps .step-btn:focus-visible{outline:1px solid rgba(217,154,84,.7);outline-offset:-1px}
+  .d-steps .s-time{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .d-steps .s-pour{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .d-steps .s-total{font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .d-steps .s-act{font-size:12.5px;color:var(--muted);margin-left:8px}
+  .d-steps li.is-done{opacity:.52}
+  .d-steps li.is-active{background:rgba(217,154,84,.11);border-left-color:var(--amber);color:var(--ink)}
+  .d-steps li.is-active .s-time{color:var(--amber-soft)}
+  .d-steps li.is-active .s-pour{color:var(--amber-soft)}
+
+  .d-note{margin-top:20px;font-size:13px;line-height:1.7;color:var(--muted);word-break:keep-all}
+  .d-note b{color:var(--ink);font-weight:600}
+  .d-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .d-links a{font-size:13.5px;font-weight:600;color:var(--amber-soft);text-decoration:underline;text-decoration-color:rgba(217,154,84,.4);text-underline-offset:4px;padding:8px 0}
+  .d-links a:hover{text-decoration-color:var(--amber)}
+
+  /* ───────── responsive ───────── */
+  @media (max-width:1100px){
+    .recipe-row{grid-template-columns:80px minmax(0,1fr) minmax(0,1.15fr) 88px}
+    .r-data{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+    .r-data span{white-space:normal}
+    .rail-item span{display:none}
+    .rail-item{padding:10px 0 10px 10px}
+    .rail-item.on span{display:inline}
+  }
+  @media (max-width:900px){
+    .scrim--right{background:linear-gradient(to left,rgba(13,10,8,.6) 0%,rgba(13,10,8,.22) 30%,rgba(13,10,8,0) 52%)}
+    .depth-stack{right:auto;left:var(--pad);top:auto;bottom:clamp(112px,15vh,150px);transform:none;width:min(420px,86vw)}
+    .depth-stack .depth-title{margin-bottom:18px}
+    .depth-block{padding:13px 0}
+    .depth-block em{margin-bottom:5px;font-size:11px}
+    .depth-block strong{font-size:clamp(26px,7vw,36px)}
+    .depth-block span{font-size:13px;margin-top:4px}
+    .depth-foot{margin-top:14px;font-size:11.5px}
+    #scene3{right:var(--pad);left:var(--pad);top:clamp(78px,9.5vh,104px);width:auto}
+    #scene3 h2{font-size:clamp(26px,7.2vw,38px)}
+    #scene3 .land-sub{font-size:13.5px;margin-top:10px}
+    #scene3 .eyebrow{margin-bottom:10px}
+    .notes{grid-template-columns:1fr}
+  }
+  @media (max-width:820px){
+    .topbar{padding:14px 20px}
+    .brand{font-size:17px}
+    .topnav{gap:18px;font-size:13px}
+    .topnav .nav-tag{display:none}
+    #scene0{bottom:clamp(118px,17vh,170px)}
+    #scene0 h1{font-size:clamp(42px,12.4vw,64px)}
+    #scene0 .hero-sub{font-size:14.5px;margin-top:16px}
+    .scrim--bottom{background:linear-gradient(to top,rgba(13,10,8,.98) 0%,rgba(13,10,8,.90) 26%,rgba(13,10,8,.58) 46%,rgba(13,10,8,.24) 60%,rgba(13,10,8,0) 72%)}
+    .drawer-eyebrow{font-size:11px;letter-spacing:.08em}
+    #loader{right:20px;bottom:70px}
+
+    /* slim chapter rail → bottom pill */
+    .rail{
+      top:auto;bottom:calc(12px + env(safe-area-inset-bottom));right:50%;
+      transform:translateX(50%);flex-direction:row;align-items:center;
+      background:rgba(13,10,8,.74);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      border:1px solid rgba(243,237,228,.13);border-radius:999px;padding:3px 6px;gap:0;
+      max-width:calc(100vw - 24px);
+    }
+    .rail.off{transform:translateX(50%) translateY(10px)}
+    .rail-item{padding:9px 9px;gap:5px;font-size:11px;letter-spacing:.02em;white-space:nowrap}
+    .rail-item i{display:none}
+    .rail-item em{font-size:9.5px;letter-spacing:.08em}
+    .rail-item span{display:inline}
+    .rail-item.on{background:rgba(217,154,84,.14);border-radius:999px}
+
+    .recipe-row{grid-template-columns:1fr auto;gap:14px 16px;padding:24px 2px;align-items:start}
+    .r-id{grid-column:1;grid-row:1}
+    .r-cta{grid-column:2;grid-row:1}
+    .r-main{grid-column:1/-1;grid-row:2}
+    .r-data{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+    .r-data span{white-space:normal}
+    .recipe-row:hover .r-title{transform:none}
+
+    .drawer-panel{
+      top:auto;bottom:0;left:0;right:0;width:100%;height:auto;max-height:90svh;
+      border-left:0;border-top:1px solid rgba(217,154,84,.3);border-radius:16px 16px 0 0;
+      padding:22px 20px calc(26px + env(safe-area-inset-bottom));
+      transform:translateY(103%);box-shadow:0 -24px 50px rgba(0,0,0,.5);
+    }
+    .drawer-root.open .drawer-panel{transform:translateY(0)}
+    .d-params{gap:12px 16px}
+  }
+  @media (max-width:380px){
+    #scene0 h1{font-size:40px}
+    .r-data{grid-template-columns:1fr 1fr}
+    .rail-item{padding:9px 6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+    .scrollcue i{animation:none;transform:scaleY(1)}
+    .recipe-row:hover .r-title{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="coffee-recipe 처음으로">coffee-recipe<i aria-hidden="true"></i></a>
+  <nav class="topnav" aria-label="주요 메뉴">
+    <span class="nav-tag">V60 · Hand Drip</span>
+    <a href="#recipes">레시피 보기</a>
+  </nav>
+</header>
+
+<nav class="rail" id="rail" aria-label="챕터 이동">
+  <button class="rail-item" type="button" data-go="0.02" data-ch="0"><em>01</em><span>진입</span><i aria-hidden="true"></i></button>
+  <button class="rail-item" type="button" data-go="0.40" data-ch="1"><em>02</em><span>추출</span><i aria-hidden="true"></i></button>
+  <button class="rail-item" type="button" data-go="0.60" data-ch="2"><em>03</em><span>전환</span><i aria-hidden="true"></i></button>
+  <button class="rail-item" type="button" data-go="0.79" data-ch="3"><em>04</em><span>한 잔</span><i aria-hidden="true"></i></button>
+  <button class="rail-item" type="button" data-go="recipes" data-ch="4"><em aria-hidden="true">→</em><span>레시피</span><i aria-hidden="true"></i></button>
+</nav>
+
+<main id="top">
+  <!-- ───── scroll film (relay: clip 01 → clip 02) ───── -->
+  <section id="film" aria-label="V60 소용돌이에서 완성된 한 잔까지, 이어지는 시네마틱 스크롤">
+    <div class="stage" id="stage">
+      <div class="cam" id="cam">
+        <img class="poster" id="poster" src="assets/hero-start.png" alt="" fetchpriority="high" decoding="async">
+        <canvas id="filmCanvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="scrim scrim--top"></div>
+      <div class="scrim scrim--right"></div>
+      <div class="scrim scrim--bottom"></div>
+      <div class="dim" id="stageDim"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <!-- Act 01 · 진입 — Breath -->
+      <div class="cap" id="scene0" data-in="-0.2,0" data-out="0.055,0.115">
+        <p class="eyebrow">V60 핸드드립 레시피 · 추출 타이머</p>
+        <h1><span>한 잔의</span><span>시간을 찾다.</span></h1>
+        <p class="hero-sub">유튜브와 로스터리 가이드에 흩어진 V60 레시피를 모아,<br>추출 타이머까지 한곳에서.</p>
+      </div>
+      <div class="scrollcue" id="scrollcue" aria-hidden="true">Scroll<i></i></div>
+
+      <!-- Act 02 · 추출 — Hold & Beat (three lines land one beat at a time) -->
+      <div class="depth-stack" id="depthStack" aria-label="추출의 깊이">
+        <i class="depth-veil" aria-hidden="true" data-in="0.300,0.340" data-out="0.490,0.508"></i>
+        <p class="depth-title" data-in="0.312,0.342" data-out="0.488,0.507">추출의 깊이</p>
+        <div class="depth-block" data-in="0.330,0.368" data-out="0.490,0.509">
+          <em>원두 : 물</em>
+          <strong>20g : 300g</strong>
+          <span>1 : 15</span>
+        </div>
+        <div class="depth-block" data-in="0.364,0.402" data-out="0.492,0.511">
+          <em>물 온도</em>
+          <strong>93°C</strong>
+          <span>중간보다 굵게 분쇄</span>
+        </div>
+        <div class="depth-block" data-in="0.398,0.436" data-out="0.494,0.513">
+          <em>붓기</em>
+          <strong>0:30마다 60g</strong>
+          <span>다섯 번, 총 3분 30초</span>
+        </div>
+        <p class="depth-foot" data-in="0.436,0.470" data-out="0.496,0.515">기준 레시피 · <b>Matt Winton, V60 Five-Pour (V60-004)</b></p>
+      </div>
+
+      <!-- Act 03 · 안착 — Landing -->
+      <div class="cap" id="scene3" data-in="0.735,0.775" data-out="0.796,0.830">
+        <p class="eyebrow">V60-004 · Five-Pour</p>
+        <h2>3분 30초 끝에,<br>한 잔이 <em>놓입니다.</em></h2>
+        <p class="land-sub">20g에서 300g까지, 다섯 번의 붓기.<br>이제 네 가지 레시피를 골라 내려 보세요.</p>
+      </div>
+
+      <!-- frame loader -->
+      <div id="loader" aria-hidden="true">
+        <span id="loaderText">시퀀스 준비 0%</span>
+        <span class="track"><b id="loaderBar"></b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── real recipes — slides up onto the same dark ground ───── -->
+  <section class="recipes" id="recipes" aria-labelledby="recipesTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-eyebrow">coffee-recipe · V60 SEED v1.1</p>
+        <h2 id="recipesTitle">내려볼 레시피 네 가지</h2>
+        <p class="sec-sub">coffee-recipe 운영 시드 11개 중 대표 4개. 행을 누르면 단계별 타이머가 열립니다.</p>
+      </header>
+
+      <ol class="recipe-list" id="recipeList"><!-- rows rendered by JS --></ol>
+      <noscript><p style="padding:24px 0;color:#f3ede4">JavaScript를 켜면 레시피 목록과 단계별 타이머가 나타납니다.</p></noscript>
+
+      <section class="notes" aria-label="출처와 제작 메모">
+        <div>
+          <h3>출처</h3>
+          <ul>
+            <li><strong>데이터</strong> — <code>hansaeroy/coffee-recipe</code> · <code>src/data/v60_recipe_seed_v1_1.json</code> (v1.1)을 2026-12-30에 읽기 전용으로 조회했습니다. 운영 풀 상태(<code>READY</code> / <code>READY_WITH_SECONDARY_PARAMS</code>)는 11개이며, 이 중 4개를 표시합니다.</li>
+            <li><strong>V60-001 James Hoffmann — Better 1 Cup V60</strong> · PRIMARY · <a href="https://www.youtube.com/watch?v=1oB1oDrDkHM" target="_blank" rel="noopener noreferrer">YouTube 원본 ↗</a></li>
+            <li><strong>V60-004 Matt Winton — V60 Five-Pour</strong> · READY_WITH_SECONDARY_PARAMS · <a href="https://www.youtube.com/watch?v=YIC-2nFQ7vM" target="_blank" rel="noopener noreferrer">HARIO 공식 영상 ↗</a>으로 방식·창작자를 확인하고, 수치는 <a href="https://honestcoffeeguide.com/brew-recipes/matt-winton-v60-five-pour/" target="_blank" rel="noopener noreferrer">Honest Coffee Guide ↗</a>에서 교차 확인한 값입니다.</li>
+            <li><strong>V60-002 Tetsu Kasuya — 4:6 Method</strong> · PRIMARY · <a href="https://www.hario-europe.com/blogs/hario-community/v60-ambassadors-tetsu-kasuya" target="_blank" rel="noopener noreferrer">Hario Europe 블로그 ↗</a> (YouTube 원본 아님)</li>
+            <li><strong>V60-011 Kurasu — 2026 Light-Roast V60</strong> · PRIMARY · <a href="https://kurasu.kyoto/blogs/kurasu-journal/basic-recipe-for-brewing-kurasu-light-roast-coffee-with-the-hario-v60" target="_blank" rel="noopener noreferrer">Kurasu Journal 블로그 ↗</a> (YouTube 원본 아님)</li>
+            <li><strong>확인 사항</strong> — 시드 15개 중 유튜브 원본 링크는 4개(V60-001·004·014·015)이고, 이 중 V60-014(용챔)·V60-015(Ahnstar)는 운영 풀에서 제외된 상태라 쓰지 않았습니다. 화면의 수치는 모두 위 데이터에서 그대로 옮겼고, 해석이 필요한 곳(예: V60-011 타이머 종료 기준 2:15)은 모달에 따로 표기했습니다.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>제작 메모 · v2</h3>
+          <ul>
+            <li><strong>릴레이 2컷</strong> — 1번 컷은 v1의 5초 원테이크를 그대로 쓰고, 그 마지막 프레임에서 2번 컷(5초, 16:9)을 이어 생성했습니다. 2번 컷은 소용돌이 클로즈업에서 끊김 없이 빠져나와 어두운 월넛 바 위의 V60 서버와 완성된 잔으로 카메라가 물러나 안착합니다. 텍스트·로고·손·사람은 없습니다.</li>
+            <li><strong>스크롤 시퀀스</strong> — 두 컷을 0.17초 크로스 디졸브로 이어 12fps·1280×720 WebP 118장(약 4.1MB)으로 뽑았습니다. 스크롤은 선형이 아니라 구간별 속도가 다른 타임라인입니다 — 진입(느림) → 급가속 줌인 → 추출 홀드 → 릴레이 풀백 → 안착 → 정지. 세로 화면에서는 풀백과 함께 프레임이 16:9 전체가 보이도록 넓어집니다.</li>
+            <li><strong>착지</strong> — 레시피 섹션은 위쪽이 투명한 그라디언트로 영상 위에 겹쳐 올라와, 마지막 컷의 어두운 여백 위로 헤더와 첫 카드가 그대로 미끄러져 안착합니다(하드컷 없음). 오른쪽 챕터 레일로 다섯 구간을 바로 오갈 수 있습니다.</li>
+            <li><strong>참고</strong> — 스크롤 구조는 <code>Motionsites-AI/cinematic-scroll</code>의 Coffee Spiral 프롬프트와 <code>scrub.js</code> 아이디어를 참고해 이 데모용으로 직접 구현했습니다. 외부 CDN·라이브러리 없이 단일 HTML + 로컬 에셋으로 동작합니다.</li>
+          </ul>
+          <div class="memo-embed">
+            <b>임베드 · 연결 구조</b>
+            실제 레시피 상세 페이지에서는 YouTube를 공식 임베드(<code>youtube-nocookie.com/embed/{videoId}</code> — V60-001 <code>1oB1oDrDkHM</code>, V60-004 <code>YIC-2nFQ7vM</code>)로 넣고 원작자·채널명·원문 링크를 함께 표기하는 구성을 제안합니다. 영상 다운로드나 자막 복사 없이 임베드와 출처 링크만 사용하며, 나머지 로스터리 가이드 레시피는 원문 링크로 연결합니다.
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span>coffee-recipe — V60 레시피 통합 · 타이머 데모 시안 v2</span>
+        <span>2026-12-30 · 로컬 제작 (work/coffee-spiral-v2) · 기존 저장소 무수정</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<!-- ───── timer drawer ───── -->
+<div class="drawer-root" id="drawerRoot" aria-hidden="true">
+  <div class="drawer-scrim" id="drawerScrim"></div>
+  <aside class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1">
+    <header class="drawer-head">
+      <div>
+        <p class="drawer-eyebrow" id="dEyebrow"></p>
+        <h3 id="dTitle"></h3>
+        <p class="drawer-en" id="dEn"></p>
+      </div>
+      <button class="drawer-close" id="dClose" aria-label="타이머 닫기">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/></svg>
+      </button>
+    </header>
+
+    <dl class="d-params" id="dParams"></dl>
+
+    <div class="d-timer">
+      <div class="t-row">
+        <output class="t-clock" id="tClock" aria-live="off">00:00</output>
+        <span class="t-target" id="tTarget"></span>
+      </div>
+      <div class="t-bar" aria-hidden="true"><i id="tBar"></i></div>
+      <p class="t-cue" id="tCue" aria-live="polite"></p>
+      <p class="t-next" id="tNext"></p>
+      <div class="t-actions">
+        <button class="btn btn-primary" id="tStart" type="button">타이머 시작</button>
+        <button class="btn btn-ghost" id="tReset" type="button">초기화</button>
+      </div>
+    </div>
+
+    <ol class="d-steps" id="dSteps" aria-label="추출 단계"></ol>
+
+    <p class="d-note" id="dNote"></p>
+    <div class="d-links" id="dLinks"></div>
+  </aside>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ─────────── recipe data (verbatim from hansaeroy/coffee-recipe · v60_recipe_seed_v1_1.json) ─────────── */
+  const RECIPES = [
+    {
+      id:'V60-001', creator:'James Hoffmann', channel:'YouTube',
+      titleKo:'제임스 호프만의 원컵 V60', titleEn:'Better 1 Cup V60',
+      sourceUrl:'https://www.youtube.com/watch?v=1oB1oDrDkHM',
+      sourceKind:'YouTube 원본', status:'READY', confidence:'PRIMARY',
+      dose:15, water:250, ratio:'1:16.7',
+      temp:'끓인 물 바로', tempFull:'끓인 물 바로 (라이트 로스트 기준)',
+      grind:'medium-fine', timeLabel:'3:00', target:180,
+      steps:[
+        {t:0, pour:50, total:50, action:'블루밍'},
+        {t:45, pour:50, total:100},
+        {t:70, pour:50, total:150},
+        {t:90, pour:50, total:200},
+        {t:110, pour:50, total:250}
+      ],
+      note:'원문 표기: freshly boiled for lighter roasts. 정확한 드로다운 시간보다 맛이 우선이라고 합니다.'
+    },
+    {
+      id:'V60-004', creator:'Matt Winton', channel:'YouTube',
+      titleKo:'매트 윈스턴의 파이브 푸어', titleEn:'V60 Five-Pour',
+      sourceUrl:'https://www.youtube.com/watch?v=YIC-2nFQ7vM',
+      paramSourceUrl:'https://honestcoffeeguide.com/brew-recipes/matt-winton-v60-five-pour/',
+      sourceKind:'YouTube 원본', status:'READY_WITH_SECONDARY_PARAMS', confidence:'PRIMARY+VERIFIED_SECONDARY',
+      dose:20, water:300, ratio:'1:15',
+      temp:'93°C', tempFull:'93°C',
+      grind:'medium / fairly coarse', timeLabel:'3:30', target:210,
+      steps:[
+        {t:0, pour:60, total:60},
+        {t:30, pour:60, total:120},
+        {t:60, pour:60, total:180},
+        {t:90, pour:60, total:240},
+        {t:120, pour:60, total:300}
+      ],
+      note:'방식과 창작자는 HARIO 공식 영상으로 확인했고, 수치(93°C · 60g씩 다섯 번)는 Honest Coffee Guide와 교차 확인한 값(READY_WITH_SECONDARY_PARAMS)입니다.'
+    },
+    {
+      id:'V60-002', creator:'Tetsu Kasuya', channel:'Hario Europe Blog',
+      titleKo:'테츠 카스야의 4:6 메서드', titleEn:'Tetsu Kasuya 4:6 Method',
+      sourceUrl:'https://www.hario-europe.com/blogs/hario-community/v60-ambassadors-tetsu-kasuya',
+      sourceKind:'Hario Europe 블로그', status:'READY', confidence:'PRIMARY',
+      dose:20, water:300, ratio:'1:15',
+      temp:'92°C', tempFull:'92°C',
+      grind:'coarse', timeLabel:'3:30', target:210,
+      steps:[
+        {t:0, pour:50, total:50},
+        {t:45, pour:70, total:120},
+        {t:90, pour:60, total:180},
+        {t:130, pour:60, total:240},
+        {t:160, pour:60, total:300}
+      ],
+      note:'첫 40%의 물이 산미와 단맛을, 나머지 푸어가 농도를 조절하는 방식입니다.'
+    },
+    {
+      id:'V60-011', creator:'Kurasu', channel:'Kurasu Journal',
+      titleKo:'쿠라수의 2026 라이트 로스트 V60', titleEn:'Kurasu 2026 Light-Roast V60',
+      sourceUrl:'https://kurasu.kyoto/blogs/kurasu-journal/basic-recipe-for-brewing-kurasu-light-roast-coffee-with-the-hario-v60',
+      sourceKind:'Kurasu Journal 블로그', status:'READY', confidence:'PRIMARY',
+      dose:12, water:200, ratio:'1:16.7',
+      temp:'90°C', tempFull:'90°C',
+      grind:'coarse', timeLabel:'2:00–2:30', target:135,
+      targetNote:'원문 목표 시간은 2:00–2:30이며, 타이머 종료 기준은 그 중간값인 2:15로 잡았습니다.',
+      steps:[
+        {t:0, pour:40, total:40},
+        {t:40, pour:60, total:100},
+        {t:70, pour:50, total:150},
+        {t:100, pour:50, total:200}
+      ],
+      grinders:[['Comandante C40','32 clicks'],['Fellow Ode','7.2'],['Fellow Opus 2','7.8'],['Varia VS3 normal burr','13.5'],['Wilfa SVART Aroma','French Press']],
+      note:'원문이 그라인더별 추천 세팅을 함께 공개한 레시피입니다. 최종 조정은 질감(마우스필)을 보고 맞추라고 안내합니다.'
+    }
+  ];
+
+  /* ─────────── film engine · relay two-clip timeline ─────────── */
+  const N = 118;                 // frames/frame_001.webp … frame_118.webp (12fps, ~9.83s)
+  const film = document.getElementById('film');
+  const stage = document.getElementById('stage');
+  const cam = document.getElementById('cam');
+  const canvas = document.getElementById('filmCanvas');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const poster = document.getElementById('poster');
+  const loader = document.getElementById('loader');
+  const loaderText = document.getElementById('loaderText');
+  const loaderBar = document.getElementById('loaderBar');
+  const scrollcue = document.getElementById('scrollcue');
+  const stageDim = document.getElementById('stageDim');
+  const topbar = document.getElementById('topbar');
+  const rail = document.getElementById('rail');
+  const railItems = Array.from(document.querySelectorAll('.rail-item'));
+  const recipes = document.getElementById('recipes');
+  const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = reduceMQ.matches;
+  reduceMQ.addEventListener && reduceMQ.addEventListener('change', e => { reduced = e.matches; requestDraw(); });
+
+  const frames = new Array(N).fill(null);
+  let loaded = 0, failed = 0, firstPainted = false;
+
+  const clamp = (v, a, b) => v < a ? a : (v > b ? b : v);
+  const seg = (p, a, b) => (b <= a) ? (p >= b ? 1 : 0) : clamp((p - a) / (b - a), 0, 1);
+  const smooth = t => t * t * (3 - 2 * t);
+  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+  const easeInOutSine = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
+  const easeInOutQuart = t => t < 0.5 ? 8 * t * t * t * t : 1 - 8 * Math.pow(1 - t, 4);
+  const easeOutBack = t => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+
+  /* non-linear timeline: progress → frame (piecewise, per-act easing)
+     0.00–0.10  Act 01 진입   Breath          f 0 → 4     (slow)
+     0.10–0.32  Act 01→02     Burst zoom-in   f 4 → 54
+     0.32–0.50  Act 02 추출   Hold & Beat     f 54 → 59   (slow drift)
+     0.50–0.72  Act 02→03     Pullback relay  f 59 → 110  (through the seam)
+     0.72–0.86  Act 03 안착   Landing settle  f 110 → 117
+     0.86–1.00  Act 04        Rest            f 117       */
+  const KEYS = [
+    { p: 0.00, f: 0,   name: 'breath'  },
+    { p: 0.10, f: 4,   name: 'breath',  ease: easeInOutSine },
+    { p: 0.32, f: 54,  name: 'burst',   ease: easeInOutQuart },
+    { p: 0.50, f: 59,  name: 'hold',    ease: easeInOutSine },
+    { p: 0.72, f: 110, name: 'relay',   ease: easeInOutQuart },
+    { p: 0.86, f: 117, name: 'land',    ease: easeOutCubic },
+    { p: 1.00, f: 117, name: 'rest',    ease: t => t }
+  ];
+  function frameAt(p){
+    const q = clamp(p, 0, 1);
+    for (let i = 0; i < KEYS.length - 1; i++){
+      const a = KEYS[i], b = KEYS[i + 1];
+      if (q <= b.p){
+        const t = (q - a.p) / (b.p - a.p);
+        return a.f + (b.f - a.f) * (b.ease || easeInOutSine)(clamp(t, 0, 1));
+      }
+    }
+    return N - 1;
+  }
+  function actAt(p){
+    if (p < 0.10) return { id: 'breath', label: 'Act 01 · 진입' };
+    if (p < 0.32) return { id: 'burst',  label: 'Act 01→02 · 급가속 줌인' };
+    if (p < 0.50) return { id: 'hold',   label: 'Act 02 · 추출' };
+    if (p < 0.72) return { id: 'relay',  label: 'Act 02→03 · 릴레이 전환' };
+    if (p < 0.86) return { id: 'land',   label: 'Act 03 · 안착' };
+    return { id: 'rest', label: 'Act 04 · 레시피' };
+  }
+
+  function frameUrl(i){ return 'frames/frame_' + String(i + 1).padStart(3, '0') + '.webp'; }
+
+  function updateLoader(){
+    if (!loader || loader.hidden) return;
+    const pct = Math.round(loaded / N * 100);
+    loaderText.textContent = '시퀀스 준비 ' + pct + '%';
+    loaderBar.style.width = pct + '%';
+    if (loaded >= N){
+      loader.classList.add('done');
+      setTimeout(() => { loader.hidden = true; }, 700);
+    }
+    document.documentElement.dataset.framesLoaded = String(loaded);
+  }
+
+  function loadFrame(i){
+    return new Promise(resolve => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        frames[i] = img; loaded++; updateLoader();
+        if (i === 0 || Math.abs(i - lastIndex) <= 3) requestDraw();
+        resolve();
+      };
+      img.onerror = () => { failed++; loaded++; document.documentElement.dataset.framesFailed = String(failed); updateLoader(); resolve(); };
+      img.src = frameUrl(i);
+    });
+  }
+
+  async function preloadFrames(){
+    if (loader) loader.hidden = false;
+    updateLoader();
+    await loadFrame(0);
+    draw(0);
+    const queue = [];
+    for (let i = 1; i < N; i++) queue.push(i);
+    let q = 0;
+    async function worker(){
+      while (q < queue.length){ const i = queue[q++]; await loadFrame(i); }
+    }
+    await Promise.all(Array.from({ length: 6 }, worker));
+  }
+
+  let lastIndex = -1;
+  let cw = 0, ch = 0;
+
+  function resizeCanvas(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(stage.clientWidth * dpr);
+    const h = Math.round(stage.clientHeight * dpr);
+    if (w && h && (canvas.width !== w || canvas.height !== h)){
+      canvas.width = w; canvas.height = h; cw = w; ch = h;
+    }
+  }
+
+  function nearestLoaded(idx){
+    if (frames[idx]) return idx;
+    for (let d = 1; d < N; d++){
+      if (idx - d >= 0 && frames[idx - d]) return idx - d;
+      if (idx + d < N && frames[idx + d]) return idx + d;
+    }
+    return -1;
+  }
+
+  function coverRect(iw, ih){
+    const sCover = Math.max(cw / iw, ch / ih);
+    const sContain = Math.min(cw / iw, ch / ih);
+    const s = sCover + (sContain - sCover) * fitMix;
+    const w = iw * s, h = ih * s;
+    return [(cw - w) / 2, (ch - h) / 2, w, h];
+  }
+  let fitMix = 0;
+
+  function draw(progress){
+    if (!cw || !ch) resizeCanvas();
+    if (!cw || !ch) return;
+    const p = clamp(progress, 0, 1);
+    /* portrait screens: as the camera pulls back, ease the 16:9 frame from cover to contain
+       so the finished cup + server stay in frame as a letterboxed still on the dark ground */
+    fitMix = (cw && ch && ch > cw * 1.05) ? easeInOutSine(seg(p, 0.54, 0.80)) : 0;
+    const f = frameAt(p);
+    const i = Math.min(N - 2, Math.floor(f)), frac = f - i;
+    const idx = Math.round(f);
+    lastIndex = idx;
+
+    let a = nearestLoaded(idx);
+    if (a < 0) return;
+
+    ctx.fillStyle = '#0d0a08';
+    ctx.fillRect(0, 0, cw, ch);
+
+    if (frames[i] && i + 1 < N && frames[i + 1] && frac > 0.02){
+      drawCover(frames[i], 1);
+      drawCover(frames[i + 1], frac);
+    } else {
+      drawCover(frames[a], 1);
+    }
+
+    if (!firstPainted){
+      firstPainted = true;
+      canvas.classList.add('on');
+    }
+    canvas.dataset.frame = String(idx + 1);
+    canvas.dataset.frameIndex = String(idx);
+    canvas.dataset.frameFloat = f.toFixed(2);
+    canvas.dataset.progress = p.toFixed(4);
+    canvas.dataset.act = actAt(p).id;
+  }
+  function drawCover(img, alpha){
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
+    const r = coverRect(iw, ih);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(img, r[0], r[1], r[2], r[3]);
+    ctx.globalAlpha = 1;
+  }
+
+  /* ─────────── scroll progress + easing ─────────── */
+  let goal = 0, s = 0, rafId = 0, lastTs = 0, needDraw = false;
+  let recipesTop = 0;
+
+  function measure(){
+    recipesTop = recipes.getBoundingClientRect().top + window.scrollY;
+  }
+  function computeProgress(){
+    const rect = film.getBoundingClientRect();
+    const total = film.offsetHeight - stage.offsetHeight;
+    if (total <= 0) return 0;
+    return clamp(-rect.top / total, 0, 1);
+  }
+
+  function requestDraw(){
+    needDraw = true;
+    if (!rafId){ lastTs = performance.now(); rafId = requestAnimationFrame(tick); }
+  }
+
+  /* hero intro (runs once on load) */
+  const scene0 = document.getElementById('scene0');
+  const heroKids = [
+    { el: scene0.querySelector('.eyebrow'), delay: 40 },
+    { el: scene0.querySelector('h1'), delay: 150 },
+    { el: scene0.querySelector('.hero-sub'), delay: 290 }
+  ];
+  const INTRO_DUR = 760;
+  let introStart = -1, introDone = false;
+  document.documentElement.dataset.introDone = '0';
+
+  function tick(now){
+    rafId = 0;
+    const dt = Math.min(64, now - lastTs); lastTs = now;
+    const ease = reduced ? 1 : 1 - Math.exp(-dt / 120);
+    s += (goal - s) * ease;
+    const settled = Math.abs(goal - s) < 0.0004;
+    if (settled) s = goal;
+
+    if (introStart < 0) introStart = now + 180;
+
+    draw(s);
+    updateCaptions(s, now);
+    updateCam(s);
+    updateRail(s);
+
+    const introBusy = !introDone;
+    if (!settled || needDraw || introBusy){
+      needDraw = false;
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function onScroll(){
+    goal = computeProgress();
+    requestDraw();
+    topbar.classList.toggle('solid', window.scrollY > recipesTop - 80);
+  }
+
+  /* ─────────── captions ─────────── */
+  function readRange(el, attr, fallback){
+    const raw = el.dataset[attr] || fallback;
+    const parts = raw.split(',');
+    return [parseFloat(parts[0]), parseFloat(parts[1])];
+  }
+  const depthItems = Array.from(document.querySelectorAll('#depthStack [data-in]')).map(el => {
+    const i = readRange(el, 'in', '0,0'), o = readRange(el, 'out', '1,1');
+    return { el, inA: i[0], inB: i[1], outA: o[0], outB: o[1] };
+  });
+  const scene3 = document.getElementById('scene3');
+  const s3 = readRange(scene3, 'in', '0,0'), s3o = readRange(scene3, 'out', '1,1');
+
+  function paint(el, alpha, ty){
+    const a = alpha < 0.004 ? 0 : alpha;
+    el.style.opacity = a.toFixed(3);
+    el.style.visibility = a > 0.004 ? 'visible' : 'hidden';
+    el.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0)';
+  }
+
+  function updateCaptions(p, now){
+    /* hero — scroll fade + one-time intro */
+    const outT = smooth(seg(p, 0.055, 0.115));
+    const heroA = 1 - outT;
+    const elapsed = now - introStart;
+    heroKids.forEach(k => {
+      const kA = reduced ? 1 : easeOutCubic(clamp(elapsed - k.delay, 0, INTRO_DUR) / INTRO_DUR);
+      const a = heroA * kA;
+      const ty = (1 - kA) * 26 + outT * 24;
+      k.el.style.opacity = a < 0.004 ? 0 : a.toFixed(3);
+      k.el.style.visibility = a > 0.004 ? 'visible' : 'hidden';
+      k.el.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0)';
+    });
+    if (!introDone && (reduced || elapsed > 290 + INTRO_DUR)){
+      introDone = true;
+      document.documentElement.dataset.introDone = '1';
+    }
+
+    /* scroll cue */
+    const cueA = heroA * (reduced ? 1 : easeOutCubic(clamp(elapsed - 500, 0, 600) / 600));
+    scrollcue.style.opacity = cueA.toFixed(3);
+    scrollcue.style.visibility = cueA > 0.01 ? 'visible' : 'hidden';
+
+    /* act 02 — each line on its own beat, with a slight spring */
+    depthItems.forEach(d => {
+      const tIn = seg(p, d.inA, d.inB);
+      const tOut = smooth(seg(p, d.outA, d.outB));
+      const a = (reduced ? (tIn >= 1 ? 1 : 0) : smooth(tIn)) * (1 - tOut);
+      const b = reduced ? (tIn >= 1 ? 1 : 0) : easeOutBack(tIn);
+      const ty = (1 - b) * 24 - tOut * 12;
+      paint(d.el, a, ty);
+    });
+
+    /* act 03 — landing line (on narrow screens the section header arrives sooner,
+       so the line lingers above it a little longer) */
+    {
+      const narrow = window.innerWidth <= 820;
+      const oA = narrow ? 0.852 : s3o[0], oB = narrow ? 0.886 : s3o[1];
+      const tIn = seg(p, s3[0], s3[1]);
+      const tOut = smooth(seg(p, oA, oB));
+      const a = (reduced ? (tIn >= 1 ? 1 : 0) : smooth(tIn)) * (1 - tOut);
+      const b = reduced ? (tIn >= 1 ? 1 : 0) : easeOutBack(tIn);
+      paint(scene3, a, (1 - b) * 22 - tOut * 14);
+    }
+  }
+
+  /* camera: subtle scale breathing (grow in burst, settle on landing) + dim */
+  function updateCam(p){
+    if (reduced){
+      cam.style.transform = 'none';
+      stageDim.style.opacity = '0';
+      return;
+    }
+    const grow = smooth(seg(p, 0.10, 0.32));
+    const settle = easeOutCubic(seg(p, 0.50, 0.85));
+    const scale = 1 + 0.045 * grow - 0.045 * settle;
+    cam.style.transform = 'scale(' + scale.toFixed(4) + ')';
+    const dim = 0.20 * smooth(seg(p, 0.70, 0.86));
+    stageDim.style.opacity = dim.toFixed(3);
+  }
+
+  /* chapter rail state */
+  let lastCh = -1, railOffState = null;
+  function updateRail(p){
+    const vh = window.innerHeight, narrow = window.innerWidth <= 820;
+    const ch4At = recipesTop - vh * 0.62;
+    const offAt = recipesTop - vh * (narrow ? 0.60 : 0.42);
+    const off = window.scrollY >= offAt;
+    let ch;
+    if (p < 0.105) ch = 0;
+    else if (p < 0.50) ch = 1;
+    else if (p < 0.72) ch = 2;
+    else if (window.scrollY >= ch4At) ch = 4;
+    else ch = 3;
+    if (ch !== lastCh){
+      lastCh = ch;
+      railItems.forEach((b, i) => {
+        b.classList.toggle('on', i === ch);
+        if (i === ch) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
+      rail.dataset.chapter = String(ch);
+    }
+    if (off !== railOffState){
+      railOffState = off;
+      rail.classList.toggle('off', off);
+    }
+  }
+
+  railItems.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const go = btn.dataset.go;
+      const runway = film.offsetHeight - stage.offsetHeight;
+      const y = go === 'recipes' ? recipesTop : parseFloat(go) * runway;
+      window.scrollTo({ top: Math.round(y), behavior: reduced ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ─────────── recipes list ─────────── */
+  const listEl = document.getElementById('recipeList');
+  const fmtClock = sec => {
+    const sInt = Math.max(0, Math.floor(sec));
+    return String(Math.floor(sInt / 60)).padStart(2, '0') + ':' + String(sInt % 60).padStart(2, '0');
+  };
+  const arrowSvg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5"/></svg>';
+
+  function renderList(){
+    listEl.innerHTML = RECIPES.map(r =>
+      '<li>' +
+        '<button class="recipe-row" type="button" data-id="' + r.id + '" aria-haspopup="dialog" aria-label="' + r.id + ' ' + r.titleKo + ' — 단계별 타이머 열기">' +
+          '<span class="r-id">' + r.id + '</span>' +
+          '<span class="r-main">' +
+            '<span class="r-creator"><b>' + r.channel + '</b> · ' + r.creator + '</span>' +
+            '<span class="r-title">' + r.titleKo + '</span>' +
+            '<span class="r-en">' + r.titleEn + '</span>' +
+          '</span>' +
+          '<span class="r-data">' +
+            '<p><em>비율</em><span>' + r.dose + 'g : ' + r.water + 'g · ' + r.ratio + '</span></p>' +
+            '<p><em>물온도</em><span>' + r.temp + '</span></p>' +
+            '<p><em>시간</em><span>' + r.timeLabel + '</span></p>' +
+            '<p><em>단계</em><span>' + r.steps.length + '단계</span></p>' +
+          '</span>' +
+          '<span class="r-cta">타이머 ' + arrowSvg + '</span>' +
+        '</button></li>'
+    ).join('');
+    listEl.querySelectorAll('.recipe-row').forEach(btn => {
+      btn.addEventListener('click', () => openDrawer(btn.dataset.id, btn));
+    });
+  }
+
+  /* ─────────── timer drawer ─────────── */
+  const drawerRoot = document.getElementById('drawerRoot');
+  const drawerScrim = document.getElementById('drawerScrim');
+  const drawerPanel = document.getElementById('drawerPanel');
+  const dClose = document.getElementById('dClose');
+  const dEyebrow = document.getElementById('dEyebrow');
+  const dTitle = document.getElementById('dTitle');
+  const dEn = document.getElementById('dEn');
+  const dParams = document.getElementById('dParams');
+  const tClock = document.getElementById('tClock');
+  const tTarget = document.getElementById('tTarget');
+  const tBar = document.getElementById('tBar');
+  const tCue = document.getElementById('tCue');
+  const tNext = document.getElementById('tNext');
+  const tStart = document.getElementById('tStart');
+  const tReset = document.getElementById('tReset');
+  const dSteps = document.getElementById('dSteps');
+  const dNote = document.getElementById('dNote');
+  const dLinks = document.getElementById('dLinks');
+
+  let current = null;
+  let timerT = 0, timerRunning = false, timerStarted = false, timerRaf = 0, timerLast = 0, activeStepIdx = -1, lastRowBtn = null;
+
+  const statusLabel = st => st === 'READY' ? '원문 확인 (READY)' : (st === 'READY_WITH_SECONDARY_PARAMS' ? '영상 확인 + 수치 교차 검증' : st);
+
+  function openDrawer(id, rowBtn){
+    current = RECIPES.find(r => r.id === id);
+    if (!current) return;
+    lastRowBtn = rowBtn || null;
+    resetTimer();
+
+    dEyebrow.textContent = current.id + ' · ' + current.creator + ' · ' + current.sourceKind;
+    dTitle.textContent = current.titleKo;
+    dEn.textContent = current.titleEn + ' — ' + current.channel;
+
+    dParams.innerHTML =
+      '<div><dt>원두 : 물</dt><dd>' + current.dose + 'g : ' + current.water + 'g (' + current.ratio + ')</dd></div>' +
+      '<div><dt>물 온도</dt><dd>' + current.tempFull + '</dd></div>' +
+      '<div><dt>분쇄도</dt><dd>' + current.grind + '</dd></div>' +
+      '<div><dt>목표 시간</dt><dd>' + current.timeLabel + '</dd></div>' +
+      '<div><dt>데이터 상태</dt><dd>' + statusLabel(current.status) + '</dd></div>' +
+      '<div><dt>원문 근거</dt><dd>' + current.confidence + '</dd></div>';
+
+    tTarget.textContent = '/ ' + fmtClock(current.target);
+
+    dSteps.innerHTML = current.steps.map((st, i) =>
+      '<li data-i="' + i + '">' +
+        '<button class="step-btn" type="button" title="이 단계 시점으로 미리보기" aria-label="' + fmtClock(st.t) + ' 시점으로 건너뛰기, 누적 ' + st.total + 'g">' +
+          '<span class="s-time">' + fmtClock(st.t) + '</span>' +
+          '<span class="s-pour">+' + st.pour + 'g</span>' +
+          '<span class="s-total">누적 ' + st.total + 'g' + (st.action ? '<span class="s-act">· ' + st.action + '</span>' : '') + '</span>' +
+        '</button>' +
+      '</li>').join('');
+    dSteps.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!current) return;
+        const i = parseInt(btn.closest('li').dataset.i, 10);
+        const st = current.steps[i];
+        if (!st) return;
+        stopTimer();
+        timerStarted = true;
+        timerT = st.t;
+        renderTimer();
+      });
+    });
+
+    let noteHtml = current.note || '';
+    if (current.targetNote) noteHtml += (noteHtml ? ' ' : '') + current.targetNote;
+    if (current.grinders){
+      noteHtml += '<br><b>그라인더 추천 세팅</b> — ' + current.grinders.map(g => g[0] + ' ' + g[1]).join(' · ');
+    }
+    dNote.innerHTML = noteHtml;
+
+    dLinks.innerHTML =
+      '<a href="' + current.sourceUrl + '" target="_blank" rel="noopener noreferrer">원본 레시피 열기 ↗</a>' +
+      (current.paramSourceUrl ? '<a href="' + current.paramSourceUrl + '" target="_blank" rel="noopener noreferrer">수치 출처 (Honest Coffee Guide) ↗</a>' : '');
+
+    drawerRoot.classList.add('open');
+    drawerRoot.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lock');
+    timerStarted = false; timerT = 0;
+    renderTimer();
+    setTimeout(() => { try { dClose.focus({ preventScroll: true }); } catch(e){} }, 60);
+  }
+
+  function closeDrawer(){
+    if (!drawerRoot.classList.contains('open')) return;
+    stopTimer();
+    drawerRoot.classList.remove('open');
+    drawerRoot.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lock');
+    if (lastRowBtn && document.contains(lastRowBtn)) { try { lastRowBtn.focus({ preventScroll: true }); } catch(e){} }
+  }
+
+  function stopTimer(){
+    timerRunning = false;
+    if (timerRaf){ cancelAnimationFrame(timerRaf); timerRaf = 0; }
+  }
+
+  function setStartLabel(){
+    if (!current) return;
+    if (timerRunning) tStart.textContent = '일시정지';
+    else if (timerT >= current.target) tStart.textContent = '다시 시작';
+    else if (timerStarted && timerT > 0) tStart.textContent = '계속';
+    else tStart.textContent = '타이머 시작';
+  }
+
+  function startTimer(){
+    if (!current) return;
+    if (timerT >= current.target) timerT = 0;
+    if (!timerStarted) timerStarted = true;
+    timerRunning = true;
+    timerLast = performance.now();
+    setStartLabel();
+    timerRaf = requestAnimationFrame(tickTimer);
+  }
+
+  function tickTimer(now){
+    timerRaf = 0;
+    if (!timerRunning || !current) return;
+    const dt = Math.min(0.25, (now - timerLast) / 1000);
+    timerLast = now;
+    timerT = Math.min(current.target, timerT + dt);
+    renderTimer();
+    if (timerT >= current.target){
+      timerRunning = false;
+      setStartLabel();
+      return;
+    }
+    timerRaf = requestAnimationFrame(tickTimer);
+  }
+
+  function resetTimer(){
+    stopTimer();
+    timerT = 0; timerStarted = false;
+    setStartLabel();
+    renderTimer();
+  }
+
+  function renderTimer(){
+    if (!current) return;
+    tClock.textContent = fmtClock(timerT);
+    tBar.style.width = clamp(timerT / current.target, 0, 1) * 100 + '%';
+
+    const steps = current.steps;
+    let idx = 0;
+    for (let i = 0; i < steps.length; i++){ if (steps[i].t <= timerT) idx = i; }
+
+    const rows = dSteps.children;
+    if (activeStepIdx !== idx || timerT < 0.05){
+      for (let i = 0; i < rows.length; i++){
+        rows[i].classList.toggle('is-active', i === idx);
+        rows[i].classList.toggle('is-done', i < idx);
+      }
+      if (activeStepIdx !== idx && timerRunning && rows[idx] && rows[idx].scrollIntoView){
+        try { rows[idx].scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); } catch(e){}
+      }
+      activeStepIdx = idx;
+    }
+
+    const st = steps[idx];
+    const nextSt = steps[idx + 1];
+    const remainingToTarget = timerT >= current.target;
+
+    tCue.classList.toggle('is-done', remainingToTarget);
+    if (!timerStarted && timerT === 0){
+      tCue.textContent = '시작을 누르면 0:00부터 첫 단계가 안내됩니다.';
+      tNext.textContent = '첫 단계 · ' + fmtClock(st.t) + ' · +' + st.pour + 'g (총 ' + st.total + 'g)' + (st.action ? ' · ' + st.action : '');
+    } else if (remainingToTarget){
+      tCue.textContent = '추출 완료 — 천천히 즐기세요.';
+      tNext.textContent = '총 ' + fmtClock(current.target) + ' · ' + steps.length + '단계';
+    } else if (!nextSt){
+      tCue.textContent = (timerRunning ? '' : '일시정지 — ') + '물을 다 부었습니다. ' + fmtClock(current.target) + '까지 추출을 기다립니다.';
+      tNext.textContent = '남은 시간 ' + fmtClock(current.target - timerT);
+    } else {
+      tCue.textContent = (timerRunning ? '' : '일시정지 — ') + fmtClock(st.t) + ' · 총 ' + st.total + 'g까지 붓기' + (st.action ? ' (' + st.action + ')' : '');
+      tNext.textContent = '다음 · ' + fmtClock(nextSt.t) + ' · +' + nextSt.pour + 'g (총 ' + nextSt.total + 'g)';
+    }
+    setStartLabel();
+  }
+
+  tStart.addEventListener('click', () => {
+    if (timerRunning) { stopTimer(); setStartLabel(); renderTimer(); }
+    else startTimer();
+  });
+  tReset.addEventListener('click', resetTimer);
+  dClose.addEventListener('click', closeDrawer);
+  drawerScrim.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+  /* ─────────── boot ─────────── */
+  renderList();
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resizeCanvas();
+      measure();
+      goal = computeProgress();
+      requestDraw();
+    }, 80);
+  }, { passive: true });
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  measure();
+  resizeCanvas();
+  goal = computeProgress();
+  s = goal;
+  scene0.style.opacity = '1';
+  scene0.style.visibility = 'visible';
+  draw(s);
+  updateCam(s);
+  updateRail(s);
+  requestDraw();
+  topbar.classList.toggle('solid', window.scrollY > recipesTop - 80);
+  preloadFrames();
+
+  /* frame-count note in the memo (kept in sync with /frames) */
+  document.documentElement.dataset.frameCount = String(N);
+})();
+</script>
+</body>
+</html>
