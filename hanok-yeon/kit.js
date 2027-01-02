@@ -129,6 +129,10 @@
       return (
         '<section class="block b-hero" id="' + esc(s.id) + '" data-block="D1" data-tone="dark">' +
         '<div class="b-hero__media"><img src="' + esc(s.image) + '" alt="' + esc(s.imageAlt || '') + '" fetchpriority="high" decoding="async"></div>' +
+        '<div class="b-hero__curtain" aria-hidden="true">' +
+        '<span class="b-hero__curtain-panel b-hero__curtain-panel--left"></span>' +
+        '<span class="b-hero__curtain-panel b-hero__curtain-panel--right"></span>' +
+        '</div>' +
         '<p class="b-hero__mark b-hero__mark--top" aria-hidden="true">' + esc(s.markTop || b.markTop || '') + '</p>' +
         '<p class="b-hero__mark b-hero__mark--bottom" aria-hidden="true">' + esc(s.markBottom || b.markBottom || '') + '</p>' +
         '<div class="b-hero__caption">' +

@@ -110,7 +110,8 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   gap: 24px;
   padding-inline: var(--pad-x);
   color: var(--ink-dark);
-  transition: color 0.35s ease, background-color 0.35s ease, backdrop-filter 0.35s ease;
+  transition: color 0.35s ease, background-color 0.35s ease, backdrop-filter 0.35s ease,
+    opacity 0.75s var(--ease-out), transform 0.85s var(--ease-out);
 }
 .site-header[data-tone="light"] { color: var(--ink-light); }
 .site-header.is-stuck {
@@ -120,6 +121,15 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 }
 .site-header[data-tone="light"].is-stuck {
   background: color-mix(in srgb, var(--bg-light) 82%, transparent);
+}
+/* D1 인트로 1·2막 동안 헤더 숨김 → 3막에 페이드업 안착 */
+html[data-intro="pending"] .site-header,
+html[data-intro-stage="1"] .site-header,
+html[data-intro-stage="2"] .site-header {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: none;
 }
 .site-header__brand { display: inline-flex; align-items: baseline; gap: 10px; }
 .site-header__brand-ko {
@@ -244,24 +254,32 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 }
 
 /* ==========================================================================
-   D1 · 대각선 분할 워드마크 + 풀블리드 히어로
+   D1 · 좌우 분할 커튼 인트로 + 대각선 분할 워드마크 + 풀블리드 히어로
+   - 기본(CSS) 상태 = 안착: 사진·워드마크(최종 자리)·캡션·헤더가 모두 보임
+     → JS 미실행·reduced-motion에서도 페이지가 영구 먹통되지 않음
+   - JS가 첫 페인트 전에 .is-intro를 붙여 1막(먹색+중앙 워드마크)부터 재생
+       1막 .is-intro.is-in      중앙에 HANOK YEON 나란히 등장
+       2막 .is-intro.is-split   워드마크가 좌·우 최종 자리로 갈라짐
+           .is-intro.is-open    좌·우 먹색 커튼 패널이 translateX(±102%)로 열리고 사진 scale 1.14→1
+       3막 .is-intro.is-settle  헤더·캡션 페이드업 (헤더는 html[data-intro-stage]로 제어)
    ========================================================================== */
 .b-hero {
   height: 100svh;
   min-height: 620px;
   overflow: hidden;
   background: var(--bg-dark);
+  --intro-ease: cubic-bezier(0.77, 0, 0.175, 1);
 }
 .b-hero__media {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  transform: scale(1.08);
+  z-index: 0;
+  opacity: 1;
+  transform: none;
   transform-origin: 50% 56%;
   transition: opacity 1.3s var(--ease-soft), transform 1.9s var(--ease-soft);
   will-change: transform, opacity;
 }
-.b-hero.is-ready .b-hero__media { opacity: 1; transform: scale(1); }
 .b-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
 .b-hero__media::after {
   content: "";
@@ -271,9 +289,41 @@ html.menu-open, html.menu-open body { overflow: hidden; }
     linear-gradient(180deg, rgba(10, 12, 10, 0.5) 0%, rgba(10, 12, 10, 0.06) 30%, rgba(10, 12, 10, 0.04) 52%, rgba(10, 12, 10, 0.78) 100%),
     linear-gradient(90deg, rgba(10, 12, 10, 0.42) 0%, rgba(10, 12, 10, 0) 56%);
 }
+
+/* 좌·우 먹색 커튼 패널 (인트로 중에만 표시, 기본은 display:none) */
+.b-hero__curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  pointer-events: none;
+}
+.b-hero.is-intro .b-hero__curtain { display: block; }
+.b-hero__curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: var(--bg-dark);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+.b-hero__curtain-panel--left { left: 0; }
+.b-hero__curtain-panel--right { right: 0; }
+.b-hero__curtain-panel--left::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(243, 239, 230, 0.07);
+}
+
+/* 워드마크 — 기본은 최종 자리(좌상 / 우하) */
 .b-hero__mark {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   margin: 0;
   font-family: var(--font-latin);
   font-weight: 400;
@@ -282,26 +332,74 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   letter-spacing: 0.035em;
   color: var(--ink-dark);
   text-shadow: 0 2px 34px rgba(0, 0, 0, 0.28);
-  opacity: 0;
-  transition: opacity 0.95s var(--ease-out) 0.2s, transform 1.05s var(--ease-out) 0.2s;
-  will-change: transform, opacity;
+  opacity: 1;
+  transform: none;
   pointer-events: none;
+  will-change: transform, opacity;
 }
-.b-hero__mark--top { top: clamp(86px, 12.5vh, 122px); left: var(--pad-x); transform: translateX(-30px); }
-.b-hero__mark--bottom { bottom: clamp(20px, 5vh, 48px); right: var(--pad-x); transform: translateX(30px); transition-delay: 0.36s; }
-.b-hero.is-ready .b-hero__mark { opacity: 1; transform: none; }
+.b-hero__mark--top { top: clamp(86px, 12.5vh, 122px); left: var(--pad-x); }
+.b-hero__mark--bottom { bottom: clamp(20px, 5vh, 48px); right: var(--pad-x); }
+
+/* 1막 — 중앙에 나란히 (JS가 최종 자리→중앙 오프셋 --ix/--iy 계산) */
+.b-hero.is-intro .b-hero__mark {
+  opacity: 0;
+  transform: translate3d(var(--ix, 0px), calc(var(--iy, 0px) + 18px), 0);
+  transition: none;
+}
+.b-hero.is-intro.is-in .b-hero__mark {
+  opacity: 1;
+  transform: translate3d(var(--ix, 0px), var(--iy, 0px), 0);
+  transition: opacity 0.6s var(--ease-out), transform 0.85s var(--ease-out);
+}
+/* 2막 — 좌·우 바깥(최종 자리)으로 쫀득하게 갈라짐 */
+.b-hero.is-intro.is-split .b-hero__mark {
+  transform: translate3d(0px, 0px, 0px);
+  transition: transform 1.05s var(--intro-ease);
+}
+.b-hero.is-intro.is-split .b-hero__mark--bottom { transition-delay: 0.04s; }
+
+/* 2막 — 커튼이 좌우로 열리며 사진이 scale 1.14→1로 드러남 */
+.b-hero.is-intro .b-hero__media {
+  transform: scale(1.14);
+  transition: none;
+}
+.b-hero.is-intro.is-open .b-hero__media {
+  transform: scale(1);
+  transition: transform 1.75s var(--intro-ease);
+}
+.b-hero.is-intro.is-open .b-hero__curtain-panel--left {
+  transform: translate3d(-102%, 0, 0);
+  transition: transform 1.05s var(--intro-ease) 0.03s;
+}
+.b-hero.is-intro.is-open .b-hero__curtain-panel--right {
+  transform: translate3d(102%, 0, 0);
+  transition: transform 1.05s var(--intro-ease) 0.03s;
+}
+
+/* 캡션/CTA — 기본은 안착, 인트로 중에는 3막까지 숨김 */
 .b-hero__caption {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   left: var(--pad-x);
   bottom: clamp(48px, 9vh, 90px);
   max-width: min(600px, 64vw);
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.95s var(--ease-out) 0.58s, transform 0.95s var(--ease-out) 0.58s;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.95s var(--ease-out), transform 0.95s var(--ease-out);
   will-change: transform, opacity;
 }
-.b-hero.is-ready .b-hero__caption { opacity: 1; transform: none; }
+.b-hero.is-intro .b-hero__caption {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: none;
+  pointer-events: none;
+}
+.b-hero.is-intro.is-settle .b-hero__caption {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.8s var(--ease-out), transform 0.85s var(--ease-out);
+  pointer-events: auto;
+}
 .b-hero__eyebrow { color: var(--ink-dark); opacity: 0.8; margin-bottom: 14px; }
 .b-hero__line { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.025em; color: var(--ink-dark); }
 .b-hero__line--sub { font-family: var(--font-body); font-size: 14.5px; letter-spacing: 0.04em; opacity: 0.85; margin-bottom: 10px; }
@@ -779,6 +877,8 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   transform: none !important;
   transition: none !important;
 }
+.reduced .b-hero__curtain { display: none !important; }
+.reduced .site-header { opacity: 1 !important; transform: none !important; }
 .reduced .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 .reduced .reveal-lines .rv-line { opacity: 1 !important; transform: none !important; transition: none !important; }
 .reduced .reveal-lines .rv-line.is-soft { opacity: 0.6 !important; }
@@ -789,6 +889,11 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .reduced .tunnel-sticky { position: relative; height: 100svh; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .b-hero__curtain { display: none !important; }
+  .b-hero__media,
+  .b-hero__mark,
+  .b-hero__caption { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .site-header { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 
 /* ==========================================================================
@@ -825,7 +930,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 @media (max-width: 720px) {
   body { font-size: 15px; }
   .b-hero { min-height: 560px; }
-  .b-hero__mark { font-size: clamp(46px, 14vw, 68px); }
+  .b-hero__mark { font-size: clamp(40px, 12.2vw, 68px); }
   .b-hero__mark--top { top: clamp(78px, 11vh, 96px); }
   .b-hero__mark--bottom { bottom: 18px; }
   .b-hero__caption { bottom: clamp(76px, 12vh, 104px); max-width: min(86vw, 460px); }

@@ -1,6 +1,6 @@
 /* ==========================================================================
    space-editorial-kit · motion.js
-   - D1 히어로 인트로 (미디어 scale 1.08→1 페이드인 + 대각선 워드마크 좌우 슬라이드 인 + 캡션)
+   - D1 히어로 좌우 분할 커튼 인트로 (1막 중앙 워드마크 → 2막 좌우 분리+커튼 열림 → 3막 헤더·캡션 안착)
    - D2/D5/D7 줄별 스태거 등장, 카드 reveal (IntersectionObserver)
    - D3/D5/D10 이미지 패럴랙스 (rAF)
    - D6 스크롤 연동 터널 패럴랙스 (sticky + 오브제 원근 이동/확대 + 슬로건 고정)
@@ -31,28 +31,51 @@
   }
 
   /* ------------------------------------------------------------------
-     D1 · 히어로 인트로
+     D1 · 히어로 좌우 분할 커튼 인트로
+     1막(0~0.65s)      먹색 화면 중앙에 HANOK · YEON 나란히 등장
+     2막(0.70~1.75s)   워드마크가 좌·우 최종 자리로 갈라지며 먹색 커튼이 좌우로 열림
+     3막(1.50~2.40s)   헤더·캡션 페이드업 안착 → 2.5s에 .is-intro 제거(정착)
+     기본 CSS는 정착 상태이므로 JS 실패/reduced-motion에서도 페이지가 그대로 보임.
+     JS가 첫 페인트 전에 .is-intro를 붙여 사진 flash(FOUC)를 막는다.
+     window.__KIT_INTRO__.replay() 로 다시 재생.
      ------------------------------------------------------------------ */
   function heroIntro() {
     var hero = document.querySelector('.b-hero');
-    var probe = (window.__KIT_INTRO__ = {
+    var probe = {
       state: 'pending', reduced: false, startedAt: 0, endedAt: 0,
-      initial: null, settled: null
-    });
+      initial: null, settled: null, stages: {}, center: null,
+      replay: function () { return replay(); }
+    };
+    window.__KIT_INTRO__ = probe;
     if (!hero) { probe.state = 'none'; return; }
+
+    var media = hero.querySelector('.b-hero__media');
+    var markTop = hero.querySelector('.b-hero__mark--top');
+    var markBottom = hero.querySelector('.b-hero__mark--bottom');
+    var caption = hero.querySelector('.b-hero__caption');
 
     if (reduce) {
       hero.classList.add('is-ready');
+      delete docEl.dataset.introStage;
       docEl.dataset.intro = 'static';
       probe.state = 'static';
       probe.reduced = true;
       return;
     }
 
-    var media = hero.querySelector('.b-hero__media');
-    var markTop = hero.querySelector('.b-hero__mark--top');
-    var markBottom = hero.querySelector('.b-hero__mark--bottom');
-    var caption = hero.querySelector('.b-hero__caption');
+    // 첫 페인트 전에 1막 초기 상태 고정 (커튼 닫힘 + 중앙 워드마크 대기)
+    hero.classList.add('is-intro');
+    docEl.dataset.intro = 'pending';
+    docEl.dataset.introStage = '0';
+
+    var timers = [];
+    var started = false;
+    var fallback = 0;
+    function later(fn, ms) { timers.push(window.setTimeout(fn, ms)); }
+    function clearTimers() {
+      timers.forEach(function (id) { window.clearTimeout(id); });
+      timers = [];
+    }
 
     function sample() {
       var out = {};
@@ -61,25 +84,77 @@
         var cs = getComputedStyle(pair[1]);
         out[pair[0]] = { opacity: Math.round(parseFloat(cs.opacity) * 1000) / 1000, transform: cs.transform };
       });
+      out.heroClass = hero.className;
+      out.stage = docEl.dataset.introStage || null;
       return out;
     }
 
-    docEl.dataset.intro = 'pending';
+    // 최종 자리(좌상·우하) 기준으로 중앙 나란히 위치까지의 오프셋을 계산해 --ix/--iy에 저장.
+    // offsetLeft/Top/Width는 transform 영향을 받지 않으므로 .is-intro 상태에서도 정확.
+    function layoutMarks() {
+      if (!markTop || !markBottom) return;
+      var heroW = hero.clientWidth;
+      var heroH = hero.clientHeight;
+      var w1 = markTop.offsetWidth, w2 = markBottom.offsetWidth;
+      var h1 = markTop.offsetHeight, h2 = markBottom.offsetHeight;
+      var fs = parseFloat(getComputedStyle(markTop).fontSize) || 64;
+      var gap = fs * 0.34;
+      var total = w1 + gap + w2;
+      var startX = (heroW - total) / 2;
+      var maxH = Math.max(h1, h2);
+      var baseY = (heroH - maxH) / 2;
+      var ixTop = Math.round(startX - markTop.offsetLeft);
+      var iyTop = Math.round(baseY + (maxH - h1) / 2 - markTop.offsetTop);
+      var ixBottom = Math.round(startX + w1 + gap - markBottom.offsetLeft);
+      var iyBottom = Math.round(baseY + (maxH - h2) / 2 - markBottom.offsetTop);
+      markTop.style.setProperty('--ix', ixTop + 'px');
+      markTop.style.setProperty('--iy', iyTop + 'px');
+      markBottom.style.setProperty('--ix', ixBottom + 'px');
+      markBottom.style.setProperty('--iy', iyBottom + 'px');
+      probe.center = {
+        heroW: heroW, heroH: heroH, w1: w1, w2: w2, h1: h1, h2: h2, gap: Math.round(gap),
+        totalWidth: Math.round(total), fits: total <= heroW,
+        leftStart: Math.round(startX), topCenter: Math.round(baseY)
+      };
+    }
 
-    var started = false;
     function start() {
       if (started) return;
       started = true;
-      // 안착 전 초기 프레임 기록 (media: scale(1.08)/opacity 0, mark: ±30px/opacity 0 등)
+      clearTimers();
+      layoutMarks();
       probe.initial = sample();
       probe.startedAt = Math.round(performance.now());
-      hero.classList.add('is-ready');
       probe.state = 'playing';
       docEl.dataset.intro = 'playing';
-      window.setTimeout(function () {
+
+      // 1막 — 중앙에 글자만 등장
+      docEl.dataset.introStage = '1';
+      probe.stages.act1 = Math.round(performance.now() - probe.startedAt);
+      hero.classList.add('is-in');
+
+      // 2막 — 글자가 좌우로 갈라지며 먹색 커튼이 열리고 사진이 드러남
+      later(function () {
+        docEl.dataset.introStage = '2';
+        probe.stages.act2 = Math.round(performance.now() - probe.startedAt);
+        hero.classList.add('is-split', 'is-open');
+      }, 700);
+
+      // 3막 — 헤더·캡션 페이드업 안착
+      later(function () {
+        docEl.dataset.introStage = '3';
+        probe.stages.act3 = Math.round(performance.now() - probe.startedAt);
+        hero.classList.add('is-settle');
+      }, 1500);
+
+      // 마무리 — 커튼 제거·정착 상태로 정리
+      later(function () {
         probe.settled = sample();
         probe.endedAt = Math.round(performance.now());
         probe.state = 'done';
+        hero.classList.add('is-ready');
+        hero.classList.remove('is-intro', 'is-in', 'is-split', 'is-open', 'is-settle');
+        delete docEl.dataset.introStage;
         docEl.dataset.intro = 'done';
       }, 2500);
     }
@@ -88,14 +163,44 @@
       requestAnimationFrame(function () { requestAnimationFrame(start); });
     }
 
+    function replay() {
+      if (reduce) return false;
+      clearTimers();
+      started = false;
+      hero.classList.remove('is-ready', 'is-in', 'is-split', 'is-open', 'is-settle');
+      hero.classList.add('is-intro');
+      probe.state = 'pending';
+      probe.startedAt = 0;
+      probe.endedAt = 0;
+      probe.initial = null;
+      probe.settled = null;
+      probe.stages = {};
+      docEl.dataset.intro = 'pending';
+      docEl.dataset.introStage = '0';
+      void hero.offsetWidth; // 되감기 상태를 먼저 레이아웃에 반영
+      requestAnimationFrame(function () { requestAnimationFrame(start); });
+      return true;
+    }
+
+    // 폰트 로드 + 히어로 이미지 디코드가 끝난 뒤 시작 (최대 800ms 대기)
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     var img = media ? media.querySelector('img') : null;
-    if (img && typeof img.decode === 'function') {
-      img.decode().then(go).catch(go);
-    } else {
+    var imgReady = (img && typeof img.decode === 'function')
+      ? img.decode().catch(function () {})
+      : Promise.resolve();
+    var armed = false;
+    function armedGo() {
+      if (armed) return;
+      armed = true;
+      window.clearTimeout(fallback);
       go();
     }
-    // 이미지 디코드가 늦어져도 0.7초 안에는 인트로가 시작됩니다.
-    window.setTimeout(go, 700);
+    fallback = window.setTimeout(armedGo, 800);
+    if (typeof Promise !== 'undefined') {
+      Promise.all([fontsReady, imgReady]).then(armedGo, armedGo);
+    } else {
+      armedGo();
+    }
   }
 
   /* ------------------------------------------------------------------
