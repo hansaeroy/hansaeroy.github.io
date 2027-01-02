@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>연한옥 HANOK YEON — 서울 북촌 프라이빗 한옥스테이</title>
+  <meta name="description" content="서울 북촌 골목 끝, 여섯 개의 방과 마당을 가진 프라이빗 한옥스테이 연한옥. 안국역 도보 7분.">
+  <meta name="theme-color" content="#151715">
+  <link rel="stylesheet" href="blocks.css">
+</head>
+<body id="top">
+  <header id="siteHeader" class="site-header" data-tone="dark"></header>
+  <div id="menuDrawer" class="drawer" role="dialog" aria-modal="true" aria-label="메뉴" hidden></div>
+  <main id="app"></main>
+
+  <noscript>
+    <p style="padding:32px 20px;font-family:sans-serif;color:#F3EFE6;background:#151715">
+      이 페이지는 JavaScript가 필요합니다. content.json과 함께 정적 서버에서 열어 주세요.
+    </p>
+  </noscript>
+
+  <script src="kit.js"></script>
+  <script src="motion.js"></script>
+  <script>
+    (function () {
+      function boot(content) {
+        window.KitApp.render(content);
+        window.KitMotion.init();
+        window.__KIT_READY__ = true;
+        document.documentElement.dataset.ready = '1';
+      }
+      function fail(err) {
+        var app = document.getElementById('app');
+        if (app) {
+          app.innerHTML =
+            '<section style="padding:96px 24px;max-width:640px;margin:0 auto;font-family:sans-serif;color:#F3EFE6;background:#151715">' +
+            '<h1 style="font-size:24px;margin:0 0 12px">content.json을 불러오지 못했습니다</h1>' +
+            '<p style="line-height:1.7;opacity:.8">이 폴더를 로컬 서버로 열어 주세요. 예: <code>python3 -m http.server 8000</code> 실행 후 ' +
+            '<code>http://localhost:8000/</code> 접속. (file://로 열었다면 <code>python3 tools/sync-content.py</code>로 content.js를 최신 상태로 맞춰 주세요.)</p>' +
+            '</section>';
+        }
+        window.__KIT_READY__ = 'error';
+        window.__KIT_ERROR__ = String(err || '');
+      }
+
+      // 1) content.json을 먼저 fetch (정적 서버·식스샵 커스텀 스페이스 등)
+      fetch('content.json', { cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('content.json ' + r.status);
+          return r.json();
+        })
+        .then(boot)
+        .catch(function () {
+          // 2) file:// 처럼 fetch가 막힌 환경 → content.js 폴백
+          var s = document.createElement('script');
+          s.src = 'content.js';
+          s.onload = function () {
+            var c = window.KIT_CONTENT;
+            if (c) boot(c);
+            else fail('content.js에 window.KIT_CONTENT가 없습니다');
+          };
+          s.onerror = function () { fail('content.json / content.js 모두 불러오지 못했습니다'); };
+          document.head.appendChild(s);
+        });
+    })();
+  </script>
+</body>
+</html>
